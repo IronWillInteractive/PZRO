@@ -370,40 +370,52 @@
       animation: rise 1s var(--ease-out) 0.55s both;
     }
 
-    .replayability-info {
-      position: fixed;
-      right: clamp(0.75rem, 3vw, 1.25rem);
-      bottom: clamp(0.75rem, 3vw, 1.25rem);
-      z-index: 40;
-      width: 2.1rem;
-      height: 2.1rem;
-      padding: 0;
-      border-radius: 50%;
-      border: 1px solid rgba(196, 30, 36, 0.55);
-      background: rgba(12, 12, 14, 0.94);
-      color: #f4c0c0;
-      font-family: "Instrument Sans", system-ui, sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      font-style: italic;
-      line-height: 2.1rem;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
-      animation: rise 1s var(--ease-out) 0.7s both;
+    .replayability-banner {
+      margin: 0 0 1.25rem;
     }
-    .replayability-info:hover,
-    .replayability-info:focus-visible {
+    .replayability-cta {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+      border-color: rgba(196, 30, 36, 0.45);
+      background: rgba(196, 30, 36, 0.1);
+    }
+    .replayability-cta:hover,
+    .replayability-cta:focus-visible {
       border-color: var(--blood);
-      background: rgba(196, 30, 36, 0.2);
-      color: #fff;
+      background: rgba(196, 30, 36, 0.18);
       outline: none;
     }
-    .replayability-info .info-eye-tip {
-      bottom: calc(100% + 8px);
-      right: 0;
-      left: auto;
-      transform: none;
+    .replayability-cta__tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f4a0a0;
+    }
+    .replayability-cta__head {
+      font-size: 1.05rem;
+      color: #fff;
+    }
+    .replayability-cta__sub {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--ash);
+      line-height: 1.4;
+    }
+    .copy li.feature-info {
+      cursor: pointer;
+      transition: color 0.25s, border-color 0.25s;
+    }
+    .copy li.feature-info:hover,
+    .copy li.feature-info:focus-visible {
+      color: var(--bone);
+      border-bottom-color: rgba(196, 30, 36, 0.35);
+      outline: none;
     }
 
     .compare {
@@ -1119,6 +1131,28 @@
       margin: 0 0 0.75rem;
       font-weight: 600;
     }
+    .compare-intro-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0 0 0.35rem;
+      margin: 0 0 0.75rem;
+      background: none;
+      border: none;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--bone);
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .compare-intro-btn:hover,
+    .compare-intro-btn:focus-visible {
+      color: #fff;
+      border-bottom-color: rgba(196, 30, 36, 0.55);
+      outline: none;
+    }
     .compare-group {
       margin-bottom: 2rem;
     }
@@ -1240,21 +1274,24 @@
     .info-modal {
       position: fixed;
       inset: 0;
-      z-index: 200;
+      z-index: 2147483000;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1.25rem;
+      isolation: isolate;
     }
     .info-modal[hidden] { display: none; }
     .info-modal-backdrop {
       position: absolute;
       inset: 0;
+      z-index: 0;
       background: rgba(0, 0, 0, 0.72);
       backdrop-filter: blur(4px);
     }
     .info-modal-panel {
       position: relative;
+      z-index: 1;
       width: min(100%, 420px);
       max-height: min(85vh, 520px);
       overflow: auto;
@@ -1264,6 +1301,41 @@
       border-radius: 12px;
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
     }
+    .info-modal-panel.info-modal-panel--wide {
+      width: min(100%, 52rem);
+      max-height: min(90vh, 640px);
+    }
+    .info-modal-compare-hd,
+    .info-modal-compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    .info-modal-compare-hd {
+      margin-bottom: 0.5rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .info-modal-compare-hd .col-og { color: #9ca3af; }
+    .info-modal-compare-hd .col-red { color: #f07178; }
+    .info-modal-compare-row {
+      padding: 0.55rem 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+    .info-modal-compare-row strong {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+      color: var(--bone);
+    }
+    .info-modal-col--og { color: #b8b4ac; padding-right: 0.25rem; }
+    .info-modal-col--red { color: #c8e6c9; padding-left: 0.25rem; border-left: 1px solid rgba(255, 255, 255, 0.08); }
     .info-modal-close {
       position: absolute;
       top: 0.5rem;
@@ -1462,7 +1534,43 @@
       <div class="compare-head">
         <h2 id="compare-heading">How It Compares</h2>
       </div>
-      <p class="compare-intro">Here&apos;s everything Redemption changes, in plain English.</p>
+      <button
+        type="button"
+        class="compare-intro compare-intro-btn info-eye"
+        data-info-expand="1"
+        data-info-modal="compare-side-by-side"
+        data-info-title="How It Compares — side by side"
+        data-info-short="Deep comparison: Build 42 Apocalypse (vanilla sandbox) on the left vs Redemption preset plus Lua hooks on the right."
+        aria-label="Open side-by-side comparison of Redemption versus Build 42 original"
+      >Here&apos;s everything Redemption changes, in plain English. <span style="font-weight:400;color:var(--ash);font-size:0.88rem;">— click for full OG vs Redemption analysis</span></button>
+      <div class="replayability-banner">
+        <button
+          type="button"
+          class="cta replayability-cta info-eye replayability-info"
+          id="replayability-info-btn"
+          data-info-expand="1"
+          data-info-title="More replayable runs"
+          data-info-short="Each life stays fresh: richer loot and food, deeper cooking, and systems that tie health, mood, and survival together."
+          data-info-more="Abundance &amp; loot — Redemption preset: RangedWeaponLootNew 1.6, FoodLootNew 1.4, AmmoLootNew 2.4, WeaponLootNew 1.0, RollsMultiplier 1.15, plus 2.0× ammo stacks in containers from RedemptionArcade.
+
+Cooking &amp; recipes — Loot food 1.4×; eating cooked meals heals (3 + hunger×1.25, ×2.2 cooked, ×1.35 Smith tier) and cuts boredom by 8. Recipe Smith data includes Smith Omelet at Cooking 1.
+
+Health &amp; attributes — StatsDecrease 1 and EndRegen 5 on the Redemption preset; 2.5× hit damage clears threats faster without drag-down piles.
+
+Mood &amp; wellbeing — Cooked meals reduce boredom in Lua today; stress/unhappy tuning is configured for the next pass.
+
+Trait web &amp; point budget — 14-point shared pool at character create (TraitWeb ON). Costs include Strong 4, Stout 3, Athletic 4, Gymnast 2, Jogger 2. Picking strong/stout auto-refunds the athletic/gymnast/jogger side 1:1 and drops partner traits if needed. Pillars use 1 + 0.05×(level−2) from occupation baselines in OccupationTiers.
+
+Why it replays — Sprinter rate 4%, richer ammo (2.4× + 2.0× container), starter cash/kit, movement 1.08× with march stacks, and job-based engine tiers keep runs distinct.
+
+Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; what&apos;s next for polish still in flight."
+          aria-label="Learn how Redemption Overhaul improves replayability"
+        >
+          <span class="replayability-cta__tag">Replayability</span>
+          <strong class="replayability-cta__head">Why every run feels different</strong>
+          <span class="replayability-cta__sub">Click for loot, cooking, traits, mood, and job-identity details — everything that keeps the next character worth rolling.</span>
+        </button>
+      </div>
       <p class="compare-note">
         <strong>42 OG</strong> is vanilla Build 42 <strong>Apocalypse</strong> (<code>Sandbox/Apocalypse.lua</code>).
         <strong>Redemption</strong> uses the mod&apos;s <strong>Redemption</strong> sandbox preset (<code>Sandbox/Redemption.lua</code>) plus <code>media/lua/shared/Redemption/</code> hooks — numbers below match those files in the installer.
@@ -2079,9 +2187,9 @@
           Download the ZIP below, extract the folder, then run <strong>INSTALL.bat</strong> inside it. Enable <strong>Redemption Overhaul</strong> in the mod list and restart the client. To remove the mod later, run <strong>UNINSTALL.bat</strong> from that same extracted folder (not on this web page).
         </p>
         <ul>
-          <li><strong>01</strong> — Custom title &amp; logo</li>
-          <li><strong>02</strong> — Sandbox arcade tuning</li>
-          <li><strong>03</strong> — Local install, no Steam overwrite</li>
+          <li class="feature-info" tabindex="0" role="button" data-info-title="01 — Custom title &amp; logo" data-info-short="Project REDEMPTION branding on the main menu before you load a save." data-info-more="The package ships poster and Page workflows under ProjectREDEMPTION plus launcher art targets. The goal is to replace the default Build 42 title screen with Project REDEMPTION identity without touching your Steam install files directly — INSTALL.bat copies mod content into the user mods folder only. Custom .bik title encode is still on the polish list; until then the landing page documents the branding intent so players know the mood shift starts at the menu, not only in-world."> <strong>01</strong> — Custom title &amp; logo</li>
+          <li class="feature-info" tabindex="0" role="button" data-info-title="02 — Sandbox arcade tuning" data-info-short="A dedicated Redemption sandbox preset: weaker zombies, richer loot, faster stamina, shorter pressure loops." data-info-more="Sandbox/Redemption.lua drives sprinter percentage (~4%), zombie toughness and armor factors, multi-hit melee, loot multipliers (guns, food, ammo), lighting and fog caps, StatsDecrease and EndRegen, VehicleEasyUse, and RollsMultiplier 1.15. RedemptionArcade.lua layers meal heal hooks, container ammo duplication, starter economy, and combat damage multipliers. Pick preset Redemption in the host/client sandbox dropdown — Apocalypse numbers on this site are the OG comparison baseline."> <strong>02</strong> — Sandbox arcade tuning</li>
+          <li class="feature-info" tabindex="0" role="button" data-info-title="03 — Local install, no Steam overwrite" data-info-short="Install and uninstall from the downloaded ZIP — your Steam PZ folder stays vanilla." data-info-more="After downloading the main-branch ZIP, run INSTALL.bat inside the extracted PZRO folder. It stages Redemption Overhaul under your user mods path (see ProjectREDEMPTION/README.md for exact paths). Nothing in Program Files / Steam common ProjectZomboid is overwritten. UNINSTALL.bat removes the staged mod copies. Enable Redemption Overhaul in the in-game mod list and restart; disable or uninstall when you want pure Apocalypse again."> <strong>03</strong> — Local install, no Steam overwrite</li>
         </ul>
       </section>
 
@@ -2090,10 +2198,6 @@
           <strong class="install-label">[DOWNLOAD]</strong>
           <span class="cta-arrow" aria-hidden="true">↓</span>
         </a>
-        <a class="cta" href="./ProjectREDEMPTION/">
-          <span>Mod package folder</span>
-          <span class="cta-arrow" aria-hidden="true">↗</span>
-        </a>
       </nav>
     </div>
 
@@ -2101,28 +2205,6 @@
       Iron Will Interactive * · Not affiliated with The Indie Stone
     </footer>
   </main>
-  <button
-    type="button"
-    class="info-eye replayability-info"
-    id="replayability-info-btn"
-    data-info-expand="1"
-    data-info-title="More replayable runs"
-    data-info-short="Each life stays fresh: richer loot and food, deeper cooking, and systems that tie health, mood, and survival together."
-    data-info-more="Abundance &amp; loot — Redemption preset: RangedWeaponLootNew 1.6, FoodLootNew 1.4, AmmoLootNew 2.4, WeaponLootNew 1.0, RollsMultiplier 1.15, plus 2.0× ammo stacks in containers from RedemptionArcade.
-
-Cooking &amp; recipes — Loot food 1.4×; eating cooked meals heals (3 + hunger×1.25, ×2.2 cooked, ×1.35 Smith tier) and cuts boredom by 8. Recipe Smith data includes Smith Omelet at Cooking 1.
-
-Health &amp; attributes — StatsDecrease 1 and EndRegen 5 on the Redemption preset; 2.5× hit damage clears threats faster without drag-down piles.
-
-Mood &amp; wellbeing — Cooked meals reduce boredom in Lua today; stress/unhappy tuning is configured for the next pass.
-
-Trait web &amp; point budget — 14-point shared pool at character create (TraitWeb ON). Costs include Strong 4, Stout 3, Athletic 4, Gymnast 2, Jogger 2. Picking strong/stout auto-refunds the athletic/gymnast/jogger side 1:1 and drops partner traits if needed. Pillars use 1 + 0.05×(level−2) from occupation baselines in OccupationTiers.
-
-Why it replays — Sprinter rate 4%, richer ammo (2.4× + 2.0× container), starter cash/kit, movement 1.08× with march stacks, and job-based engine tiers keep runs distinct.
-
-Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; what&apos;s next for polish still in flight."
-    aria-label="Learn how Redemption Overhaul improves replayability"
-  ><span class="info-eye-tip" role="tooltip">Replayability — click to read</span>i</button>
   <div id="info-modal" class="info-modal" hidden aria-hidden="true">
     <div class="info-modal-backdrop" data-info-close tabindex="-1"></div>
     <div class="info-modal-panel" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
@@ -2160,12 +2242,38 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       return btn;
     };
 
+    function buildCompareSideBySideHtml() {
+      var rows = [
+        ['Sandbox preset', 'Apocalypse.lua — default threat, loot, lighting, and stamina drain.', 'Redemption.lua — weaker zeds (0.5× armor factor), 4% sprinters, 2.5× player hit damage vs zombies, multi-hit on, loot multipliers 1.6 guns / 1.4 food / 2.4 ammo, StatsDecrease 1, EndRegen 5, VehicleEasyUse.'],
+        ['Zombies & combat', 'Normal hit strength and mixed toughness; one zed per swing; drag-down piles enabled; hotwire grind to start cars.', 'Lighter scratches, faster TTK, cleave swings, no instant pile fail; on-seat auto-start with job-based delay tiers (see occupation matrix).'],
+        ['Survival loop', 'Standard hunger, thirst, tiredness, and recovery; StarterKit off by default.', 'Slower need drain, fast stamina regen, starter cash/knife/pot/bag via RedemptionArcade; cooked meals heal and cut boredom.'],
+        ['Loot & economy', 'Apocalypse loot tables (e.g. food 0.8×, ammo 0.6× in compare tables).', 'Higher shelf bias + RollsMultiplier 1.15; 2.0× ammo in containers; pie charts on this page mirror Redemption.lua numbers.'],
+        ['Movement', 'Vanilla walk/sprint; nights darker (NightDarkness 3).', '1.08× base movement, meal speed peaks, march momentum stacks; shorter nights (NightDarkness 2) with tuned fog cap.'],
+        ['Characters', 'Vanilla traits + profession cost/skills only; hotwire for everyone who qualifies.', 'TraitWeb 14-point pool with linked Strong/Stout ↔ Athletic/Gymnast/Jogger trades; THPS-style ability pillars per job on this landing page demo.'],
+        ['Branding', 'Stock Project Zomboid title screen.', 'Project REDEMPTION menu art path in package (poster/Page workflows; custom .bik encode still shipping).']
+      ];
+      var html = '<div class="info-modal-compare"><div class="info-modal-compare-hd"><span class="col-og">42 OG</span><span class="col-red">Redemption</span></div>';
+      rows.forEach(function (r) {
+        html += '<div class="info-modal-compare-row"><div class="info-modal-col--og"><strong>' + esc(r[0]) + '</strong>' + esc(r[1]) + '</div>';
+        html += '<div class="info-modal-col--red"><strong>' + esc(r[0]) + '</strong>' + esc(r[2]) + '</div></div>';
+      });
+      html += '</div>';
+      return html;
+    }
+
     function openInfoModal(btn) {
       lastFocus = btn;
+      var panel = modal.querySelector('.info-modal-panel');
       mTitle.textContent = btn.getAttribute('data-info-title') || '';
       mShort.textContent = btn.getAttribute('data-info-short') || '';
-      mMore.textContent = btn.getAttribute('data-info-more') || '';
       var expandAll = btn.getAttribute('data-info-expand') === '1';
+      panel.classList.toggle('info-modal-panel--wide', btn.getAttribute('data-info-modal') === 'compare-side-by-side');
+      if (btn.getAttribute('data-info-modal') === 'compare-side-by-side') {
+        mMore.innerHTML = buildCompareSideBySideHtml();
+        expandAll = true;
+      } else {
+        mMore.textContent = btn.getAttribute('data-info-more') || '';
+      }
       mMore.hidden = !expandAll;
       mLearn.classList.toggle('is-expanded', expandAll);
       mLearn.textContent = expandAll ? 'Expanded' : 'Learn More';
@@ -2182,14 +2290,26 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       if (lastFocus) lastFocus.focus();
     }
 
+    function infoTriggerFromEvent(e) {
+      return e.target.closest('.info-eye') || e.target.closest('[data-info-title].feature-info') || e.target.closest('.compare-intro-btn');
+    }
+
     document.addEventListener('click', function (e) {
-      var eye = e.target.closest('.info-eye');
-      if (eye) {
+      var trigger = infoTriggerFromEvent(e);
+      if (trigger) {
         e.preventDefault();
-        openInfoModal(eye);
+        openInfoModal(trigger);
         return;
       }
       if (e.target.closest('[data-info-close]')) closeInfoModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var li = e.target.closest('.feature-info');
+      if (li && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openInfoModal(li);
+      }
     });
 
     mLearn.addEventListener('click', function () {
@@ -2546,8 +2666,8 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
     }
 
     function initPageEyes() {
-      document.querySelectorAll('.compare-intro, .compare-note').forEach(function (el, i) {
-        var title = el.classList.contains('compare-intro') ? 'How It Compares — intro' : 'How It Compares — note ' + (i + 1);
+      document.querySelectorAll('.compare-note').forEach(function (el, i) {
+        var title = 'How It Compares — note ' + (i + 1);
         var s = el.textContent.trim().replace(/\s+/g, ' ');
         attachEye(el, title, s.slice(0, 160) + (s.length > 160 ? '…' : ''), s + ' Green table cells list Redemption’s arcade tuning; grey cells match OG on that row.');
       });
@@ -2623,10 +2743,6 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         attachEye(p, 'About Redemption · paragraph ' + (i + 1), s.slice(0, 140) + (s.length > 140 ? '…' : ''), s);
       });
 
-      document.querySelectorAll('.copy li').forEach(function (li, i) {
-        var s = li.textContent.trim();
-        attachEye(li, 'Feature bullet ' + (i + 1), s, s + ' Highlights what this download focuses on out of the box.');
-      });
 
       var showcaseNote = document.getElementById('showcase-dual-note');
       if (showcaseNote) {
