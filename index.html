@@ -852,18 +852,18 @@
     .occ-cursor-tip {
       position: fixed;
       z-index: 9999;
-      max-width: 16rem;
-      padding: 0.4rem 0.5rem;
+      max-width: min(20rem, calc(100vw - 1.5rem));
+      padding: 0.5rem 0.6rem;
       background: rgba(8, 8, 10, 0.97);
-      border-radius: 4px;
+      border-radius: 6px;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.52rem;
+      font-size: 0.58rem;
       font-weight: 400;
-      line-height: 1.35;
+      line-height: 1.45;
       color: var(--bone);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
       pointer-events: none;
-      white-space: normal;
+      white-space: pre-line;
       transform: translate(-50%, calc(-100% - 10px));
     }
     .occ-cursor-tip--og { border: 1px solid rgba(111, 207, 151, 0.45); }
@@ -3051,23 +3051,62 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
     var REDEMPTION_PILLAR_SPEND_BASELINE = 2;
     /** 16-row Zomboid-flavored roster (landing-page trait web / pillars). */
     var REDEMPTION_STAT_DEFS = [
-      { key: 'muscle', label: 'Muscle', tip: 'Strong/Stout trait-web pole (TraitWeb TRAIT_LINKED_AXES). Carry weight & melee power.', effects: 'Each +dot: +Combat Level, +Melee. −Speed (muscle taxes speed).' },
-      { key: 'speed', label: 'Speed', tip: 'Athletic/Jogger/Gymnast pole; movement buffs (RedemptionConfig MOVEMENT_BASE_MULT).', effects: 'Each +dot: pulls from Muscle, Combat Level, Melee (speed build).' },
-      { key: 'fitness', label: 'Fitness', tip: 'OccupationTiers cardio baseline; march & sprint economy.', effects: 'Each +dot: also nudges +Stamina (paired cardio).' },
-      { key: 'stamina', label: 'Stamina', tip: 'Fight endurance & MARCH_MOMENTUM stacks (RedemptionConfig).', effects: 'Fed by Fitness; supports long fights and marches.' },
-      { key: 'combat', label: 'Combat Level', tip: 'AbilityStats combat pillar — weapon XP × occupation combat multiplier.', effects: 'Each +dot: −Scavenging, −Stealth, −Speed. Melee mirrors this tier.' },
-      { key: 'melee', label: 'Melee', tip: 'Weapon damage side (WEAPON_DAMAGE_MULTIPLIER); power axis.', effects: 'Locked to Combat Level. Shares combat trades vs Scavenging/Stealth.' },
-      { key: 'stealth', label: 'Stealth', tip: 'Sneak, lightfoot, burglary identity (agility axis).', effects: 'Each +dot: −Combat Level / Melee. Pairs with Scavenging pressure.' },
-      { key: 'scavenging', label: 'Scavenging', tip: 'OccupationTiers scavenge — forage, traps, shelf loot bias.', effects: 'Each +dot: −Combat Level / Melee (TRAIT_LINKED power↔agility).' },
-      { key: 'toughness', label: 'Toughness', tip: 'Arcade bruise tolerance & chip damage.', effects: 'Complements Fitness/Stamina for staying upright in hordes.' },
-      { key: 'mood', label: 'Mood', tip: 'Meal mood hooks (MEAL_MOOD_* in RedemptionConfig).', effects: 'Cooking Skill & chef jobs amplify meal outcomes.' },
-      { key: 'knowledge', label: 'Knowledge', tip: 'Hotwire, locks, engine-start tiers (OccupationTiers + VehicleEngineStart).', effects: 'Driving mirrors every Knowledge change (utility sync).' },
-      { key: 'driving', label: 'Driving', tip: 'Vehicles pillar (OccupationTiers); mechanics jobs.', effects: 'Mirrors Knowledge; engine-delay tiers on the matrix below.' },
-      { key: 'electrical', label: 'Electrical', tip: 'Generators, alarms, engineer/electrician recipes.', effects: 'Bridges Crafting Skill & Knowledge utility builds.' },
-      { key: 'crafting', label: 'Crafting Skill', tip: 'Carpentry, metalwork, maintenance (OccupationTiers craft).', effects: 'Each +dot: can pull +Cooking Skill up one step (craft↔cook sync).' },
-      { key: 'cooking', label: 'Cooking Skill', tip: 'Meal heal / Recipe Smith (MEAL_HEAL_*).', effects: 'Rises with Crafting; feeds Mood on cooked meals.' },
-      { key: 'awareness', label: 'Awareness', tip: 'Sprinter read & threat radar (SPRINTER_PERCENTAGE sync).', effects: 'Spotting before Combat; pairs with Stealth scouting.' }
+      { key: 'muscle', label: 'Muscle', blurb: 'Brawn pole — the Strong / Stout side of the trait web.',
+        boosts: ['Combat Level', 'Melee', 'Carry weight & heavy swing damage (Strength feel)'],
+        trades: ['Speed'] },
+      { key: 'speed', label: 'Speed', blurb: 'Agility pole — Athletic, Jogger, and Gymnast movement identity.',
+        boosts: ['Walking & sprint pace', 'Lightfooted / Nimble-style scouting'],
+        trades: ['Muscle', 'Combat Level', 'Melee'] },
+      { key: 'fitness', label: 'Fitness', blurb: 'Cardio baseline from your job — march and sprint economy.',
+        boosts: ['Stamina', 'Long hikes without gassing out', 'Sprinting XP pace'],
+        trades: [] },
+      { key: 'stamina', label: 'Stamina', blurb: 'Fight endurance and march momentum stacks.',
+        boosts: ['Long melee chains', 'Sustained running', 'Recovery between bursts'],
+        trades: [] },
+      { key: 'combat', label: 'Combat Level', blurb: 'Weapon combat XP pillar — grows when you land hits.',
+        boosts: ['Melee (always mirrors this row)', 'Gun & blade proficiency'],
+        trades: ['Scavenging', 'Stealth', 'Speed'] },
+      { key: 'melee', label: 'Melee', blurb: 'Raw weapon damage axis — synced to Combat Level.',
+        boosts: ['Swing damage multiplier', 'Crowd clear speed'],
+        trades: ['Scavenging', 'Stealth'] },
+      { key: 'stealth', label: 'Stealth', blurb: 'Sneak, lightfoot, and quiet burglary play.',
+        boosts: ['Sneaking', 'Lightfooted', 'Quiet looting'],
+        trades: ['Combat Level', 'Melee'] },
+      { key: 'scavenging', label: 'Scavenging', blurb: 'Foraging, traps, and shelf-loot identity.',
+        boosts: ['Foraging finds', 'Trap fishing', 'Container loot bias'],
+        trades: ['Combat Level', 'Melee'] },
+      { key: 'toughness', label: 'Toughness', blurb: 'Arcade bruise tolerance — stay on your feet in piles.',
+        boosts: ['Chip damage resistance', 'Fitness & Stamina synergy in long fights'],
+        trades: [] },
+      { key: 'mood', label: 'Mood', blurb: 'Wellbeing from meals and comfort.',
+        boosts: ['Boredom relief on cooked food', 'Stress buffer after good meals'],
+        trades: [] },
+      { key: 'knowledge', label: 'Knowledge', blurb: 'Locks, hotwire, and engine-start smarts.',
+        boosts: ['Driving (synced 1:1)', 'Faster seat-start tiers on vehicles', 'Electrical & locksmith perks'],
+        trades: [] },
+      { key: 'driving', label: 'Driving', blurb: 'Vehicle handling — mirrors Knowledge every click.',
+        boosts: ['Knowledge (synced 1:1)', 'Mechanic / park ranger vehicle identity', 'Engine pillar on the matrix'],
+        trades: [] },
+      { key: 'electrical', label: 'Electrical', blurb: 'Generators, alarms, engineer wiring.',
+        boosts: ['Electrical skill XP', 'Crafting Skill synergy', 'Knowledge utility builds'],
+        trades: [] },
+      { key: 'crafting', label: 'Crafting Skill', blurb: 'Carpentry, metalwork, and maintenance pillar.',
+        boosts: ['Carpentry / metalwork / maintenance', 'Cooking Skill (can rise with crafting)'],
+        trades: [] },
+      { key: 'cooking', label: 'Cooking Skill', blurb: 'Kitchen loop — meal heal and Recipe Smith.',
+        boosts: ['Meal heal strength', 'Mood bumps on cooked dishes', 'Chef / cook job identity'],
+        trades: [] },
+      { key: 'awareness', label: 'Awareness', blurb: 'Threat radar — spot sprinters and noise before they arrive.',
+        boosts: ['Early zombie reads', 'Stealth scouting payoff', 'Combat setup time'],
+        trades: [] }
     ];
+
+    function redemptionStatDefByKey(key) {
+      for (var i = 0; i < REDEMPTION_STAT_DEFS.length; i++) {
+        if (REDEMPTION_STAT_DEFS[i].key === key) return REDEMPTION_STAT_DEFS[i];
+      }
+      return null;
+    }
 
     function statPointsSpent(stats) {
       if (!stats) return 0;
@@ -3506,9 +3545,15 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         }
       });
       bindRedemptionStatGrid(grid);
-      grid.querySelectorAll('.occ-stat-label').forEach(function (lab) {
-        var tip = lab.getAttribute('data-tip') || '';
-        bindOccCursorTip(lab, tip, 'red');
+      grid.querySelectorAll('.occ-pillar').forEach(function (pillarRow) {
+        var track = pillarRow.querySelector('.occ-pillar-track[data-pillar]');
+        if (!track) return;
+        var def = redemptionStatDefByKey(track.getAttribute('data-pillar'));
+        if (!def) return;
+        var tipFn = function () { return redemptionStatTooltip(def); };
+        var lab = pillarRow.querySelector('.occ-stat-label');
+        if (lab) bindOccCursorTip(lab, tipFn, 'red');
+        bindOccCursorTip(track, tipFn, 'red');
       });
       return grid;
     }
@@ -3669,7 +3714,18 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
 
     function redemptionStatTooltip(def) {
       if (!def) return '';
-      return def.tip + (def.effects ? '\n\nLinked stats: ' + def.effects : '');
+      var lines = [def.label + (def.blurb ? ' — ' + def.blurb : '')];
+      if (def.boosts && def.boosts.length) {
+        lines.push('');
+        lines.push('Each point boosts:');
+        def.boosts.forEach(function (b) { lines.push('• ' + b); });
+      }
+      if (def.trades && def.trades.length) {
+        lines.push('');
+        lines.push('Trades against:');
+        def.trades.forEach(function (t) { lines.push('• ' + t); });
+      }
+      return lines.join('\n');
     }
 
     function ensureOccCursorTip() {
