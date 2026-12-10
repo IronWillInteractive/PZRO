@@ -1,0 +1,5 @@
+version=1
+title=Redemption Overhaul
+description=Redemption Overhaul | Project Redemption (B42). Iron Will Interactive * — custom branding, media, and arcade survival sandbox. Local development workshop item.
+tags=Interface;QoL;Balance;Misc;WIP
+visibility=private

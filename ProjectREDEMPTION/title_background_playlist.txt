@@ -1,0 +1,4 @@
+# Project Redemption — title screen (no custom BIK for now)
+# Use vanilla title_screen_background.bik from the media clone (same as default game video).
+# Custom logo overlay only: media/ui/RedemptionOverhaul_Logo.png via MainScreen.lua
+# BIK rotation / redemption_title_*.bik — disabled until a stable encode exists.
