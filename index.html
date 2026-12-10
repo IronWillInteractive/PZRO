@@ -1296,7 +1296,8 @@
       max-height: min(85vh, 520px);
       overflow: auto;
       padding: 1.15rem 1.2rem 1rem;
-      background: linear-gradient(165deg, rgba(22, 22, 28, 0.98), rgba(12, 12, 16, 0.98));
+      background: #121216;
+      background: linear-gradient(165deg, #16161c, #0c0c10);
       border: 1px solid var(--line);
       border-radius: 12px;
       box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
@@ -1304,6 +1305,12 @@
     .info-modal-panel.info-modal-panel--wide {
       width: min(100%, 52rem);
       max-height: min(90vh, 640px);
+    }
+    .info-modal-panel.info-modal-panel--wide .info-modal-short {
+      margin-bottom: 0.5rem;
+    }
+    .info-modal-panel.info-modal-panel--wide .info-modal-learn {
+      display: none;
     }
     .info-modal-compare-hd,
     .info-modal-compare-row {
@@ -1536,7 +1543,7 @@
       </div>
       <button
         type="button"
-        class="compare-intro compare-intro-btn info-eye"
+        class="compare-intro compare-intro-btn info-modal-trigger"
         data-info-expand="1"
         data-info-modal="compare-side-by-side"
         data-info-title="How It Compares — side by side"
@@ -1546,7 +1553,7 @@
       <div class="replayability-banner">
         <button
           type="button"
-          class="cta replayability-cta info-eye replayability-info"
+          class="cta replayability-cta info-modal-trigger replayability-info"
           id="replayability-info-btn"
           data-info-expand="1"
           data-info-title="More replayable runs"
@@ -2291,7 +2298,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
     }
 
     function infoTriggerFromEvent(e) {
-      return e.target.closest('.info-eye') || e.target.closest('[data-info-title].feature-info') || e.target.closest('.compare-intro-btn');
+      return e.target.closest('.info-modal-trigger') || e.target.closest('.info-eye') || e.target.closest('[data-info-title].feature-info');
     }
 
     document.addEventListener('click', function (e) {
