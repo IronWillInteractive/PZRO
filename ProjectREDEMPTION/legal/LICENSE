@@ -1,0 +1,468 @@
+═══════════════════════════════════════════════════════════════════════════════
+  REDEMPTION OVERHAUL / PROJECT REDEMPTION (PZRO)
+  LICENSE — MASTER RIGHTS, DISTRIBUTION & CONTRIBUTION AGREEMENT
+═══════════════════════════════════════════════════════════════════════════════
+
+Copyright (c) the Company, Asterisk, and Kellek. All rights reserved.
+
+This LICENSE is one half of a unified legal framework. The other half is
+EULA.md (end-user installation and play). PRIVACY_POLICY.md is the third
+document governing data practices. Capitalized terms are defined in Article I.
+By any Use of the Mod or Repository, the User agrees to this LICENSE, EULA.md,
+and PRIVACY_POLICY.md.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE I — DEFINITIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+1.1  **"Acceptance"** means the User's affirmative agreement to this LICENSE and
+     EULA.md by any act of Use, including without limitation downloading,
+     cloning, viewing, installing, copying, modifying, or distributing the Mod
+     or Repository.
+
+1.2  **"AI Training"** means any use of the Mod, Repository Content, or
+     Derivative Materials to train, fine-tune, distill, evaluate, benchmark,
+     improve, or validate machine-learning or artificial-intelligence systems,
+     including automated pattern-learning pipelines, whether commercial or
+     non-commercial. AI Training does not include ordinary gameplay.
+
+1.3  **"Asterisk"** means the individual co-rights-holder credited in project
+     materials, acting in capacity as an author and licensor of the Mod.
+
+1.4  **"Attribution"** means the mandatory credit text and visibility
+     requirements in Article IV.
+
+1.5  **"Breach"** means any violation of this LICENSE, EULA.md, or
+     PRIVACY_POLICY.md by the User, Contributor, or any person acting for them.
+
+1.6  **"Company"** means Iron Will Interactive, formerly Progressive Game
+     Design, a creative and rights-holding entity, together with Joshua Taylor
+     Harrell in his capacity as Chief Executive Officer, Founder, and Owner of
+     Iron Will Interactive, formerly Progressive Game Design. Throughout this
+     LICENSE, **"the Company"** refers to this combined party unless context
+     requires otherwise.
+
+1.7  **"Confidential Information"** means non-public Maintainer communications,
+     unpublished Contributor roadmaps, and security-sensitive repository
+     configuration not intended for public release.
+
+1.8  **"Contributor"** means a natural person or legal entity listed on the
+     Shared Contributor List with write access to the Repository who submits
+     UGC under Article VI.
+
+1.9  **"Contributor Day"** means a calendar day (UTC) on which a named
+     Contributor pushes commits to the Repository.
+
+1.10 **"Cure Period"** means thirty (30) calendar days from receipt of written
+     Notice of Breach, unless a shorter period is stated in the Notice for
+     emergencies involving ongoing infringement or safety.
+
+1.11 **"Derivative Materials"** means any modification, translation,
+     adaptation, compilation, overlay, fork, patch, or work based upon the Mod
+     or Repository Content, whether or not it incorporates original authorship.
+
+1.12 **"DMCA"** means the Digital Millennium Copyright Act, 17 U.S.C. § 512 et
+     seq., as amended.
+
+1.13 **"Extension"** means any feature, asset, script, balance change, recipe,
+     sandbox preset, or other added or altered game behavior delivered as part
+     of or alongside the Mod, whether labeled official UGC or Maintainer work.
+
+1.14 **"Force Majeure Event"** means events beyond reasonable control,
+     including acts of God, war, terrorism, labor disputes, governmental action,
+     internet or power failure, and platform outages not caused by the Company.
+
+1.15 **"Governing Law"** means the substantive laws of the State of Oklahoma,
+     United States of America, as described in Article X.
+
+1.16 **"Indie Stone"** means The Indie Stone and its Project Zomboid
+     intellectual property, separately owned and not part of the Mod.
+
+1.17 **"Injunctive Relief"** means equitable remedies including temporary and
+     permanent injunctions, impoundment, and orders of specific performance.
+
+1.18 **"Kellek"** means the individual co-rights-holder credited in project
+     materials, acting in capacity as an author and licensor of the Mod.
+
+1.19 **"Maintainer"** means the Company and persons designated by the Company to
+     administer the Repository, Shared Contributor List, and legal Notices.
+
+1.20 **"Main Author Day"** means a calendar day (UTC) on which the Company or a
+     Maintainer designated by the Company pushes commits to the Repository.
+
+1.21 **"Mod"** means the Redemption Overhaul / Project REDEMPTION software
+     package for Project Zomboid Build 42 (and compatible builds stated in
+     mod.info), including assets, scripts, presets, media, metadata, and
+     documentation distributed as part of PZRO.
+
+1.22 **"Notice"** or **"Notices"** means written communications delivered under
+     Article XV.
+
+1.23 **"Peekable"** means the Repository is publicly readable for study and
+     learning without granting ownership or rebranding rights.
+
+1.24 **"Player"** means the User when engaged in gameplay of Project Zomboid
+     with the Mod enabled.
+
+1.25 **"Project Zomboid"** means the video game published by the Indie Stone.
+
+1.26 **"Pull Request"** means any GitHub pull request, merge request, or
+     equivalent propose-to-merge workflow; such workflows are prohibited for
+     contributions under Article VI.
+
+1.27 **"PZRO"** means the public repository and release tree branded Project
+     REDEMPTION / Redemption Overhaul hosted under the Iron Will Interactive
+     GitHub organization (or successor host).
+
+1.28 **"Rebranding"** means any act that causes third parties reasonably to
+     believe the User, not the Company and co-authors, created the entirety of
+     the Mod, including renaming, repackaging, swapping logos, or removing
+     Attribution.
+
+1.29 **"Repository"** means the PZRO source tree, release artifacts, LICENSE,
+     EULA.md, PRIVACY_POLICY.md, and related files under version control.
+
+1.30 **"Repository Content"** means all files and metadata in the Repository,
+     excluding third-party submissions that Maintainers remove for Breach.
+
+1.31 **"Shared Contributor List"** means the authoritative list maintained by
+     Maintainers naming persons and entities allowed to push UGC directly to the
+     Repository.
+
+1.32 **"Survival"** means obligations that continue after termination under
+     Article XIX.
+
+1.33 **"UGC"** means User-Generated Content: Extensions and other materials
+     submitted by Contributors with Maintainer authorization.
+
+1.34 **"Use"** means to access, view, download, install, copy, modify,
+     distribute, publicly display, publicly perform, sublicense (if any),
+     contribute to, or otherwise exploit the Mod or Repository Content.
+
+1.35 **"User"** means any person or entity that engages in any Use.
+
+1.36 **"Venue"** means state and federal courts located in Oklahoma as set
+     forth in Article X.
+
+1.37 **"Waiver"** means a deliberate written relinquishment of a right under
+     these documents.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE II — SCOPE, ACCEPTANCE, AND RELATIONSHIP TO EULA
+═══════════════════════════════════════════════════════════════════════════════
+
+2.1  This LICENSE governs intellectual-property rights, redistribution,
+     contribution, Attribution, prohibitions on Rebranding and AI Training, and
+     enforcement. EULA.md governs installation and in-game Use by the Player.
+
+2.2  If a conflict exists between this LICENSE and EULA.md regarding
+     copying, extending, or distributing the Mod, this LICENSE controls. If a
+     conflict exists regarding personal installation or gameplay, EULA.md
+     controls.
+
+2.3  Acceptance is effective upon first Use. The User represents that the User
+     has authority to bind any organization the User represents.
+
+2.4  The User must be of legal age to form a binding contract in the User's
+     jurisdiction or have guardian consent.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE III — RIGHTS HOLDERS AND RESERVED RIGHTS
+═══════════════════════════════════════════════════════════════════════════════
+
+3.1  Authors and rights holders are the Company, Asterisk, and Kellek.
+
+3.2  Except for limited grants expressly stated in this LICENSE and EULA.md,
+     all rights are reserved. No implied licenses.
+
+3.3  Trademarks, trade dress, and project names associated with Redemption
+     Overhaul / Project REDEMPTION remain with the rights holders. The User
+     receives no trademark license except as necessary for truthful Attribution.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE IV — MANDATORY ATTRIBUTION
+═══════════════════════════════════════════════════════════════════════════════
+
+4.1  The User must provide Attribution in every public context that includes the
+     Mod or Derivative Materials, including videos, streams, server listings,
+     workshop pages, screenshots, and redistribution.
+
+4.2  Attribution for the Company must identify **Iron Will Interactive,
+     formerly Progressive Game Design**, and **Joshua Taylor Harrell** as
+     Chief Executive Officer, Founder, and Owner, where space allows.
+
+4.3  Attribution must also name **Asterisk** and **Kellek**.
+
+4.4  Attribution must be clear, conspicuous, honest, and not minimized.
+
+4.5  Failure to Attribute is a material Breach. The Company may pursue legal
+     remedies, including Injunctive Relief and attorney's fees under Article XI.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE V — PROHIBITION ON REBRANDING AND FALSE OWNERSHIP
+═══════════════════════════════════════════════════════════════════════════════
+
+5.1  Rebranding is prohibited.
+
+5.2  The User may not represent that the User alone authored the Mod in its
+     entirety.
+
+5.3  The User may not remove or obscure copyright notices, this LICENSE, EULA.md,
+     or PRIVACY_POLICY.md from distributions the User controls.
+
+5.4  Peekable access does not grant permission to misrepresent origin.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE VI — PEEKABLE DESIGN; UGC; CONTRIBUTORS; NO PULL REQUESTS
+═══════════════════════════════════════════════════════════════════════════════
+
+6.1  The Repository is Peekable. Extensions are permitted only as UGC under
+     this Article.
+
+6.2  Pull Requests are prohibited. The User must not submit changes via Pull
+     Request or equivalent.
+
+6.3  Only persons on the Shared Contributor List may push UGC to the Repository.
+
+6.4  Contributors should push on days that are not Main Author Days, or at
+     minimum on Contributor Days separate from Main Author Days, to reduce
+     conflict and preserve Maintainer workflow.
+
+6.5  Maintainers may reject, revert, or remove UGC that Breaches these
+     documents or harms project integrity.
+
+6.6  UGC does not transfer ownership of the underlying Mod to Contributors.
+     Contributors grant Maintainers a perpetual license to incorporate UGC into
+     the Repository as Maintainers determine.
+
+6.7  Becoming a Contributor requires Maintainer approval and listing on the
+     Shared Contributor List.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE VII — PROHIBITION ON AI TRAINING
+═══════════════════════════════════════════════════════════════════════════════
+
+7.1  AI Training on the Mod, Repository Content, or Derivative Materials is
+     prohibited.
+
+7.2  The User may not scrape, bulk-extract, or dataset-publish Repository
+     Content for learning systems.
+
+7.3  Violation is a material Breach subject to Injunctive Relief.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE VIII — TERM, TERMINATION, AND CURE
+═══════════════════════════════════════════════════════════════════════════════
+
+8.1  This LICENSE remains effective until terminated.
+
+8.2  The User's rights terminate automatically upon Breach.
+
+8.3  For curable Breaches, Maintainers may provide Notice of Breach. The User
+     may Cure within the Cure Period. If the User fails to Cure, rights
+     terminate upon expiry of the Cure Period.
+
+8.4  For incurable Breaches (including Rebranding, removal of Attribution in
+     public distribution, or AI Training), Maintainers may terminate immediately
+     without Cure.
+
+8.5  Upon termination, the User must cease Use, uninstall the Mod where
+     installed, stop distribution, and destroy copies in the User's control
+     except archival copies required by law.
+
+8.6  Termination does not limit accrued claims.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE IX — INDEMNIFICATION
+═══════════════════════════════════════════════════════════════════════════════
+
+9.1  The User shall indemnify, defend, and hold harmless the Company, Asterisk,
+     Kellek, Maintainers, and their successors from claims, damages, fines,
+     losses, and expenses (including reasonable attorneys' fees) arising from the
+     User's Use, Derivative Materials, Breach, or violation of law or third-party
+     rights.
+
+9.2  The Company may assume defense of any matter subject to indemnification.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE X — GOVERNING LAW, INTERPRETATION, AND VENUE
+═══════════════════════════════════════════════════════════════════════════════
+
+10.1 Governing Law applies without regard to conflict-of-law principles that
+     would apply another jurisdiction's law.
+
+10.2 Contract interpretation follows Oklahoma law, including 15 O.S. § 162
+     (interpretation and usage).
+
+10.3 Exclusive Venue is Oklahoma state and federal courts. Subject to Oklahoma
+     venue statutes, including 12 O.S. §§ 139–140 and related Title 12
+     provisions.
+
+10.4 The User consents to personal jurisdiction in Venue.
+
+10.5 The User waives any objection to Venue unless prohibited by non-waivable
+     law.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE XI — DISPUTE REMEDIES; INJUNCTIVE RELIEF; ATTORNEY'S FEES
+═══════════════════════════════════════════════════════════════════════════════
+
+11.1 Rights holders may seek Injunctive Relief without posting bond where law
+     permits, for Rebranding, missing Attribution, AI Training, or unauthorized
+     distribution.
+
+11.2 In any action to enforce this LICENSE where the Company, Asterisk, or
+     Kellek is the prevailing party, the prevailing party may recover reasonable
+     attorneys' fees and costs from the non-prevailing party.
+
+11.3 Remedies are cumulative.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE XII — INSPECTION AND AUDIT (DISTRIBUTION COMPLIANCE)
+═══════════════════════════════════════════════════════════════════════════════
+
+12.1 If the User publicly distributes Derivative Materials or hosts the Mod for
+     third parties, the Company may request reasonable documentation that
+     Attribution and license terms are included.
+
+12.2 Failure to respond within fifteen (15) days to a good-faith compliance
+     inquiry may be treated as evidence of Breach.
+
+12.3 Inspection rights do not require the Company to access private systems
+     without consent; they apply to publicly accessible distributions.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE XIII — DISCLAIMER OF WARRANTIES
+═══════════════════════════════════════════════════════════════════════════════
+
+13.1 THE MOD AND REPOSITORY CONTENT ARE PROVIDED "AS IS" AND "AS AVAILABLE."
+
+13.2 THE COMPANY, ASTERISK, AND KELLEK DISCLAIM ALL WARRANTIES, EXPRESS,
+     IMPLIED, OR STATUTORY, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR
+     PURPOSE, TITLE, AND NON-INFRINGEMENT.
+
+13.3 NO WARRANTY OF ERROR-FREE OPERATION, SAVE COMPATIBILITY, OR MOD LOAD ORDER
+     IS MADE.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE XIV — LIMITATION OF LIABILITY
+═══════════════════════════════════════════════════════════════════════════════
+
+14.1 TO THE MAXIMUM EXTENT PERMITTED BY OKLAHOMA LAW, NO PARTY SHALL BE LIABLE
+     FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR
+     LOST PROFITS, DATA, OR GOODWILL.
+
+14.2 AGGREGATE DIRECT DAMAGES LIABILITY SHALL NOT EXCEED ONE HUNDRED U.S.
+     DOLLARS (US $100) EXCEPT WHERE PROHIBITED BY LAW.
+
+14.3 Limitations apply to all theories of liability.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE XV — NOTICES
+═══════════════════════════════════════════════════════════════════════════════
+
+15.1 Notices to the Company must be sent to:
+
+     The Company (Iron Will Interactive, formerly Progressive Game Design)
+     Attn: Joshua Taylor Harrell, Chief Executive Officer, Founder, and Owner
+     PZRO / Redemption Overhaul — Legal Notices
+     119 South 6th Street
+     Kingfisher, Oklahoma 73750
+     United States
+
+15.2 Notices to the User may be sent to contact information the User provides
+     in GitHub issues or other channels the User used to interact with the
+     Project, or by posting in the Repository for policy changes.
+
+15.3 Notices are deemed received: (a) on delivery if hand-delivered or courier;
+     (b) three (3) business days after mailing certified U.S. mail; (c) on
+     transmission if email to an address the User provided (with confirmation or
+     non-bounce).
+
+15.4 DMCA Notices must comply with Article XVI and 17 U.S.C. § 512(c)(3).
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE XVI — DMCA COPYRIGHT POLICY
+═══════════════════════════════════════════════════════════════════════════════
+
+16.1 Designated agent for DMCA notices: the address in Article XV with subject
+     line "DMCA Notice."
+
+16.2 Notices must include all elements required by 17 U.S.C. § 512(c)(3).
+
+16.3 Counter-notices must comply with 17 U.S.C. § 512(g).
+
+16.4 Repeat infringers may lose Repository access and distribution rights.
+
+16.5 The Company may remove or disable access to allegedly infringing material
+     in good faith.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE XVII — ASSIGNMENT AND SUBLICENSING
+═══════════════════════════════════════════════════════════════════════════════
+
+17.1 The User may not assign this LICENSE or delegate obligations without prior
+     written consent of the Company.
+
+17.2 Any unauthorized assignment is void.
+
+17.3 The Company may assign rights in connection with succession, merger, or
+     sale of project assets.
+
+17.4 No sublicensing except as expressly allowed in EULA.md for personal Use.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE XVIII — FORCE MAJEURE
+═══════════════════════════════════════════════════════════════════════════════
+
+18.1 Neither party is liable for delay or failure to perform non-monetary
+     obligations due to a Force Majeure Event, provided reasonable notice when
+     practicable.
+
+18.2 Force Majeure does not excuse payment of amounts owed or Breach of
+     Articles IV, V, VI, or VII.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE XIX — SEVERABILITY; ENTIRE AGREEMENT; NO WAIVER; SURVIVAL
+═══════════════════════════════════════════════════════════════════════════════
+
+19.1 Severability: invalid provisions are modified minimally to be enforceable;
+     the remainder survives.
+
+19.2 Entire Agreement: this LICENSE, EULA.md, and PRIVACY_POLICY.md constitute
+     the entire agreement on their subjects and supersede prior understandings.
+
+19.3 No Waiver: failure to enforce is not a Waiver unless in writing signed by
+     the Company.
+
+19.4 Survival: Articles IV, V, VII, IX, X, XI, XIII, XIV, XV, XVI, and XIX
+     survive termination.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE XX — PROJECT ZOMBOID AND THIRD-PARTY CONTENT
+═══════════════════════════════════════════════════════════════════════════════
+
+20.1 The Mod is not affiliated with or endorsed by the Indie Stone.
+
+20.2 Use of Project Zomboid remains under the Indie Stone's terms.
+
+20.3 Third-party assets may be subject to separate licenses embedded in files
+     where applicable.
+
+═══════════════════════════════════════════════════════════════════════════════
+ARTICLE XXI — MISCELLANEOUS
+═══════════════════════════════════════════════════════════════════════════════
+
+21.1 Headings are for convenience only.
+
+21.2 "Including" means "including without limitation."
+
+21.3 This LICENSE may be updated by Maintainers publishing a new version in the
+     Repository; continued Use after notice constitutes Acceptance of non-
+     retroactive changes unless law requires otherwise.
+
+21.4 English version controls.
+
+═══════════════════════════════════════════════════════════════════════════════
+END OF LICENSE — USE SUBJECT TO EULA.md AND PRIVACY_POLICY.md
+═══════════════════════════════════════════════════════════════════════════════
