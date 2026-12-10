@@ -26,7 +26,7 @@
 | **Uninstall** | Run <a href="UNINSTALL.bat"><strong>[UNINSTALL]</strong></a> — removes the mod from your local `mods` folder. |
 | **Enable** | In-game mod list → enable **Redemption Overhaul** → restart. |
 
-Full mod notes, sandbox intent, and paths: [`ProjectREDEMPTION/README.md`](ProjectREDEMPTION/README.md).
+Full mod notes, sandbox intent, and paths: [`ProjectREDEMPTION/README.md`](ProjectREDEMPTION/README.md). Implementation checklist: [`MASTER_PLAN.md`](MASTER_PLAN.md).
 
 ---
 

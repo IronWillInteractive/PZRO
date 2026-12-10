@@ -1174,7 +1174,7 @@
               <tr>
                 <td><span class="stat-name">Zombie walk speed</span><span class="stat-help">How fast undead shuffle or sprint at you.</span></td>
                 <td class="val-same"><div class="cmp-tier-cell"><span class="cmp-tier-label">Mixed speeds</span><span class="tier-dots is-og" data-tier="4" data-tier-max="5" role="img" aria-label="4 of 5"></span><span class="cmp-tier-foot">4 / 5</span></div></td>
-                <td class="val-buff"><div class="cmp-tier-cell"><span class="cmp-tier-label">Shamblers · 0% sprinters</span><span class="tier-dots is-red" data-tier="1" data-tier-max="5" role="img" aria-label="1 of 5"></span><span class="cmp-tier-foot">1 / 5</span></div></td>
+                <td class="val-buff"><div class="cmp-tier-cell"><span class="cmp-tier-label">Mostly shamblers · rare sprinters (~4%)</span><span class="tier-dots is-red" data-tier="2" data-tier-max="5" role="img" aria-label="2 of 5"></span><span class="cmp-tier-foot">2 / 5</span></div></td>
               </tr>
               <tr>
                 <td><span class="stat-name">Hit strength</span><span class="stat-help">How hard each bite and scratch hurts.</span></td>
@@ -1704,8 +1704,8 @@
           <li><strong>Occupations (in-game)</strong> — ability pillars that level from play; engine-start delay tiers by job; loot/craft/vehicle biases tied to profession (matrix on this site is static data only).</li>
           <li><strong>Abilities overhaul</strong> — action-driven ability stats, milestone growth, web traits unlocked by playstyle (beyond vanilla perks/XP).</li>
           <li><strong>Movement &amp; momentum</strong> — higher baseline walk/run, meal/drink speed buffs, long-walk march momentum stacking.</li>
-          <li><strong>Arcade sandbox preset</strong> — shamblers/weak zeds, multi-hit melee, no drag-down, easy vehicles, slower needs / faster stamina, loot multipliers matching the green compare column (tune <code>Apocalypse.lua</code> or a dedicated Redemption preset).</li>
-          <li><strong>RedemptionArcade layer</strong> — <code>defines.lua</code> loot bumps, BOTW-style meal healing on eat, starter cash/cooking kit/duffel, sandbox keys for toggles.</li>
+          <li><strong>Arcade sandbox preset</strong> — mostly shambler-paced zeds with a <strong>low random sprinter %</strong>, weak lore, multi-hit melee, no drag-down, easy vehicles, slower needs / faster stamina, loot multipliers matching the green compare column (tune <code>Apocalypse.lua</code> or a dedicated Redemption preset).</li>
+          <li><strong>RedemptionArcade layer</strong> — <code>media/lua/shared/Redemption/</code> modules (partial): damage multiplier, meal-heal hook shell, occupation hotwire ticks; starter economy &amp; defines loot bumps still TODO.</li>
           <li><strong>Hotwire / vehicles</strong> — on-seat auto-start, skip hotwire minigame when enabled, occupation-scaled engine delay (vanilla <code>ISHotwireVehicle</code> still active).</li>
           <li><strong>Combat polish</strong> — ~2.5× weapon damage toggle; deeper combat pass (root README roadmap).</li>
           <li><strong>Loot &amp; ammo</strong> — ~3–4× effective ammo, boosted box yields, extra full magazines; abundant-roll bias described in compare charts.</li>
@@ -2038,10 +2038,44 @@ Shipped vs roadmap — Trait-web auto trade-offs and the other arcade systems ab
       return grid;
     }
 
+    function sumOgXp(xpMap, keys) {
+      var t = 0;
+      for (var i = 0; i < keys.length; i++) {
+        if (xpMap[keys[i]]) t += xpMap[keys[i]];
+      }
+      return t;
+    }
+
+    function ogXpToTier(sum, bonus) {
+      var s = sum + (bonus || 0);
+      if (s <= 0) return 2;
+      if (s <= 2) return 3;
+      if (s <= 4) return 4;
+      return 5;
+    }
+
+    var OG_XP_KEYS = {
+      combat: ['Aiming', 'Reloading', 'Axe', 'Blunt', 'SmallBlunt', 'LongBlade', 'SmallBlade', 'Spear', 'Strength', 'Fitness', 'Nimble', 'Sprinting'],
+      scavenge: ['Sneak', 'Lightfoot', 'PlantScavenging', 'Trapping', 'Fishing', 'FlintKnapping', 'Tracking'],
+      vehicles: ['Mechanics'],
+      craft: ['Cooking', 'Woodwork', 'Electricity', 'MetalWelding', 'Maintenance', 'Masonry', 'Doctor', 'Farming', 'Tailoring', 'Butchering', 'Husbandry', 'Carving', 'Blacksmith'],
+      engine: ['Mechanics', 'Electricity']
+    };
+
+    function buildVanillaOgPillars(xpMap, traitBonus) {
+      traitBonus = traitBonus || {};
+      return {
+        combat: ogXpToTier(sumOgXp(xpMap, OG_XP_KEYS.combat), traitBonus.combat),
+        scavenge: ogXpToTier(sumOgXp(xpMap, OG_XP_KEYS.scavenge) + (xpMap.Farming || 0) * 0.5, traitBonus.scavenge),
+        vehicles: ogXpToTier(sumOgXp(xpMap, OG_XP_KEYS.vehicles), traitBonus.vehicles),
+        craft: ogXpToTier(sumOgXp(xpMap, OG_XP_KEYS.craft), traitBonus.craft),
+        engine: ogXpToTier(sumOgXp(xpMap, OG_XP_KEYS.engine), traitBonus.engine)
+      };
+    }
+
     function renderOccupationMatrix() {
       var body = document.getElementById('occupation-matrix-body');
       if (!body || !window.OCCUPATION_PROFILES) return;
-      var ogBaseline = { combat: 2, scavenge: 2, vehicles: 2, craft: 2, engine: 2 };
       body.innerHTML = '';
       window.OCCUPATION_PROFILES.forEach(function (row) {
         var tr = document.createElement('tr');
@@ -2051,9 +2085,10 @@ Shipped vs roadmap — Trait-web auto trade-offs and the other arcade systems ab
         tdOg.className = 'val-same';
         var ogNote = document.createElement('p');
         ogNote.className = 'occ-og-flat';
-        ogNote.textContent = 'Perks & XP only — same flat baseline for every job:';
+        ogNote.textContent = row.ogNote || 'Build 42 vanilla XP boosts & granted traits → pillar read (character_professions.txt):';
+        var ogPillars = row.vanillaOg || buildVanillaOgPillars(row.vanillaXp || {}, row.vanillaTraitBonus || {});
         tdOg.appendChild(ogNote);
-        tdOg.appendChild(buildOccPillarGrid(ogBaseline, 'og'));
+        tdOg.appendChild(buildOccPillarGrid(ogPillars, 'og'));
         var tdRed = document.createElement('td');
         tdRed.className = 'val-buff';
         tdRed.appendChild(buildOccPillarGrid(row, 'red'));
@@ -2075,17 +2110,28 @@ Shipped vs roadmap — Trait-web auto trade-offs and the other arcade systems ab
   <script>
   (function () {
     window.OCCUPATION_PROFILES = [
-      { job: 'Burglar', hint: 'Vehicle/web scrapper.', combat: 4, scavenge: 4, vehicles: 5, craft: 2, engine: 5 },
-      { job: 'Mechanic', hint: 'Parts & engines.', combat: 2, scavenge: 3, vehicles: 5, craft: 4, engine: 5 },
-      { job: 'Electrician', hint: 'Power & wiring.', combat: 2, scavenge: 2, vehicles: 4, craft: 4, engine: 4 },
-      { job: 'Engineer', hint: 'Builds & contraptions.', combat: 2, scavenge: 2, vehicles: 3, craft: 5, engine: 4 },
-      { job: 'Repairman', hint: 'Fix-it generalist.', combat: 2, scavenge: 3, vehicles: 4, craft: 4, engine: 4 },
-      { job: 'Chef', hint: 'Arcade meals & mood.', combat: 1, scavenge: 3, vehicles: 2, craft: 5, engine: 3 },
-      { job: 'Farmer', hint: 'Food loop & forage.', combat: 2, scavenge: 4, vehicles: 3, craft: 4, engine: 3 },
-      { job: 'Police Officer', hint: 'Ranged & control.', combat: 5, scavenge: 2, vehicles: 3, craft: 2, engine: 3 },
-      { job: 'Fire Officer', hint: 'Breach & rescue tempo.', combat: 4, scavenge: 2, vehicles: 3, craft: 2, engine: 3 },
-      { job: 'Nurse', hint: 'Health & support.', combat: 1, scavenge: 2, vehicles: 2, craft: 3, engine: 3 },
-      { job: 'Unemployed', hint: 'Blank slate — web catches up in play.', combat: 2, scavenge: 2, vehicles: 2, craft: 2, engine: 2 }
+      { job: 'Burglar', hint: 'Vehicle/web scrapper.', combat: 4, scavenge: 4, vehicles: 5, craft: 2, engine: 5,
+        vanillaXp: { Nimble: 2, Sneak: 2, Lightfoot: 2 }, vanillaTraitBonus: { engine: 2 } },
+      { job: 'Mechanic', hint: 'Parts & engines.', combat: 2, scavenge: 3, vehicles: 5, craft: 4, engine: 5,
+        vanillaXp: { Mechanics: 4, MetalWelding: 1 } },
+      { job: 'Electrician', hint: 'Power & wiring.', combat: 2, scavenge: 2, vehicles: 4, craft: 4, engine: 4,
+        vanillaXp: { Electricity: 5 } },
+      { job: 'Engineer', hint: 'Builds & contraptions.', combat: 2, scavenge: 2, vehicles: 3, craft: 5, engine: 4,
+        vanillaXp: { Electricity: 1, Woodwork: 1, Masonry: 1 } },
+      { job: 'Repairman', hint: 'Fix-it generalist.', combat: 2, scavenge: 3, vehicles: 4, craft: 4, engine: 4,
+        vanillaXp: { Woodwork: 1, Maintenance: 2, SmallBlunt: 1, Masonry: 1 } },
+      { job: 'Chef', hint: 'Arcade meals & mood.', combat: 1, scavenge: 3, vehicles: 2, craft: 5, engine: 3,
+        vanillaXp: { Cooking: 4, Maintenance: 1, SmallBlade: 1, Butchering: 2 } },
+      { job: 'Farmer', hint: 'Food loop & forage.', combat: 2, scavenge: 4, vehicles: 3, craft: 4, engine: 3,
+        vanillaXp: { Farming: 4, Husbandry: 1, Strength: 1 } },
+      { job: 'Police Officer', hint: 'Ranged & control.', combat: 5, scavenge: 2, vehicles: 3, craft: 2, engine: 3,
+        vanillaXp: { Aiming: 4, Reloading: 1, Nimble: 1 } },
+      { job: 'Fire Officer', hint: 'Breach & rescue tempo.', combat: 4, scavenge: 2, vehicles: 3, craft: 2, engine: 3,
+        vanillaXp: { Sprinting: 1, Strength: 1, Fitness: 1, Axe: 1 } },
+      { job: 'Nurse', hint: 'Health & support.', combat: 1, scavenge: 2, vehicles: 2, craft: 3, engine: 3,
+        vanillaXp: { Doctor: 3, Lightfoot: 1, Fitness: 1 } },
+      { job: 'Unemployed', hint: 'Blank slate — web catches up in play.', combat: 2, scavenge: 2, vehicles: 2, craft: 2, engine: 2,
+        vanillaXp: {} }
     ];
     var LOOT_CATS = [
       { id: 'guns', label: 'Guns & ranged gear', color: '#ef4444', og: 1.2, red: 1.6, note: 'Richest combat find category on shelves.', short: 'OG 1.2× on shelves · Redemption 1.6×.', more: 'Apocalypse defaults to 1.2× for ranged loot. Redemption bumps ranged spawns for more firearm variety per run.' },

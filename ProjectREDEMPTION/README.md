@@ -23,7 +23,7 @@
 
 Redemption targets **fun survival** instead of grim attrition:
 
-- **Fast TTK zombies** — weaker sandbox zombie lore (low toughness/strength/armor, shamblers, multi-hit melee, no drag-down) so fights end quickly.
+- **Fast TTK zombies** — weaker sandbox zombie lore (low toughness/strength/armor, mostly shamblers with a **low random sprinter %**, multi-hit melee, no drag-down) so fights end quickly.
 - **Rich loot** — higher `*LootNew` sandbox multipliers and global loot modifiers in `defines.lua` so food, tools, cookware, and ammo categories spawn more often.
 - **BOTW-style meal healing** — eating (especially cooked meals) restores general health via `Redemption/RedemptionArcade.lua`, on top of normal hunger/thirst.
 - **Starter economy** — new characters receive cash bundles, loose money, a cooking kit, and a duffel; vanilla starter kit remains enabled in the default Apocalypse preset shipped with the mod.
@@ -60,7 +60,7 @@ Vanilla boxes (e.g. `OpenBoxOfBullets20` / `50`) remain the base recipes; the ar
 | Setting | Default intent |
 |--------|----------------|
 | `WeaponDamageMultiplier` | **2.5×** melee and firearm hit damage vs vanilla (host-adjustable) |
-| Toggle | Off = vanilla damage; On = applies on hit via `Events.OnWeaponHitXp` / instance damage scaling |
+| Toggle | Off = vanilla damage; On = applies extra hit damage via `Events.OnWeaponHitXp` (uses hit `damage` param) |
 
 Keeps TTK low even when sandbox zombie toughness is raised for special servers.
 
