@@ -1,0 +1,809 @@
+version = 1
+tileset
+{
+    file = ramps_01
+    size = 8,32
+    id = 1
+    // ramps_01_0
+    tile
+    {
+        xy = 0,0
+        PhysicsMesh = ramp20segment1n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 5
+        solidfloor = 
+    }
+    // ramps_01_1
+    tile
+    {
+        xy = 1,0
+        PhysicsMesh = ramp20segment2n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 10
+        SlopedSurfaceHeightMin = 5
+        solidfloor = 
+    }
+    // ramps_01_2
+    tile
+    {
+        xy = 2,0
+        PhysicsMesh = ramp20segment3n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 15
+        SlopedSurfaceHeightMin = 10
+        solidfloor = 
+    }
+    // ramps_01_3
+    tile
+    {
+        xy = 3,0
+        PhysicsMesh = ramp20segment4n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 20
+        SlopedSurfaceHeightMin = 15
+        solidfloor = 
+    }
+    // ramps_01_4
+    tile
+    {
+        xy = 4,0
+        PhysicsMesh = ramp20segment5n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 25
+        SlopedSurfaceHeightMin = 20
+        solidfloor = 
+    }
+    // ramps_01_5
+    tile
+    {
+        xy = 5,0
+        PhysicsMesh = ramp20segment6n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 30
+        SlopedSurfaceHeightMin = 25
+        solidfloor = 
+    }
+    // ramps_01_6
+    tile
+    {
+        xy = 6,0
+        PhysicsMesh = ramp20segment7n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 35
+        SlopedSurfaceHeightMin = 30
+        solidfloor = 
+    }
+    // ramps_01_7
+    tile
+    {
+        xy = 7,0
+        PhysicsMesh = ramp20segment8n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 40
+        SlopedSurfaceHeightMin = 35
+        solidfloor = 
+    }
+    // ramps_01_8
+    tile
+    {
+        xy = 0,1
+        PhysicsMesh = ramp20segment9n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 45
+        SlopedSurfaceHeightMin = 40
+        solidfloor = 
+    }
+    // ramps_01_9
+    tile
+    {
+        xy = 1,1
+        PhysicsMesh = ramp20segment10n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 50
+        SlopedSurfaceHeightMin = 45
+        solidfloor = 
+    }
+    // ramps_01_10
+    tile
+    {
+        xy = 2,1
+        PhysicsMesh = ramp20segment11n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 55
+        SlopedSurfaceHeightMin = 50
+        solidfloor = 
+    }
+    // ramps_01_11
+    tile
+    {
+        xy = 3,1
+        PhysicsMesh = ramp20segment12n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 60
+        SlopedSurfaceHeightMin = 55
+        solidfloor = 
+    }
+    // ramps_01_12
+    tile
+    {
+        xy = 4,1
+        PhysicsMesh = ramp20segment13n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 65
+        SlopedSurfaceHeightMin = 60
+        solidfloor = 
+    }
+    // ramps_01_13
+    tile
+    {
+        xy = 5,1
+        PhysicsMesh = ramp20segment14n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 70
+        SlopedSurfaceHeightMin = 65
+        solidfloor = 
+    }
+    // ramps_01_14
+    tile
+    {
+        xy = 6,1
+        PhysicsMesh = ramp20segment15n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 75
+        SlopedSurfaceHeightMin = 70
+        solidfloor = 
+    }
+    // ramps_01_15
+    tile
+    {
+        xy = 7,1
+        PhysicsMesh = ramp20segment16n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 80
+        SlopedSurfaceHeightMin = 75
+        solidfloor = 
+    }
+    // ramps_01_16
+    tile
+    {
+        xy = 0,2
+        PhysicsMesh = ramp20segment17n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 85
+        SlopedSurfaceHeightMin = 80
+        solidfloor = 
+    }
+    // ramps_01_17
+    tile
+    {
+        xy = 1,2
+        PhysicsMesh = ramp20segment18n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 90
+        SlopedSurfaceHeightMin = 85
+        solidfloor = 
+    }
+    // ramps_01_18
+    tile
+    {
+        xy = 2,2
+        PhysicsMesh = ramp20segment19n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 95
+        SlopedSurfaceHeightMin = 90
+        solidfloor = 
+    }
+    // ramps_01_19
+    tile
+    {
+        xy = 3,2
+        PhysicsMesh = ramp20segment20n
+        SlopedSurfaceDirection = N
+        SlopedSurfaceHeightMax = 100
+        SlopedSurfaceHeightMin = 95
+        solidfloor = 
+    }
+    // ramps_01_23
+    tile
+    {
+        xy = 7,2
+        solidfloor = 
+    }
+    // ramps_01_24
+    tile
+    {
+        xy = 0,3
+        PhysicsMesh = ramp20segment1s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 5
+        solidfloor = 
+    }
+    // ramps_01_25
+    tile
+    {
+        xy = 1,3
+        PhysicsMesh = ramp20segment2s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 10
+        SlopedSurfaceHeightMin = 5
+        solidfloor = 
+    }
+    // ramps_01_26
+    tile
+    {
+        xy = 2,3
+        PhysicsMesh = ramp20segment3s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 15
+        SlopedSurfaceHeightMin = 10
+        solidfloor = 
+    }
+    // ramps_01_27
+    tile
+    {
+        xy = 3,3
+        PhysicsMesh = ramp20segment4s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 20
+        SlopedSurfaceHeightMin = 15
+        solidfloor = 
+    }
+    // ramps_01_28
+    tile
+    {
+        xy = 4,3
+        PhysicsMesh = ramp20segment5s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 25
+        SlopedSurfaceHeightMin = 20
+        solidfloor = 
+    }
+    // ramps_01_29
+    tile
+    {
+        xy = 5,3
+        PhysicsMesh = ramp20segment6s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 30
+        SlopedSurfaceHeightMin = 25
+        solidfloor = 
+    }
+    // ramps_01_30
+    tile
+    {
+        xy = 6,3
+        PhysicsMesh = ramp20segment7s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 35
+        SlopedSurfaceHeightMin = 30
+        solidfloor = 
+    }
+    // ramps_01_31
+    tile
+    {
+        xy = 7,3
+        PhysicsMesh = ramp20segment8s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 40
+        SlopedSurfaceHeightMin = 35
+        solidfloor = 
+    }
+    // ramps_01_32
+    tile
+    {
+        xy = 0,4
+        PhysicsMesh = ramp20segment9s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 45
+        SlopedSurfaceHeightMin = 40
+        solidfloor = 
+    }
+    // ramps_01_33
+    tile
+    {
+        xy = 1,4
+        PhysicsMesh = ramp20segment10s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 50
+        SlopedSurfaceHeightMin = 45
+        solidfloor = 
+    }
+    // ramps_01_34
+    tile
+    {
+        xy = 2,4
+        PhysicsMesh = ramp20segment11s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 55
+        SlopedSurfaceHeightMin = 50
+        solidfloor = 
+    }
+    // ramps_01_35
+    tile
+    {
+        xy = 3,4
+        PhysicsMesh = ramp20segment12s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 60
+        SlopedSurfaceHeightMin = 55
+        solidfloor = 
+    }
+    // ramps_01_36
+    tile
+    {
+        xy = 4,4
+        PhysicsMesh = ramp20segment13s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 65
+        SlopedSurfaceHeightMin = 60
+        solidfloor = 
+    }
+    // ramps_01_37
+    tile
+    {
+        xy = 5,4
+        PhysicsMesh = ramp20segment14s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 70
+        SlopedSurfaceHeightMin = 65
+        solidfloor = 
+    }
+    // ramps_01_38
+    tile
+    {
+        xy = 6,4
+        PhysicsMesh = ramp20segment15s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 75
+        SlopedSurfaceHeightMin = 70
+        solidfloor = 
+    }
+    // ramps_01_39
+    tile
+    {
+        xy = 7,4
+        PhysicsMesh = ramp20segment16s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 80
+        SlopedSurfaceHeightMin = 75
+        solidfloor = 
+    }
+    // ramps_01_40
+    tile
+    {
+        xy = 0,5
+        PhysicsMesh = ramp20segment17s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 85
+        SlopedSurfaceHeightMin = 80
+        solidfloor = 
+    }
+    // ramps_01_41
+    tile
+    {
+        xy = 1,5
+        PhysicsMesh = ramp20segment18s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 90
+        SlopedSurfaceHeightMin = 85
+        solidfloor = 
+    }
+    // ramps_01_42
+    tile
+    {
+        xy = 2,5
+        PhysicsMesh = ramp20segment19s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 95
+        SlopedSurfaceHeightMin = 90
+        solidfloor = 
+    }
+    // ramps_01_43
+    tile
+    {
+        xy = 3,5
+        PhysicsMesh = ramp20segment20s
+        SlopedSurfaceDirection = S
+        SlopedSurfaceHeightMax = 100
+        SlopedSurfaceHeightMin = 95
+        solidfloor = 
+    }
+    // ramps_01_48
+    tile
+    {
+        xy = 0,6
+        PhysicsMesh = ramp20segment1w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 5
+        solidfloor = 
+    }
+    // ramps_01_49
+    tile
+    {
+        xy = 1,6
+        PhysicsMesh = ramp20segment2w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 10
+        SlopedSurfaceHeightMin = 5
+        solidfloor = 
+    }
+    // ramps_01_50
+    tile
+    {
+        xy = 2,6
+        PhysicsMesh = ramp20segment3w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 15
+        SlopedSurfaceHeightMin = 10
+        solidfloor = 
+    }
+    // ramps_01_51
+    tile
+    {
+        xy = 3,6
+        PhysicsMesh = ramp20segment4w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 20
+        SlopedSurfaceHeightMin = 15
+        solidfloor = 
+    }
+    // ramps_01_52
+    tile
+    {
+        xy = 4,6
+        PhysicsMesh = ramp20segment5w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 25
+        SlopedSurfaceHeightMin = 20
+        solidfloor = 
+    }
+    // ramps_01_53
+    tile
+    {
+        xy = 5,6
+        PhysicsMesh = ramp20segment6w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 30
+        SlopedSurfaceHeightMin = 25
+        solidfloor = 
+    }
+    // ramps_01_54
+    tile
+    {
+        xy = 6,6
+        PhysicsMesh = ramp20segment7w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 35
+        SlopedSurfaceHeightMin = 30
+        solidfloor = 
+    }
+    // ramps_01_55
+    tile
+    {
+        xy = 7,6
+        PhysicsMesh = ramp20segment8w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 40
+        SlopedSurfaceHeightMin = 35
+        solidfloor = 
+    }
+    // ramps_01_56
+    tile
+    {
+        xy = 0,7
+        PhysicsMesh = ramp20segment9w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 45
+        SlopedSurfaceHeightMin = 40
+        solidfloor = 
+    }
+    // ramps_01_57
+    tile
+    {
+        xy = 1,7
+        PhysicsMesh = ramp20segment10w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 50
+        SlopedSurfaceHeightMin = 45
+        solidfloor = 
+    }
+    // ramps_01_58
+    tile
+    {
+        xy = 2,7
+        PhysicsMesh = ramp20segment11w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 55
+        SlopedSurfaceHeightMin = 50
+        solidfloor = 
+    }
+    // ramps_01_59
+    tile
+    {
+        xy = 3,7
+        PhysicsMesh = ramp20segment12w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 60
+        SlopedSurfaceHeightMin = 55
+        solidfloor = 
+    }
+    // ramps_01_60
+    tile
+    {
+        xy = 4,7
+        PhysicsMesh = ramp20segment13w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 65
+        SlopedSurfaceHeightMin = 60
+        solidfloor = 
+    }
+    // ramps_01_61
+    tile
+    {
+        xy = 5,7
+        PhysicsMesh = ramp20segment14w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 70
+        SlopedSurfaceHeightMin = 65
+        solidfloor = 
+    }
+    // ramps_01_62
+    tile
+    {
+        xy = 6,7
+        PhysicsMesh = ramp20segment15w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 75
+        SlopedSurfaceHeightMin = 70
+        solidfloor = 
+    }
+    // ramps_01_63
+    tile
+    {
+        xy = 7,7
+        PhysicsMesh = ramp20segment16w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 80
+        SlopedSurfaceHeightMin = 75
+        solidfloor = 
+    }
+    // ramps_01_64
+    tile
+    {
+        xy = 0,8
+        PhysicsMesh = ramp20segment17w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 85
+        SlopedSurfaceHeightMin = 80
+        solidfloor = 
+    }
+    // ramps_01_65
+    tile
+    {
+        xy = 1,8
+        PhysicsMesh = ramp20segment18w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 90
+        SlopedSurfaceHeightMin = 85
+        solidfloor = 
+    }
+    // ramps_01_66
+    tile
+    {
+        xy = 2,8
+        PhysicsMesh = ramp20segment19w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 95
+        SlopedSurfaceHeightMin = 90
+        solidfloor = 
+    }
+    // ramps_01_67
+    tile
+    {
+        xy = 3,8
+        PhysicsMesh = ramp20segment20w
+        SlopedSurfaceDirection = W
+        SlopedSurfaceHeightMax = 100
+        SlopedSurfaceHeightMin = 95
+        solidfloor = 
+    }
+    // ramps_01_72
+    tile
+    {
+        xy = 0,9
+        PhysicsMesh = ramp20segment1e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 5
+        solidfloor = 
+    }
+    // ramps_01_73
+    tile
+    {
+        xy = 1,9
+        PhysicsMesh = ramp20segment2e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 10
+        SlopedSurfaceHeightMin = 5
+        solidfloor = 
+    }
+    // ramps_01_74
+    tile
+    {
+        xy = 2,9
+        PhysicsMesh = ramp20segment3e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 15
+        SlopedSurfaceHeightMin = 10
+        solidfloor = 
+    }
+    // ramps_01_75
+    tile
+    {
+        xy = 3,9
+        PhysicsMesh = ramp20segment4e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 20
+        SlopedSurfaceHeightMin = 15
+        solidfloor = 
+    }
+    // ramps_01_76
+    tile
+    {
+        xy = 4,9
+        PhysicsMesh = ramp20segment5e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 25
+        SlopedSurfaceHeightMin = 20
+        solidfloor = 
+    }
+    // ramps_01_77
+    tile
+    {
+        xy = 5,9
+        PhysicsMesh = ramp20segment6e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 30
+        SlopedSurfaceHeightMin = 25
+        solidfloor = 
+    }
+    // ramps_01_78
+    tile
+    {
+        xy = 6,9
+        PhysicsMesh = ramp20segment7e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 35
+        SlopedSurfaceHeightMin = 30
+        solidfloor = 
+    }
+    // ramps_01_79
+    tile
+    {
+        xy = 7,9
+        PhysicsMesh = ramp20segment8e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 40
+        SlopedSurfaceHeightMin = 35
+        solidfloor = 
+    }
+    // ramps_01_80
+    tile
+    {
+        xy = 0,10
+        PhysicsMesh = ramp20segment9e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 45
+        SlopedSurfaceHeightMin = 40
+        solidfloor = 
+    }
+    // ramps_01_81
+    tile
+    {
+        xy = 1,10
+        PhysicsMesh = ramp20segment10e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 50
+        SlopedSurfaceHeightMin = 45
+        solidfloor = 
+    }
+    // ramps_01_82
+    tile
+    {
+        xy = 2,10
+        PhysicsMesh = ramp20segment11e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 55
+        SlopedSurfaceHeightMin = 50
+        solidfloor = 
+    }
+    // ramps_01_83
+    tile
+    {
+        xy = 3,10
+        PhysicsMesh = ramp20segment12e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 60
+        SlopedSurfaceHeightMin = 55
+        solidfloor = 
+    }
+    // ramps_01_84
+    tile
+    {
+        xy = 4,10
+        PhysicsMesh = ramp20segment13e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 65
+        SlopedSurfaceHeightMin = 60
+        solidfloor = 
+    }
+    // ramps_01_85
+    tile
+    {
+        xy = 5,10
+        PhysicsMesh = ramp20segment14e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 70
+        SlopedSurfaceHeightMin = 65
+        solidfloor = 
+    }
+    // ramps_01_86
+    tile
+    {
+        xy = 6,10
+        PhysicsMesh = ramp20segment15e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 75
+        SlopedSurfaceHeightMin = 70
+        solidfloor = 
+    }
+    // ramps_01_87
+    tile
+    {
+        xy = 7,10
+        PhysicsMesh = ramp20segment16e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 80
+        SlopedSurfaceHeightMin = 75
+        solidfloor = 
+    }
+    // ramps_01_88
+    tile
+    {
+        xy = 0,11
+        PhysicsMesh = ramp20segment17e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 85
+        SlopedSurfaceHeightMin = 80
+        solidfloor = 
+    }
+    // ramps_01_89
+    tile
+    {
+        xy = 1,11
+        PhysicsMesh = ramp20segment18e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 90
+        SlopedSurfaceHeightMin = 85
+        solidfloor = 
+    }
+    // ramps_01_90
+    tile
+    {
+        xy = 2,11
+        PhysicsMesh = ramp20segment19e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 95
+        SlopedSurfaceHeightMin = 90
+        solidfloor = 
+    }
+    // ramps_01_91
+    tile
+    {
+        xy = 3,11
+        PhysicsMesh = ramp20segment20e
+        SlopedSurfaceDirection = E
+        SlopedSurfaceHeightMax = 100
+        SlopedSurfaceHeightMin = 95
+        solidfloor = 
+    }
+}
