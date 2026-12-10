@@ -977,8 +977,9 @@
       <p class="compare-intro">Here&apos;s everything Redemption changes, in plain English.</p>
       <p class="compare-note">
         These numbers come from the mod&apos;s default world rules — the same <strong>Apocalypse</strong> setup Build 42 uses out of the box.
-        In this release they match unmodded Build 42 unless a row calls out a difference.
-        <strong>Green</strong> means Redemption adds or changes something today.
+        <strong>42 OG</strong> is a fresh Apocalypse world in unmodded Build 42.
+        <strong>Redemption</strong> is the mod&apos;s arcade preset — faster fights, richer loot, lighter needs, and expanded cooking.
+        <strong>Green</strong> marks Redemption values that differ from OG.
       </p>
       <div class="compare-legend">
         <span><i class="swatch swatch-og" aria-hidden="true"></i> Build 42 original</span>
@@ -991,20 +992,20 @@
           <strong class="arrow-up">Custom main-menu art</strong>
           <p>Original: default title screen · Redemption: Project REDEMPTION logo on the main menu.</p>
         </div>
-        <div class="callout parity">
+        <div class="callout buff">
           <div class="callout-tag">At a glance</div>
-          <strong class="arrow-flat">Gameplay numbers today</strong>
-          <p>Combat, survival, loot, and driving settings below are the same as a fresh Apocalypse world in Build 42.</p>
+          <strong class="arrow-up">Arcade survival layer</strong>
+          <p>Redemption lowers zombie threat, bumps loot rolls, slows need drain, and speeds recovery — tuned for replayable runs.</p>
         </div>
-        <div class="callout parity">
+        <div class="callout buff">
           <div class="callout-tag">Combat</div>
-          <strong class="arrow-flat">One zombie per swing</strong>
-          <p>Original: off · Redemption: off — each melee hit still tags one zombie.</p>
+          <strong class="arrow-up">Multi-hit melee</strong>
+          <p>Original: one zed per swing · Redemption: on — wider swings clear crowds faster.</p>
         </div>
-        <div class="callout parity">
+        <div class="callout buff">
           <div class="callout-tag">Combat</div>
-          <strong class="arrow-flat">Ground grabs when crowded</strong>
-          <p>Original: on · Redemption: on — zombies can pull you down in a pile.</p>
+          <strong class="arrow-up">No drag-down piles</strong>
+          <p>Original: on · Redemption: off — standing in a horde is less likely to instant-fail you.</p>
         </div>
       </div>
 
@@ -1024,37 +1025,37 @@
               <tr>
                 <td><span class="stat-name">Walking speed</span><span class="stat-help">How fast zombies shuffle or sprint at you.</span></td>
                 <td class="val-same">Mixed speeds (4 of 5 on the sandbox slider)</td>
-                <td class="val-same">Same — mixed speeds (4 of 5)</td>
+                <td class="val-buff">Shamblers (1 of 5) — 0% sprinters</td>
               </tr>
               <tr>
                 <td><span class="stat-name">Hit strength</span><span class="stat-help">How hard each bite and scratch hurts.</span></td>
                 <td class="val-same">Normal (2 of 5)</td>
-                <td class="val-same">Same — normal (2 of 5)</td>
+                <td class="val-buff">Weak (1 of 5) — lighter scratches</td>
               </tr>
               <tr>
                 <td><span class="stat-name">How tough zeds are</span><span class="stat-help">Extra blows needed on sturdier zombies.</span></td>
                 <td class="val-same">Random mix (4 of 5)</td>
-                <td class="val-same">Same — random mix (4 of 5)</td>
+                <td class="val-buff">Fragile (1 of 5) — fast TTK</td>
               </tr>
               <tr>
                 <td><span class="stat-name">Built-in armor</span><span class="stat-help">Baseline damage reduction on some undead.</span></td>
                 <td class="val-same">2× baseline toughness</td>
-                <td class="val-same">Same — 2× baseline toughness</td>
+                <td class="val-buff">0.5× armor factor — less sponge</td>
               </tr>
               <tr>
                 <td><span class="stat-name">How many zombies on the map</span><span class="stat-help">Overall spawner density.</span></td>
                 <td class="val-same">Normal — 0.65 population scale</td>
-                <td class="val-same">Same — 0.65 population scale</td>
+                <td class="val-same">0.65 population scale (unchanged)</td>
               </tr>
               <tr>
                 <td><span class="stat-name">One zombie per melee swing</span><span class="stat-help">Wide swings do not cleave crowds by default.</span></td>
                 <td class="val-same">Off</td>
-                <td class="val-same">Same — off</td>
+                <td class="val-buff">On — multi-hit cleave</td>
               </tr>
               <tr>
                 <td><span class="stat-name">Knocked down in a pile</span><span class="stat-help">Standing in a mob risks a drag-down attack.</span></td>
                 <td class="val-same">On</td>
-                <td class="val-same">Same — on</td>
+                <td class="val-buff">Off — no drag-down</td>
               </tr>
             </tbody>
           </table>
@@ -1077,12 +1078,17 @@
               <tr>
                 <td><span class="stat-name">Hunger, thirst &amp; mood drain</span><span class="stat-help">How quickly needs tick down while you play.</span></td>
                 <td class="val-same">Normal pace (3 of 5)</td>
-                <td class="val-same">Same — normal pace (3 of 5)</td>
+                <td class="val-buff">Slow drain (1 of 5) — lighter daily loop</td>
               </tr>
               <tr>
                 <td><span class="stat-name">Stamina recovery after sprinting</span><span class="stat-help">How fast endurance comes back when you rest.</span></td>
                 <td class="val-same">Normal (3 of 5)</td>
-                <td class="val-same">Same — normal (3 of 5)</td>
+                <td class="val-buff">Fast regen (5 of 5)</td>
+              </tr>
+              <tr>
+                <td><span class="stat-name">Cooking &amp; mood</span><span class="stat-help">Meal prep, boredom, and comfort tied to food.</span></td>
+                <td class="val-same">Vanilla recipes &amp; mood rules</td>
+                <td class="val-buff">Expanded arcade recipes · meal heals · mood rewards cooking</td>
               </tr>
             </tbody>
           </table>
@@ -1105,7 +1111,7 @@
               <tr>
                 <td><span class="stat-name">Easy vehicle mode</span><span class="stat-help">Simpler starts, brakes, and general car hassle.</span></td>
                 <td class="val-same">Off (standard driving)</td>
-                <td class="val-same">Same — off (standard driving)</td>
+                <td class="val-buff">On — easier starts &amp; vehicle QoL</td>
               </tr>
             </tbody>
           </table>
@@ -1147,32 +1153,32 @@
               <tr>
                 <td><span class="stat-name">Food in buildings</span><span class="stat-help">Kitchens, shops, and fridges.</span></td>
                 <td class="val-same">0.8× abundance</td>
-                <td class="val-same">Same — 0.8× (unchanged from 42 OG)</td>
+                <td class="val-buff">1.4× — fuller kitchens &amp; shops</td>
               </tr>
               <tr>
                 <td><span class="stat-name">Extra food pass (world-wide)</span><span class="stat-help">Second roll that tweaks food everywhere.</span></td>
                 <td class="val-same">0.6× (60% of baseline)</td>
-                <td class="val-same">Same — 0.6× (unchanged from 42 OG)</td>
+                <td class="val-buff">1.0× — baseline second pass</td>
               </tr>
               <tr>
                 <td><span class="stat-name">Ammo piles</span><span class="stat-help">Bullets and magazines in shops and stashes.</span></td>
                 <td class="val-same">0.6× abundance</td>
-                <td class="val-same">Same — 0.6× (unchanged from 42 OG)</td>
+                <td class="val-buff">2.4× (~4× effective with arcade rolls)</td>
               </tr>
               <tr>
                 <td><span class="stat-name">Guns &amp; ranged gear</span><span class="stat-help">Firearms and related loot.</span></td>
                 <td class="val-same">1.2× (20% above baseline)</td>
-                <td class="val-same">Same — 1.2× (unchanged from 42 OG)</td>
+                <td class="val-buff">1.6× — more ranged finds</td>
               </tr>
               <tr>
                 <td><span class="stat-name">Melee weapons &amp; tools</span><span class="stat-help">Axes, bats, and similar finds.</span></td>
                 <td class="val-same">0.6× abundance</td>
-                <td class="val-same">Same — 0.6× (unchanged from 42 OG)</td>
+                <td class="val-buff">1.0× — baseline melee rate</td>
               </tr>
               <tr>
                 <td><span class="stat-name">Junk &amp; everyday items</span><span class="stat-help">General supplies multiplier.</span></td>
-                <td class="val-same">2.0× (double common drops)</td>
-                <td class="val-same">Same — 2.0× (unchanged from 42 OG)</td>
+                <td class="val-same">0.8× other loot category</td>
+                <td class="val-buff">1.4× other + abundant roll bias</td>
               </tr>
             </tbody>
           </table>
@@ -1181,31 +1187,31 @@
           <div class="cmp-row">
             <div class="cmp-label">
               <span>Guns on shelves (relative)</span>
-              <span class="cmp-values"><span class="og">1.2×</span> · <span class="red">1.2×</span> — unchanged</span>
+              <span class="cmp-values"><span class="og">1.2×</span> · <span class="red">1.6×</span></span>
             </div>
             <div class="bar-pair">
-              <div class="bar-line"><span>42 OG</span><div class="bar-track"><div class="bar-fill bar-fill-og" style="width:100%"></div></div></div>
+              <div class="bar-line"><span>42 OG</span><div class="bar-track"><div class="bar-fill bar-fill-og" style="width:75%"></div></div></div>
               <div class="bar-line"><span>Redemption</span><div class="bar-track"><div class="bar-fill bar-fill-red" style="width:100%"></div></div></div>
             </div>
           </div>
           <div class="cmp-row">
             <div class="cmp-label">
-              <span>Everyday junk &amp; supplies</span>
-              <span class="cmp-values"><span class="og">2.0×</span> · <span class="red">2.0×</span> — unchanged</span>
+              <span>Ammo on shelves (relative)</span>
+              <span class="cmp-values"><span class="og">0.6×</span> · <span class="red">2.4×</span></span>
             </div>
             <div class="bar-pair">
-              <div class="bar-line"><span>42 OG</span><div class="bar-track"><div class="bar-fill bar-fill-og" style="width:100%"></div></div></div>
+              <div class="bar-line"><span>42 OG</span><div class="bar-track"><div class="bar-fill bar-fill-og" style="width:25%"></div></div></div>
               <div class="bar-line"><span>Redemption</span><div class="bar-track"><div class="bar-fill bar-fill-red" style="width:100%"></div></div></div>
             </div>
           </div>
           <div class="cmp-row">
             <div class="cmp-label">
               <span>Food in kitchens (relative)</span>
-              <span class="cmp-values"><span class="og">0.8×</span> · <span class="red">0.8×</span> — unchanged</span>
+              <span class="cmp-values"><span class="og">0.8×</span> · <span class="red">1.4×</span></span>
             </div>
             <div class="bar-pair">
-              <div class="bar-line"><span>42 OG</span><div class="bar-track"><div class="bar-fill bar-fill-og" style="width:67%"></div></div></div>
-              <div class="bar-line"><span>Redemption</span><div class="bar-track"><div class="bar-fill bar-fill-red" style="width:67%"></div></div></div>
+              <div class="bar-line"><span>42 OG</span><div class="bar-track"><div class="bar-fill bar-fill-og" style="width:57%"></div></div></div>
+              <div class="bar-line"><span>Redemption</span><div class="bar-track"><div class="bar-fill bar-fill-red" style="width:100%"></div></div></div>
             </div>
           </div>
         </div>
@@ -1426,11 +1432,11 @@ This is the arcade-survival intent of Project REDEMPTION: same Knox County, more
     });
 
     function statMore(name, short) {
-      return short + ' On this page, Redemption is compared to a fresh Build 42 Apocalypse world. Unless a cell is highlighted in green, Redemption uses the same sandbox number as vanilla for “' + name + '”.';
+      return short + ' Redemption is compared to a fresh Build 42 Apocalypse world. Green cells are tuned arcade values; grey cells match OG on that sandbox option (“' + name + '”).';
     }
 
     function valueMore(stat, column, value) {
-      return 'Column: ' + column + '. Shown value: “' + value + '”. For “' + stat + '”, this is what that preset applies in-game. Matching “Same” lines mean Redemption did not change that sandbox option in this release.';
+      return 'Column: ' + column + '. Value: “' + value + '”. For “' + stat + '”, this is what that preset applies in-game. Green = Redemption changed it; grey = same sandbox number as Apocalypse.';
     }
 
     function attachEye(host, title, short, more) {
@@ -1444,7 +1450,7 @@ This is the arcade-survival intent of Project REDEMPTION: same Knox County, more
       document.querySelectorAll('.compare-intro, .compare-note').forEach(function (el, i) {
         var title = el.classList.contains('compare-intro') ? 'How It Compares — intro' : 'How It Compares — note ' + (i + 1);
         var s = el.textContent.trim().replace(/\s+/g, ' ');
-        attachEye(el, title, s.slice(0, 160) + (s.length > 160 ? '…' : ''), s + ' Green highlights mark where Redemption actually changes something today (mainly branding).');
+        attachEye(el, title, s.slice(0, 160) + (s.length > 160 ? '…' : ''), s + ' Green table cells list Redemption’s arcade tuning; grey cells match OG on that row.');
       });
 
       document.querySelectorAll('.callout').forEach(function (card) {
@@ -1542,10 +1548,10 @@ This is the arcade-survival intent of Project REDEMPTION: same Knox County, more
   <script>
   (function () {
     var LOOT_CATS = [
-      { id: 'guns', label: 'Guns & ranged gear', color: '#ef4444', og: 1.2, red: 1.2, note: 'Richest combat find category on shelves.', short: 'More firearms and related gear on shelves than baseline.', more: 'Guns use a 1.2× multiplier in the loot tables — about 20% above baseline. Redemption matches Build 42 Apocalypse here.' },
-      { id: 'food', label: 'Food in buildings', color: '#22c55e', og: 0.8, red: 0.8, note: 'Kitchens, shops, and fridges.', short: 'Food spawns at 0.8× — slightly leaner than baseline.', more: 'Kitchens, shops, and fridges roll food at 80% of the default rate. Pie slice size reflects share of total multipliers; Redemption unchanged vs Apocalypse.' },
-      { id: 'ammo', label: 'Ammo piles', color: '#3b82f6', og: 0.6, red: 0.6, note: 'Bullets and magazines in shops and stashes.', short: 'Ammo is scarcer at 0.6× abundance.', more: 'Magazines and loose rounds appear less often than baseline. Same in Redemption and vanilla Apocalypse on this page.' },
-      { id: 'melee', label: 'Melee weapons & tools', color: '#eab308', og: 0.6, red: 0.6, note: 'Axes, bats, and similar finds.', short: 'Melee tools and weapons at 0.6×.', more: 'Axes, bats, and similar finds are rolled at 60% of baseline frequency. Matches vanilla Apocalypse in this release.' }
+      { id: 'guns', label: 'Guns & ranged gear', color: '#ef4444', og: 1.2, red: 1.6, note: 'Richest combat find category on shelves.', short: 'OG 1.2× on shelves · Redemption 1.6×.', more: 'Apocalypse defaults to 1.2× for ranged loot. Redemption bumps ranged spawns for more firearm variety per run.' },
+      { id: 'food', label: 'Food in buildings', color: '#22c55e', og: 0.8, red: 1.4, note: 'Kitchens, shops, and fridges.', short: 'OG 0.8× · Redemption 1.4× building food.', more: 'Vanilla Apocalypse runs leaner kitchens. Redemption raises FoodLootNew and global food passes so cooking chains stay stocked.' },
+      { id: 'ammo', label: 'Ammo piles', color: '#3b82f6', og: 0.6, red: 2.4, note: 'Bullets and magazines in shops and stashes.', short: 'OG 0.6× · Redemption 2.4× sandbox ammo.', more: 'Base Apocalypse ammo is scarce at 0.6×. Redemption targets roughly 3–4× effective ammo between sandbox multipliers and arcade bonus rolls.' },
+      { id: 'melee', label: 'Melee weapons & tools', color: '#eab308', og: 0.6, red: 1.0, note: 'Axes, bats, and similar finds.', short: 'OG 0.6× · Redemption 1.0× baseline melee.', more: 'Melee tools move from 60% of baseline up to a full 1.0× rate so backup weapons appear more often.' }
     ];
 
     var legendEl = document.getElementById('loot-pie-legend');
