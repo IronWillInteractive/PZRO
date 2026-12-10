@@ -1,0 +1,54 @@
+# Deploy PZRO landing page and static assets (not the full mod tree)
+name: Deploy static content to Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Prepare Pages artifact
+        run: |
+          set -euo pipefail
+          mkdir -p _site/ProjectREDEMPTION/showcase
+          cp index.html INSTALL.bat UNINSTALL.bat _site/
+          cp -r ProjectREDEMPTION/showcase/. _site/ProjectREDEMPTION/showcase/
+          if [ -d ProjectREDEMPTION/legal ]; then
+            cp -r ProjectREDEMPTION/legal _site/ProjectREDEMPTION/
+          fi
+          if [ -f ProjectREDEMPTION/README.md ]; then
+            cp ProjectREDEMPTION/README.md _site/ProjectREDEMPTION/
+          fi
+          touch _site/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
