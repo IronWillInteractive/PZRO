@@ -733,6 +733,34 @@
       line-height: 1.45;
       max-width: 70ch;
     }
+    .occ-pillar-grid {
+      display: grid;
+      gap: 0.3rem;
+      min-width: 10.5rem;
+    }
+    .occ-pillar {
+      display: grid;
+      grid-template-columns: 3.4rem 1fr auto;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.56rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ash);
+    }
+    .occ-pillar .bar-track--tier { height: 12px; }
+    .occ-pillar .cmp-tier-foot {
+      font-size: 0.56rem;
+      min-width: 2rem;
+      text-align: right;
+    }
+    .occ-og-flat {
+      font-size: 0.82rem;
+      color: var(--ash);
+      margin: 0 0 0.45rem;
+      line-height: 1.35;
+    }
     .cmp-table .stat-examples {
       display: block;
       font-size: 0.78rem;
@@ -1269,8 +1297,22 @@
       </div>
 
       <div class="compare-group" id="occupations-tiers">
-        <h3>Occupations &amp; engine-start tiers</h3>
-        <p class="group-hint">Redemption replaces “everyone needs Burglar” with <strong>one-key / on-seat starts</strong>. Filled dots = how fast the engine catches (5 = near-instant).</p>
+        <h3>Occupations — ability matrix</h3>
+        <p class="group-hint">Each job gets <strong>five ability pillars</strong> (combat, scavenge, vehicles, craft, engine). Redemption shows them as <strong>filled dot bars</strong> (1–5) at character create; pillars level up from what you do and unlock traits on the web. <strong>42 OG</strong> has no matrix — only flat perks/XP.</p>
+        <div class="cmp-table-wrap">
+          <table class="cmp-table" id="occupation-matrix-table">
+            <thead>
+              <tr>
+                <th scope="col">Occupation</th>
+                <th scope="col" class="col-og">42 OG</th>
+                <th scope="col" class="col-red">Redemption · ability pillars (dot bars)</th>
+              </tr>
+            </thead>
+            <tbody id="occupation-matrix-body"></tbody>
+          </table>
+        </div>
+        <h3 style="margin-top:1.75rem">Engine-start tiers</h3>
+        <p class="group-hint">On-seat auto-start replaces “everyone needs Burglar”. <strong>Engine</strong> pillar above matches these delays (5 = near-instant).</p>
         <div class="cmp-table-wrap">
           <table class="cmp-table">
             <thead>
@@ -1877,14 +1919,85 @@ This is the arcade-survival intent of Project REDEMPTION: same Knox County, more
       document.body.setAttribute('data-info-pie-legend-eyes', String(pieLegendExtra));
     }
 
+    function occPillarBar(label, tier, variant) {
+      var wrap = document.createElement('div');
+      wrap.className = 'occ-pillar';
+      var lab = document.createElement('span');
+      lab.textContent = label;
+      var track = document.createElement('div');
+      track.className = 'bar-track bar-track--tier';
+      track.setAttribute('data-tier', String(tier));
+      track.setAttribute('data-tier-max', '5');
+      track.setAttribute('data-tier-variant', variant);
+      var foot = document.createElement('span');
+      foot.className = 'cmp-tier-foot';
+      foot.textContent = tier + ' / 5';
+      wrap.appendChild(lab);
+      wrap.appendChild(track);
+      wrap.appendChild(foot);
+      return wrap;
+    }
+
+    function buildOccPillarGrid(stats, variant) {
+      var grid = document.createElement('div');
+      grid.className = 'occ-pillar-grid';
+      grid.appendChild(occPillarBar('Combat', stats.combat, variant));
+      grid.appendChild(occPillarBar('Scavenge', stats.scavenge, variant));
+      grid.appendChild(occPillarBar('Vehicles', stats.vehicles, variant));
+      grid.appendChild(occPillarBar('Craft', stats.craft, variant));
+      grid.appendChild(occPillarBar('Engine', stats.engine, variant));
+      return grid;
+    }
+
+    function renderOccupationMatrix() {
+      var body = document.getElementById('occupation-matrix-body');
+      if (!body || !window.OCCUPATION_PROFILES) return;
+      var ogBaseline = { combat: 2, scavenge: 2, vehicles: 2, craft: 2, engine: 2 };
+      body.innerHTML = '';
+      window.OCCUPATION_PROFILES.forEach(function (row) {
+        var tr = document.createElement('tr');
+        var tdName = document.createElement('td');
+        tdName.innerHTML = '<span class="stat-name">' + esc(row.job) + '</span><span class="stat-help">' + esc(row.hint || '') + '</span>';
+        var tdOg = document.createElement('td');
+        tdOg.className = 'val-same';
+        var ogNote = document.createElement('p');
+        ogNote.className = 'occ-og-flat';
+        ogNote.textContent = 'Perks & XP only — same flat baseline for every job:';
+        tdOg.appendChild(ogNote);
+        tdOg.appendChild(buildOccPillarGrid(ogBaseline, 'og'));
+        var tdRed = document.createElement('td');
+        tdRed.className = 'val-buff';
+        tdRed.appendChild(buildOccPillarGrid(row, 'red'));
+        tr.appendChild(tdName);
+        tr.appendChild(tdOg);
+        tr.appendChild(tdRed);
+        body.appendChild(tr);
+      });
+      initTierDots();
+    }
+
     window.addEventListener('load', function () {
       initTierDots();
+      renderOccupationMatrix();
       initPageEyes();
     });
   })();
   </script>
   <script>
   (function () {
+    window.OCCUPATION_PROFILES = [
+      { job: 'Burglar', hint: 'Vehicle/web scrapper.', combat: 4, scavenge: 4, vehicles: 5, craft: 2, engine: 5 },
+      { job: 'Mechanic', hint: 'Parts & engines.', combat: 2, scavenge: 3, vehicles: 5, craft: 4, engine: 5 },
+      { job: 'Electrician', hint: 'Power & wiring.', combat: 2, scavenge: 2, vehicles: 4, craft: 4, engine: 4 },
+      { job: 'Engineer', hint: 'Builds & contraptions.', combat: 2, scavenge: 2, vehicles: 3, craft: 5, engine: 4 },
+      { job: 'Repairman', hint: 'Fix-it generalist.', combat: 2, scavenge: 3, vehicles: 4, craft: 4, engine: 4 },
+      { job: 'Chef', hint: 'Arcade meals & mood.', combat: 1, scavenge: 3, vehicles: 2, craft: 5, engine: 3 },
+      { job: 'Farmer', hint: 'Food loop & forage.', combat: 2, scavenge: 4, vehicles: 3, craft: 4, engine: 3 },
+      { job: 'Police Officer', hint: 'Ranged & control.', combat: 5, scavenge: 2, vehicles: 3, craft: 2, engine: 3 },
+      { job: 'Fire Officer', hint: 'Breach & rescue tempo.', combat: 4, scavenge: 2, vehicles: 3, craft: 2, engine: 3 },
+      { job: 'Nurse', hint: 'Health & support.', combat: 1, scavenge: 2, vehicles: 2, craft: 3, engine: 3 },
+      { job: 'Unemployed', hint: 'Blank slate — web catches up in play.', combat: 2, scavenge: 2, vehicles: 2, craft: 2, engine: 2 }
+    ];
     var LOOT_CATS = [
       { id: 'guns', label: 'Guns & ranged gear', color: '#ef4444', og: 1.2, red: 1.6, note: 'Richest combat find category on shelves.', short: 'OG 1.2× on shelves · Redemption 1.6×.', more: 'Apocalypse defaults to 1.2× for ranged loot. Redemption bumps ranged spawns for more firearm variety per run.' },
       { id: 'food', label: 'Food in buildings', color: '#22c55e', og: 0.8, red: 1.4, note: 'Kitchens, shops, and fridges.', short: 'OG 0.8× · Redemption 1.4× building food.', more: 'Vanilla Apocalypse runs leaner kitchens. Redemption raises FoodLootNew and global food passes so cooking chains stay stocked.' },
