@@ -407,6 +407,207 @@
       color: var(--ash);
       line-height: 1.4;
     }
+    .listen-summary {
+      margin: 0 0 1.35rem;
+      padding: 1rem 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(28, 28, 34, 0.92), rgba(14, 14, 18, 0.96));
+    }
+    .listen-summary__head {
+      margin: 0 0 0.35rem;
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+    .listen-summary__lede {
+      margin: 0 0 0.85rem;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--ash);
+    }
+    .listen-summary__controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .listen-summary__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      border: 1px solid rgba(196, 30, 36, 0.55);
+      background: rgba(196, 30, 36, 0.16);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .listen-summary__btn:hover,
+    .listen-summary__btn:focus-visible {
+      background: rgba(196, 30, 36, 0.28);
+      border-color: var(--blood);
+      outline: none;
+    }
+    .listen-summary__btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .listen-summary__btn[aria-pressed="true"] {
+      background: rgba(46, 120, 82, 0.22);
+      border-color: rgba(110, 231, 168, 0.45);
+    }
+    .listen-summary__icon {
+      font-size: 0.75rem;
+      line-height: 1;
+    }
+    .listen-summary__stop {
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ash);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .listen-summary__stop:hover,
+    .listen-summary__stop:focus-visible {
+      color: var(--bone);
+      outline: none;
+    }
+    .listen-summary__status {
+      flex: 1 1 100%;
+      margin: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ash);
+      min-height: 1rem;
+    }
+    .listen-summary__fallback {
+      margin: 0.65rem 0 0;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: var(--ash);
+    }
+    body.page-tour-active {
+      overflow: hidden;
+    }
+    body.page-tour-active .page {
+      pointer-events: none;
+      user-select: none;
+    }
+    .page-tour {
+      position: fixed;
+      inset: 0;
+      z-index: 2147482500;
+      pointer-events: none;
+    }
+    .page-tour[hidden] { display: none; }
+    .page-tour.is-active { pointer-events: auto; }
+    .page-tour-spotlight {
+      position: fixed;
+      z-index: 0;
+      border-radius: 12px;
+      border: 2px solid rgba(196, 30, 36, 0.9);
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.82), 0 12px 48px rgba(0, 0, 0, 0.55);
+      transition: top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s ease;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .page-tour.is-active .page-tour-spotlight { opacity: 1; }
+    .page-tour-target-active {
+      position: relative;
+      z-index: 2147482400 !important;
+      isolation: isolate;
+    }
+    .page-tour-hud {
+      position: fixed;
+      z-index: 2;
+      left: 50%;
+      bottom: max(0.85rem, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: min(100% - 1.5rem, 42rem);
+      padding: 0.85rem 1rem 0.95rem;
+      border-radius: 12px;
+      border: 1px solid rgba(196, 30, 36, 0.45);
+      background: linear-gradient(165deg, rgba(18, 18, 22, 0.97), rgba(8, 8, 12, 0.98));
+      box-shadow: 0 20px 64px rgba(0, 0, 0, 0.65);
+      pointer-events: auto;
+    }
+    .page-tour-hud__meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f4a0a0;
+    }
+    .page-tour-hud__title {
+      margin: 0 0 0.4rem;
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+    .page-tour-hud__caption {
+      margin: 0 0 0.75rem;
+      max-height: min(22vh, 7.5rem);
+      overflow-y: auto;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--bone);
+      -webkit-overflow-scrolling: touch;
+    }
+    .page-tour-hud__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .page-tour-hud__btn {
+      padding: 0.45rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--bone);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .page-tour-hud__btn:hover,
+    .page-tour-hud__btn:focus-visible {
+      border-color: rgba(196, 30, 36, 0.5);
+      outline: none;
+    }
+    .page-tour-hud__btn--primary {
+      border-color: rgba(196, 30, 36, 0.55);
+      background: rgba(196, 30, 36, 0.2);
+      color: #fff;
+    }
+    @media (max-width: 540px) {
+      .page-tour-hud__caption { max-height: min(28vh, 9rem); font-size: 0.76rem; }
+      .page-tour-hud__actions { justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .page-tour-spotlight { transition-duration: 0.01ms; }
+    }
     .copy li.feature-info {
       cursor: pointer;
       transition: color 0.25s, border-color 0.25s;
@@ -1169,7 +1370,94 @@
       margin: 0 0 1rem;
       font-size: 0.82rem;
       color: var(--ash);
-      max-width: 58ch;
+      max-width: min(100%, 68ch);
+      line-height: 1.55;
+    }
+    #occupations-tiers > p.group-hint,
+    #occupations-tiers > p.occ-pillar-web-hint {
+      margin-bottom: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      max-width: min(100%, 78ch);
+      line-height: 1.55;
+      border-left: 3px solid rgba(196, 30, 36, 0.5);
+      border-radius: 0 8px 8px 0;
+      background: rgba(255, 255, 255, 0.035);
+    }
+    #occupations-tiers > p.occ-pillar-web-hint {
+      border-left-color: rgba(110, 231, 168, 0.45);
+      background: rgba(110, 231, 168, 0.06);
+    }
+    #occupations-tiers > h3 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .occ-matrix-tip-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.35rem;
+      height: 1.35rem;
+      margin: 0;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--bone);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: help;
+      flex-shrink: 0;
+    }
+    .occ-matrix-tip-btn:hover,
+    .occ-matrix-tip-btn:focus-visible {
+      border-color: rgba(196, 30, 36, 0.55);
+      background: rgba(196, 30, 36, 0.15);
+      outline: none;
+    }
+    .occ-matrix-tip-btn__bubble {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 8px);
+      transform: translateX(-50%);
+      width: min(18rem, calc(100vw - 2rem));
+      padding: 0.55rem 0.65rem;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: left;
+      letter-spacing: normal;
+      text-transform: none;
+      color: var(--bone);
+      background: rgba(10, 10, 14, 0.97);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 50;
+      transition: opacity 0.15s ease, visibility 0.15s ease;
+    }
+    .occ-matrix-tip-btn:hover .occ-matrix-tip-btn__bubble,
+    .occ-matrix-tip-btn:focus-visible .occ-matrix-tip-btn__bubble {
+      opacity: 1;
+      visibility: visible;
+    }
+    @media (max-width: 540px) {
+      .occ-matrix-tip-btn__bubble {
+        left: 0;
+        transform: none;
+      }
+    }
+    .compare-group > h3 .info-eye {
+      margin-left: 0.45rem;
+      vertical-align: middle;
     }
     .cmp-table-wrap {
       overflow-x: auto;
@@ -1271,6 +1559,15 @@
       opacity: 1;
       visibility: visible;
     }
+    body.info-modal-open {
+      overflow: hidden;
+    }
+    body.info-modal-open .page {
+      pointer-events: none;
+    }
+    body.info-modal-open .info-modal {
+      pointer-events: auto;
+    }
     .info-modal {
       position: fixed;
       inset: 0;
@@ -1343,6 +1640,23 @@
     }
     .info-modal-col--og { color: #b8b4ac; padding-right: 0.25rem; }
     .info-modal-col--red { color: #c8e6c9; padding-left: 0.25rem; border-left: 1px solid rgba(255, 255, 255, 0.08); }
+    .info-modal-compare {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 540px) {
+      .info-modal-compare-hd,
+      .info-modal-compare-row {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+      }
+      .info-modal-col--red {
+        padding-left: 0;
+        border-left: none;
+        padding-top: 0.35rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+    }
     .info-modal-close {
       position: absolute;
       top: 0.5rem;
@@ -1503,7 +1817,7 @@
       <span>Survival reimagined</span>
     </header>
 
-    <section class="hero" aria-labelledby="hero-heading">
+    <section class="hero" id="tour-hero" aria-labelledby="hero-heading">
       <p class="hero-kicker">Project Zomboid mod</p>
       <h1 class="hero-title" id="hero-heading">
         Redemption
@@ -1514,7 +1828,7 @@
     </section>
 
     <!-- Showcase reel A (showcase.mp4) then crossfade to reel B (showcase2.mp4) -->
-    <section class="showcase" aria-label="Gameplay showcase">
+    <section class="showcase" id="tour-showcase" aria-label="Gameplay showcase">
       <div class="showcase-inner">
         <div class="showcase-label">
           <span>Showcase reel</span>
@@ -1541,6 +1855,19 @@
       <div class="compare-head">
         <h2 id="compare-heading">How It Compares</h2>
       </div>
+      <aside class="listen-summary" aria-labelledby="listen-summary-heading">
+        <h3 class="listen-summary__head" id="listen-summary-heading">Listen: what Redemption changes</h3>
+        <p class="listen-summary__lede">Start a full-screen guided tour: narration walks each major section in order, scrolls and highlights what is being explained, and pauses on the occupations matrix for a deep trait-web breakdown.</p>
+        <div class="listen-summary__controls">
+          <button type="button" class="listen-summary__btn" id="listen-summary-toggle" aria-pressed="false" aria-controls="listen-summary-status">
+            <span class="listen-summary__icon" id="listen-summary-icon" aria-hidden="true">▶</span>
+            <span id="listen-summary-label">Start guided tour</span>
+          </button>
+          <button type="button" class="listen-summary__stop" id="listen-summary-stop" hidden>End tour</button>
+          <p class="listen-summary__status" id="listen-summary-status" aria-live="polite"></p>
+          <p class="listen-summary__fallback" id="listen-summary-fallback" hidden></p>
+        </div>
+      </aside>
       <button
         type="button"
         class="compare-intro compare-intro-btn info-modal-trigger"
@@ -1589,7 +1916,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         <span><i class="swatch swatch-red" aria-hidden="true"></i> Redemption</span>
       </div>
 
-      <div class="callout-grid">
+      <div class="callout-grid" id="tour-compare-highlights">
         <div class="callout buff">
           <div class="callout-tag">Branding</div>
           <strong class="arrow-up">Custom main-menu art</strong>
@@ -1617,7 +1944,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         </div>
       </div>
 
-      <div class="compare-group">
+      <div class="compare-group" id="tour-combat">
         <h3>Combat &amp; zombies</h3>
         <p class="group-hint">How deadheads move, hit, and soak damage — plus crowd mechanics.</p>
         <div class="cmp-table-wrap">
@@ -1697,7 +2024,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         </div>
       </div>
 
-      <div class="compare-group">
+      <div class="compare-group" id="tour-survival">
         <h3>Survival &amp; stamina</h3>
         <p class="group-hint">Hunger, thirst, tiredness, and how fast you catch your breath.</p>
         <div class="cmp-table-wrap">
@@ -1754,7 +2081,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         </div>
       </div>
 
-      <div class="compare-group">
+      <div class="compare-group" id="tour-movement">
         <h3>Movement, momentum &amp; vehicles</h3>
         <p class="group-hint">How fast you move on foot, how meals and marches stack speed, and vehicle QoL.</p>
         <div class="cmp-table-wrap">
@@ -1815,9 +2142,15 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       </div>
 
       <div class="compare-group" id="occupations-tiers">
-        <h3>Occupations — ability matrix</h3>
-        <p class="group-hint"><strong>42 OG</strong> columns mirror Build 42 <em>Select occupation &amp; traits</em> (<code>CharacterCreationProfession.lua</code>). <strong>Redemption</strong> uses a THPS-style <strong>16-stat</strong> grid (<strong>20-point</strong> demo pool), hover tooltips, and linked trades from <code>TraitWeb.lua</code> / <code>OccupationTiers.lua</code> / <code>AbilityStats.lua</code>.</p>
-        <p class="occ-pillar-web-hint"><strong>Redemption only:</strong> THPS-style <strong>points-left</strong> counter + compact stat grid (<code>TRAIT_POOL_POINTS</code>). <strong>20</strong> dots per pillar; click to spend — linked poles trade instantly (<code>TRAIT_LINKED_AXES</code>). OG rows stay B42 char-create.</p>
+        <h3 id="occ-matrix-heading">
+          <span>Occupations — ability matrix</span>
+          <button type="button" class="occ-matrix-tip-btn" aria-label="About the occupations matrix">
+            <span aria-hidden="true">i</span>
+            <span class="occ-matrix-tip-btn__bubble" role="tooltip">Side-by-side jobs: vanilla trait pick list versus Redemption&apos;s spendable ability grid. In-game you get <strong>14 points</strong> on the trait web; this page uses <strong>20</strong> so you can preview the full THPS-style pillar board. Hover stats in the grid for trade-offs.</span>
+          </button>
+        </h3>
+        <p class="group-hint"><strong>42 OG (left):</strong> Classic Build 42 — choose a job, then shop traits once. Your budget depends on the profession: some careers eat points, others give extra back. It is mostly a flat checklist, not a growing stat board.</p>
+        <p class="occ-pillar-web-hint"><strong>Redemption (right):</strong> A completely different create-a-survivor flow — <strong>14 spendable points in the mod</strong> (this demo shows <strong>20</strong> across <strong>16 ability pillars</strong> so you can click the grid). You see points left, click dots to spend, and linked stats push back on each other — going heavy on muscle pulls from speed, leaning combat taxes stealth, and your job sets starting baselines plus perks like faster engine starts. The feel is inspired by <strong>Tony Hawk&apos;s Pro Skater 2</strong> and <strong>GTA San Andreas</strong>: visible points, instant allocation, and a build that reads like an arcade stat screen instead of a one-time trait receipt. That is why it replays: every occupation is a different point puzzle, not the same vanilla screen with a new hat.</p>
         <div class="cmp-table-wrap">
           <table class="cmp-table" id="occupation-matrix-table">
             <thead>
@@ -1939,7 +2272,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         <p class="occ-tier-note">Occupation multipliers also feed the <strong>abilities overhaul</strong>: your day job picks which stats level faster, which synergy traits unlock on the web, and how hot loot rolls treat your run. You are not locked — playstyle still pushes the graph.</p>
       </div>
 
-      <div class="compare-group">
+      <div class="compare-group" id="tour-abilities-traits">
         <h3>Abilities &amp; traits (overhaul)</h3>
         <p class="group-hint">How you earn stats and unlock build identity — tied to <a href="#occupations-tiers">occupation tiers</a> above, not just char-create picks.</p>
         <div class="cmp-table-wrap">
@@ -1978,7 +2311,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         <p class="compare-note" style="margin-top:0.75rem">Character creation hooks <code>TraitWebClient.lua</code>: picking power traits refunds/spends against the agility side of the pool and vice versa so you cannot max both ends.</p>
       </div>
 
-      <div class="compare-group">
+      <div class="compare-group" id="tour-loot">
         <h3>Loot &amp; scavenging</h3>
         <p class="group-hint">Higher numbers mean more of that stuff in shelves, cupboards, and corpses.</p>
         <div class="compare-charts compare-charts--loot">
@@ -2078,7 +2411,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         </div>
       </div>
 
-      <div class="compare-group">
+      <div class="compare-group" id="tour-branding">
         <h3>Branding &amp; menus</h3>
         <p class="group-hint">What you see before you load a save.</p>
         <div class="cmp-table-wrap">
@@ -2101,7 +2434,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         </div>
       </div>
 
-      <div class="compare-group">
+      <div class="compare-group" id="tour-recipes">
         <h3>Recipes &amp; Recipe Smith</h3>
         <p class="group-hint">Design recipes below; <code>RecipeSmithPZ.lua</code> ships data for <strong>Smith Omelet</strong> (min Cooking <strong>1</strong>, egg×2). Full <code>craftRecipe</code> scripts and spice rows still expanding.</p>
         <div class="cmp-table-wrap">
@@ -2182,7 +2515,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       </div>
     </section>
 
-    <div class="grid">
+    <div class="grid" id="tour-get-mod">
       <section class="copy">
         <h2>What it is</h2>
         <p>
@@ -2212,6 +2545,24 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       Iron Will Interactive * · Not affiliated with The Indie Stone
     </footer>
   </main>
+  <div id="page-tour" class="page-tour" hidden aria-hidden="true">
+    <div class="page-tour-spotlight" id="page-tour-spotlight" aria-hidden="true"></div>
+    <div class="page-tour-hud" role="region" aria-label="Guided tour controls">
+      <div class="page-tour-hud__meta">
+        <span id="page-tour-step-label">Guided tour</span>
+        <span id="page-tour-progress">1 / 1</span>
+      </div>
+      <h4 class="page-tour-hud__title" id="page-tour-title"></h4>
+      <p class="page-tour-hud__caption" id="page-tour-caption"></p>
+      <div class="page-tour-hud__actions">
+        <button type="button" class="page-tour-hud__btn" id="page-tour-back" disabled>Back</button>
+        <button type="button" class="page-tour-hud__btn page-tour-hud__btn--primary" id="page-tour-pause">Pause</button>
+        <button type="button" class="page-tour-hud__btn" id="page-tour-skip">Skip section</button>
+        <button type="button" class="page-tour-hud__btn" id="page-tour-next">Next</button>
+        <button type="button" class="page-tour-hud__btn" id="page-tour-end">End tour</button>
+      </div>
+    </div>
+  </div>
   <div id="info-modal" class="info-modal" hidden aria-hidden="true">
     <div class="info-modal-backdrop" data-info-close tabindex="-1"></div>
     <div class="info-modal-panel" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
@@ -2231,7 +2582,12 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
     var mShort = document.getElementById('info-modal-short');
     var mMore = document.getElementById('info-modal-more');
     var mLearn = document.getElementById('info-modal-learn');
+    var mClose = modal ? modal.querySelector('.info-modal-close') : null;
     var lastFocus = null;
+
+    if (modal && modal.parentNode !== document.body) {
+      document.body.appendChild(modal);
+    }
 
     function esc(s) {
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -2274,26 +2630,30 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       mTitle.textContent = btn.getAttribute('data-info-title') || '';
       mShort.textContent = btn.getAttribute('data-info-short') || '';
       var expandAll = btn.getAttribute('data-info-expand') === '1';
-      panel.classList.toggle('info-modal-panel--wide', btn.getAttribute('data-info-modal') === 'compare-side-by-side');
-      if (btn.getAttribute('data-info-modal') === 'compare-side-by-side') {
+      var isCompare = btn.getAttribute('data-info-modal') === 'compare-side-by-side';
+      panel.classList.toggle('info-modal-panel--wide', isCompare);
+      if (isCompare) {
         mMore.innerHTML = buildCompareSideBySideHtml();
         expandAll = true;
+        mShort.hidden = true;
       } else {
         mMore.textContent = btn.getAttribute('data-info-more') || '';
+        mShort.hidden = false;
       }
       mMore.hidden = !expandAll;
       mLearn.classList.toggle('is-expanded', expandAll);
       mLearn.textContent = expandAll ? 'Expanded' : 'Learn More';
       modal.hidden = false;
       modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      mLearn.focus();
+      document.body.classList.add('info-modal-open');
+      if (mClose) mClose.focus();
+      else if (!expandAll) mLearn.focus();
     }
 
     function closeInfoModal() {
       modal.hidden = true;
       modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
+      document.body.classList.remove('info-modal-open');
       if (lastFocus) lastFocus.focus();
     }
 
@@ -2329,6 +2689,339 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       if (modal.hidden) return;
       if (e.key === 'Escape') closeInfoModal();
     });
+
+    (function initRedemptionGuidedTour() {
+      var toggleBtn = document.getElementById('listen-summary-toggle');
+      var stopBtn = document.getElementById('listen-summary-stop');
+      var statusEl = document.getElementById('listen-summary-status');
+      var labelEl = document.getElementById('listen-summary-label');
+      var iconEl = document.getElementById('listen-summary-icon');
+      var fallbackEl = document.getElementById('listen-summary-fallback');
+      var tourRoot = document.getElementById('page-tour');
+      var spotlight = document.getElementById('page-tour-spotlight');
+      var tourTitle = document.getElementById('page-tour-title');
+      var tourCaption = document.getElementById('page-tour-caption');
+      var tourProgress = document.getElementById('page-tour-progress');
+      var tourStepLabel = document.getElementById('page-tour-step-label');
+      var btnBack = document.getElementById('page-tour-back');
+      var btnPause = document.getElementById('page-tour-pause');
+      var btnSkip = document.getElementById('page-tour-skip');
+      var btnNext = document.getElementById('page-tour-next');
+      var btnEnd = document.getElementById('page-tour-end');
+      if (!toggleBtn || !tourRoot || !spotlight) return;
+
+      if (tourRoot.parentNode !== document.body) document.body.appendChild(tourRoot);
+
+      var syn = window.speechSynthesis;
+      var canSpeak = !!(syn && window.SpeechSynthesisUtterance);
+      var TOUR_STEPS = [
+        { target: '#tour-hero', title: 'Welcome', text: 'Redemption Overhaul is a Build 42 quality-of-life and arcade survival mod by Iron Will Interactive. This tour walks the landing page in order and explains what changed, why it changed, and how runs stay fun and replayable without the pure Apocalypse grind.' },
+        { target: '#tour-showcase', title: 'Showcase reels', text: 'These videos are straight from the mod package under Project REDEMPTION. They show the pacing: faster clears, richer loot moments, and the overall arcade energy before you dig into the numbers.' },
+        { target: '#compare-heading', title: 'How it compares', text: 'Everything below contrasts vanilla Build 42 Apocalypse with the Redemption sandbox preset plus Lua hooks. Grey means same as OG on that row; green means Redemption tuned it. Dot bars mirror in-game sandbox sliders.' },
+        { target: '#tour-compare-highlights', title: 'Headline differences', text: 'Custom menu branding, weaker zombies with multi-hit melee, no drag-down piles, richer loot rolls, job-based vehicle engine tiers, and slower need drain—these callouts are the elevator pitch before the tables.' },
+        { target: '#tour-combat', title: 'Combat and zombies', text: 'Redemption softens hit strength and toughness, adds a small sprinter mix, turns on multi-hit cleave, disables drag-down piles, and stacks about two and a half times hit damage on top—fights end faster and standing in a crowd is less likely to hard-fail you.' },
+        { target: '#tour-survival', title: 'Survival and stamina', text: 'Needs drain much slower. Stamina regen is cranked up. Cooked meals heal and shave boredom. Nights are slightly brighter with a lower fog cap. You also spawn with starter cash, a knife, pot, and bag so day one is playable, not punitive.' },
+        { target: '#tour-movement', title: 'Movement and vehicles', text: 'Base movement is about eight percent faster with meal speed peaks and march momentum stacks. Vehicle easy-use is on, and engine-start delay scales by occupation pillar instead of everyone needing Burglar or a long hotwire grind.' },
+        { target: '#occupations-tiers', title: 'Occupations ability matrix', text: 'Vanilla Build 42 character creation is a job pick plus a flat trait shopping list: positives cost points, negatives refund them, and your build is mostly locked after spawn. The left column here mirrors that B42 Select occupation and traits screen from CharacterCreationProfession. Redemption replaces the right column with TraitWeb plus OccupationTiers. In the real mod, TraitWeb gives a fourteen-point shared pool at create with fixed trait costs—Strong four, Stout three, Athletic four, Gymnast two, Jogger two. TraitWeb links two poles: muscle traits Strong and Stout versus agility traits Athletic, Gymnast, and Jogger. TraitWebClient refunds one side when you spend on the other so you cannot max both extremes. This page demo uses a twenty-point pool and sixteen stat pillars—Muscle, Speed, Fitness, Combat, Stealth, and more—to visualize AbilityStats. Each job ships baseline pillar dots from OccupationTiers; spending above baseline costs pool points using one plus zero point zero five times level minus two. Twenty dots per pillar on the grid; linked poles trade instantly when you click. That is the identity shift: vanilla flat picks versus a trait web plus job-driven pillars and engine tiers you see in the rows below.' },
+        { target: '#tour-abilities-traits', title: 'Abilities and traits overhaul', text: 'Trait web is on with the fourteen-point pool and linked axis trade-offs. RedemptionAbilities pillars level from combat and play, with synergy unlocks when your build connects. Occupation identity also scales loot and experience multipliers from pillar height and sets hotwire delay tiers.' },
+        { target: '#tour-loot', title: 'Loot and scavenging', text: 'Food, guns, ammo, and junk all lean higher than Apocalypse—ammo especially, with extra container doubling and a rolls multiplier bias so shelves feel worth searching. The pie charts let you hover categories for a quick OG versus Redemption read.' },
+        { target: '#tour-branding', title: 'Branding', text: 'Project REDEMPTION ships custom main-menu artwork so the tone shifts before you load a save. Full custom title video encode is still on the polish list; the package documents the branding path today.' },
+        { target: '#tour-recipes', title: 'Recipe Smith', text: 'Arcade cooking formulas and spice variants extend the kitchen loop. Meal heal hooks are live; Smith-tier meals are the premium heal branch as more craft recipes land.' },
+        { target: '#shipped-and-planned', title: 'Shipped versus next', text: 'This block lists what is already in the installer—Redemption preset, RedemptionArcade hooks, TraitWeb, OccupationTiers, movement Lua—and what is still being polished, like the full Recipe Smith catalog and deeper mood tuning.' },
+        { target: '#tour-get-mod', title: 'Get the mod', text: 'Download the main-branch ZIP, extract it, run INSTALL.bat inside, enable Redemption Overhaul, pick the Redemption sandbox preset, and restart. UNINSTALL.bat removes staged copies without touching your Steam game folder. Thanks for touring—reroll a character and feel the difference.' }
+      ];
+
+      var stepIndex = 0;
+      var active = false;
+      var paused = false;
+      var speechQueueToken = 0;
+      var advanceTimer = null;
+      var keepAliveTimer = null;
+      var activeTarget = null;
+      var resizeTimer = null;
+
+      function clearAdvanceTimer() {
+        if (advanceTimer) {
+          clearTimeout(advanceTimer);
+          advanceTimer = null;
+        }
+      }
+
+      function clearKeepAlive() {
+        if (keepAliveTimer) {
+          clearInterval(keepAliveTimer);
+          keepAliveTimer = null;
+        }
+      }
+
+      function cancelSpeech() {
+        speechQueueToken++;
+        if (canSpeak) syn.cancel();
+        clearAdvanceTimer();
+        clearKeepAlive();
+      }
+
+      function setListenUi(mode) {
+        var on = mode === 'on';
+        var isPause = mode === 'pause';
+        toggleBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (labelEl) labelEl.textContent = on ? 'Pause tour' : isPause ? 'Resume tour' : 'Start guided tour';
+        if (iconEl) iconEl.textContent = on ? '❚❚' : '▶';
+        if (stopBtn) stopBtn.hidden = !active;
+        if (statusEl) {
+          statusEl.textContent = active ? (on ? 'Tour playing — section ' + (stepIndex + 1) + ' of ' + TOUR_STEPS.length : isPause ? 'Tour paused' : 'Tour ready') : '';
+        }
+      }
+
+      function splitForSpeech(text) {
+        var parts = String(text).match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+        var chunks = [];
+        var buf = '';
+        parts.forEach(function (part) {
+          part = part.trim();
+          if (!part) return;
+          if ((buf + ' ' + part).length > 220) {
+            if (buf) chunks.push(buf.trim());
+            buf = part;
+          } else {
+            buf = buf ? buf + ' ' + part : part;
+          }
+        });
+        if (buf) chunks.push(buf.trim());
+        return chunks;
+      }
+
+      function scheduleFallbackAdvance(ms) {
+        clearAdvanceTimer();
+        advanceTimer = setTimeout(function () {
+          if (!active || paused) return;
+          goStep(stepIndex + 1);
+        }, ms);
+      }
+
+      function speakStepText(text, done) {
+        cancelSpeech();
+        var token = speechQueueToken;
+        if (!canSpeak) {
+          if (fallbackEl) {
+            fallbackEl.hidden = false;
+            fallbackEl.textContent = 'Audio unavailable — read the caption below. Auto-advance in a few seconds, or use Next / Skip.';
+          }
+          scheduleFallbackAdvance(Math.max(9000, text.length * 48));
+          if (done) done();
+          return;
+        }
+        if (fallbackEl) fallbackEl.hidden = true;
+        var chunks = splitForSpeech(text);
+        var i = 0;
+        clearKeepAlive();
+        keepAliveTimer = setInterval(function () {
+          if (!active || paused || token !== speechQueueToken) return;
+          if (syn.speaking && !syn.paused) {
+            syn.pause();
+            syn.resume();
+          }
+        }, 12000);
+
+        function speakNext() {
+          if (!active || paused || token !== speechQueueToken) return;
+          if (i >= chunks.length) {
+            clearKeepAlive();
+            if (done) done();
+            return;
+          }
+          var utter = new SpeechSynthesisUtterance(chunks[i++]);
+          utter.rate = 0.96;
+          utter.onend = speakNext;
+          utter.onerror = speakNext;
+          syn.speak(utter);
+        }
+        speakNext();
+      }
+
+      function pad(v) {
+        var m = window.matchMedia('(max-width: 540px)');
+        return m.matches ? 10 : 14;
+      }
+
+      function positionSpotlight(el) {
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        var p = pad();
+        var top = Math.max(8, r.top - p);
+        var left = Math.max(8, r.left - p);
+        var w = Math.min(window.innerWidth - left - 8, r.width + p * 2);
+        var h = Math.min(window.innerHeight - top - 8, r.height + p * 2);
+        spotlight.style.top = top + 'px';
+        spotlight.style.left = left + 'px';
+        spotlight.style.width = w + 'px';
+        spotlight.style.height = h + 'px';
+      }
+
+      function scrollToTarget(el) {
+        if (!el) return;
+        var rect = el.getBoundingClientRect();
+        var offset = window.matchMedia('(max-width: 540px)').matches ? 72 : 96;
+        var y = window.scrollY + rect.top - offset;
+        window.scrollTo({ top: Math.max(0, y), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+
+      function setTargetHighlight(el) {
+        if (activeTarget) activeTarget.classList.remove('page-tour-target-active');
+        activeTarget = el;
+        if (activeTarget) activeTarget.classList.add('page-tour-target-active');
+      }
+
+      function renderHud() {
+        var step = TOUR_STEPS[stepIndex];
+        if (!step) return;
+        tourTitle.textContent = step.title;
+        tourCaption.textContent = step.text;
+        tourProgress.textContent = (stepIndex + 1) + ' / ' + TOUR_STEPS.length;
+        if (tourStepLabel) tourStepLabel.textContent = canSpeak ? 'Guided tour · narrated' : 'Guided tour · captions only';
+        if (btnBack) btnBack.disabled = stepIndex <= 0;
+        if (btnNext) btnNext.textContent = stepIndex >= TOUR_STEPS.length - 1 ? 'Finish' : 'Next section';
+        if (btnPause) btnPause.textContent = paused ? 'Resume' : 'Pause';
+      }
+
+      function playCurrentStep() {
+        var step = TOUR_STEPS[stepIndex];
+        if (!step) {
+          endTour();
+          return;
+        }
+        var el = document.querySelector(step.target);
+        renderHud();
+        setTargetHighlight(el);
+        scrollToTarget(el);
+        setTimeout(function () {
+          positionSpotlight(el);
+        }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 380);
+        speakStepText(step.text, function () {
+          if (!active || paused) return;
+          scheduleFallbackAdvance(canSpeak ? 600 : 0);
+        });
+        setListenUi(paused ? 'pause' : 'on');
+      }
+
+      function goStep(next) {
+        if (next < 0) next = 0;
+        if (next >= TOUR_STEPS.length) {
+          endTour();
+          return;
+        }
+        stepIndex = next;
+        paused = false;
+        playCurrentStep();
+      }
+
+      function startTour() {
+        if (active && !paused) return;
+        var infoModal = document.getElementById('info-modal');
+        if (infoModal && !infoModal.hidden && typeof closeInfoModal === 'function') closeInfoModal();
+        active = true;
+        paused = false;
+        stepIndex = 0;
+        tourRoot.hidden = false;
+        tourRoot.setAttribute('aria-hidden', 'false');
+        tourRoot.classList.add('is-active');
+        document.body.classList.add('page-tour-active');
+        playCurrentStep();
+      }
+
+      function endTour() {
+        active = false;
+        paused = false;
+        cancelSpeech();
+        setTargetHighlight(null);
+        tourRoot.classList.remove('is-active');
+        tourRoot.hidden = true;
+        tourRoot.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('page-tour-active');
+        setListenUi('idle');
+        if (fallbackEl) fallbackEl.hidden = true;
+      }
+
+      function togglePause() {
+        if (!active) return;
+        if (!canSpeak) {
+          paused = !paused;
+          if (paused) clearAdvanceTimer();
+          else scheduleFallbackAdvance(4000);
+          setListenUi(paused ? 'pause' : 'on');
+          if (btnPause) btnPause.textContent = paused ? 'Resume' : 'Pause';
+          return;
+        }
+        if (syn.speaking && !syn.paused) {
+          syn.pause();
+          paused = true;
+          clearAdvanceTimer();
+        } else if (syn.paused) {
+          syn.resume();
+          paused = false;
+        } else {
+          paused = !paused;
+        }
+        setListenUi(paused ? 'pause' : 'on');
+        if (btnPause) btnPause.textContent = paused ? 'Resume' : 'Pause';
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        if (!active) {
+          startTour();
+          return;
+        }
+        if (paused) {
+          togglePause();
+          if (!canSpeak && !advanceTimer) scheduleFallbackAdvance(4000);
+          return;
+        }
+        if (canSpeak && syn.speaking) {
+          togglePause();
+          return;
+        }
+        togglePause();
+      });
+
+      if (stopBtn) stopBtn.addEventListener('click', endTour);
+      if (btnEnd) btnEnd.addEventListener('click', endTour);
+      if (btnPause) btnPause.addEventListener('click', togglePause);
+      if (btnSkip) btnSkip.addEventListener('click', function () { goStep(stepIndex + 1); });
+      if (btnNext) btnNext.addEventListener('click', function () { goStep(stepIndex + 1); });
+      if (btnBack) btnBack.addEventListener('click', function () { goStep(stepIndex - 1); });
+
+      window.addEventListener('resize', function () {
+        if (!active) return;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          var step = TOUR_STEPS[stepIndex];
+          var el = step && document.querySelector(step.target);
+          positionSpotlight(el);
+        }, 120);
+      });
+
+      window.addEventListener('scroll', function () {
+        if (!active) return;
+        var step = TOUR_STEPS[stepIndex];
+        var el = step && document.querySelector(step.target);
+        positionSpotlight(el);
+      }, { passive: true });
+
+      document.addEventListener('keydown', function (e) {
+        if (!active) return;
+        if (e.key === 'Escape') endTour();
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && active) togglePause();
+      });
+
+      if (!canSpeak && fallbackEl) {
+        fallbackEl.hidden = false;
+        fallbackEl.textContent = 'This browser has no speech engine — the tour still runs with on-screen captions, scroll, and highlights.';
+      }
+      setListenUi('idle');
+    })();
 
     function statMore(name, short) {
       return short + ' Redemption is compared to a fresh Build 42 Apocalypse world. Green cells are tuned arcade values; grey cells match OG on that sandbox option (“' + name + '”).';
@@ -2689,11 +3382,14 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         attachEye(p, t, s, s + ' These callouts summarize the biggest differences at a glance before you read the full tables.');
       });
 
-      document.querySelectorAll('.compare-group > .group-hint').forEach(function (p) {
-        var h = p.closest('.compare-group').querySelector('h3');
-        var section = h ? h.textContent.replace(/Planned/i, '').trim() : 'Section';
+      document.querySelectorAll('.compare-group').forEach(function (group) {
+        if (group.id === 'occupations-tiers') return;
+        var h = group.querySelector(':scope > h3');
+        var p = group.querySelector(':scope > p.group-hint');
+        if (!h || !p || h.querySelector('.info-eye')) return;
+        var section = h.textContent.replace(/Planned/i, '').trim() || 'Section';
         var s = p.textContent.trim();
-        attachEye(p, section + ' — section guide', s, s + ' Use the tables in this section to see exact sandbox-style wording for Build 42 original versus Redemption defaults.');
+        attachEye(h, section + ' — section guide', s, s + ' Use the tables in this section to see exact sandbox-style wording for Build 42 original versus Redemption defaults.');
       });
 
       document.querySelectorAll('.chart-card--wide > h3').forEach(function (h) {
