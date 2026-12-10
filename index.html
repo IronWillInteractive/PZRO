@@ -345,6 +345,42 @@
       animation: rise 1s var(--ease-out) 0.55s both;
     }
 
+    .replayability-info {
+      position: fixed;
+      right: clamp(0.75rem, 3vw, 1.25rem);
+      bottom: clamp(0.75rem, 3vw, 1.25rem);
+      z-index: 40;
+      width: 2.1rem;
+      height: 2.1rem;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(196, 30, 36, 0.55);
+      background: rgba(12, 12, 14, 0.94);
+      color: #f4c0c0;
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      font-style: italic;
+      line-height: 2.1rem;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+      animation: rise 1s var(--ease-out) 0.7s both;
+    }
+    .replayability-info:hover,
+    .replayability-info:focus-visible {
+      border-color: var(--blood);
+      background: rgba(196, 30, 36, 0.2);
+      color: #fff;
+      outline: none;
+    }
+    .replayability-info .info-eye-tip {
+      bottom: calc(100% + 8px);
+      right: 0;
+      left: auto;
+      transform: none;
+    }
+
     .compare {
       margin-bottom: clamp(2.5rem, 6vw, 4rem);
       animation: rise 1.1s var(--ease-out) 0.42s both;
@@ -823,6 +859,7 @@
       color: var(--ash);
       padding-top: 0.75rem;
       border-top: 1px solid var(--line);
+      white-space: pre-line;
     }
     .info-modal-more[hidden] { display: none; }
     .info-modal-learn {
@@ -1288,6 +1325,26 @@
       Iron Will Interactive * · Not affiliated with The Indie Stone
     </footer>
   </main>
+  <button
+    type="button"
+    class="info-eye replayability-info"
+    id="replayability-info-btn"
+    data-info-expand="1"
+    data-info-title="More replayable runs"
+    data-info-short="Each life stays fresh: richer loot and food, deeper cooking, and systems that tie health, mood, and survival together."
+    data-info-more="Abundance &amp; loot — You see more useful spawns in the categories that matter for long runs (guns, food, ammo, melee). That means fewer dry starts and more meaningful choices about where to go next, not empty cupboard weeks.
+
+Cooking &amp; recipes — Food is easier to find and the expanded recipe set gives you real reasons to cook instead of spamming one snack. Spice variants and arcade-style combinations reward experimenting from run to run.
+
+Health &amp; attributes — Survivors recover and perform in ways that support longer arcs: less punishing attrition, clearer feedback when you are hurt or tired, and tuning that lets you push a build instead of resetting the whole story.
+
+Mood &amp; wellbeing — Boredom, stress, and comfort tie into food and routine so base life feels lived-in. When mood is managed, chores and crafting chains stay fun instead of feeling like dead time.
+
+Why it replays — No two runs need the same route: different loot spikes, meal plans, and sandbox knobs change how Knox feels. Redemption is built for &quot;one more month&quot; sessions where you try a new diet, a new loadout, or a new base plan without the vanilla grind wall.
+
+This is the arcade-survival intent of Project REDEMPTION: same Knox County, more reasons to stay."
+    aria-label="Learn how Redemption Overhaul improves replayability"
+  ><span class="info-eye-tip" role="tooltip">Replayability — click to read</span>i</button>
   <div id="info-modal" class="info-modal" hidden aria-hidden="true">
     <div class="info-modal-backdrop" data-info-close tabindex="-1"></div>
     <div class="info-modal-panel" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
@@ -1330,9 +1387,10 @@
       mTitle.textContent = btn.getAttribute('data-info-title') || '';
       mShort.textContent = btn.getAttribute('data-info-short') || '';
       mMore.textContent = btn.getAttribute('data-info-more') || '';
-      mMore.hidden = true;
-      mLearn.classList.remove('is-expanded');
-      mLearn.textContent = 'Learn More';
+      var expandAll = btn.getAttribute('data-info-expand') === '1';
+      mMore.hidden = !expandAll;
+      mLearn.classList.toggle('is-expanded', expandAll);
+      mLearn.textContent = expandAll ? 'Expanded' : 'Learn More';
       modal.hidden = false;
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
