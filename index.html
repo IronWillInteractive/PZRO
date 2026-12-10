@@ -3578,7 +3578,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       grid.className = 'occ-pillar-grid occ-pillar-web';
       grid._stats = stats;
       REDEMPTION_STAT_DEFS.forEach(function (def, idx) {
-        grid.appendChild(occPillarBar(def.label, stats[def.key], 'red', def.key, redemptionStatTooltip(def)));
+        grid.appendChild(occPillarBar(def.label, stats[def.key], 'red', def.key, redemptionStatTooltip(def, stats[def.key])));
         if (def.key === 'muscle') {
           grid.appendChild(occPillarLink('↔ Muscle fuels Combat; taxes Speed', 'trade'));
         }
@@ -3598,7 +3598,12 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         if (!track) return;
         var def = redemptionStatDefByKey(track.getAttribute('data-pillar'));
         if (!def) return;
-        var tipFn = function () { return redemptionStatTooltip(def); };
+        var tipFn = function () {
+          var liveTier = grid._stats && grid._stats[def.key] !== undefined
+            ? grid._stats[def.key]
+            : REDEMPTION_PILLAR_SPEND_BASELINE;
+          return redemptionStatTooltip(def, liveTier);
+        };
         var lab = pillarRow.querySelector('.occ-stat-label');
         if (lab) bindOccCursorTip(lab, tipFn, 'red');
         bindOccCursorTip(track, tipFn, 'red');
@@ -3760,9 +3765,77 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       return name + (detail ? ' — ' + detail : ' — Build 42 passive trait.') + ' ' + costLine;
     }
 
-    function redemptionStatTooltip(def) {
+    /** OG B42 traits + skill lines bundled into each Redemption row (preview scales with tier 1–5). */
+    var REDEMPTION_STAT_OG_CONDENSED = {
+      muscle: { traits: ['strong', 'stout', 'fit', 'brawler', 'athletic'], skills: ['Strength', 'Fitness', 'Axe'] },
+      speed: { traits: ['athletic', 'gymnast', 'jogger', 'graceful', 'inconspicuous'], skills: ['Sprinting', 'Lightfooted', 'Nimble'] },
+      fitness: { traits: ['athletic', 'fit', 'hiker', 'outdoorsman', 'resilient'], skills: ['Fitness', 'Sprinting'] },
+      stamina: { traits: ['jogger', 'athletic', 'resilient', 'adrenalinejunkie', 'fasthealer'], skills: ['Fitness', 'Sprinting'] },
+      combat: { traits: ['brawler', 'brave', 'target_shooter', 'eagleeyed', 'keenhearing'], skills: ['Aiming', 'Reloading'] },
+      melee: { traits: ['brawler', 'strong', 'stout', 'baseballplayer', 'thickskinned'], skills: ['Axe', 'Long Blunt', 'Small Blade', 'Small Blunt'] },
+      stealth: { traits: ['inconspicuous', 'graceful', 'nightvision', 'cowardly'], skills: ['Sneaking', 'Lightfooted', 'Nimble'] },
+      scavenging: { traits: ['fishing', 'hunter', 'herbalist', 'outdoorsman', 'wildernessknowledge'], skills: ['Foraging', 'Fishing', 'Trapping', 'Plant Scavenging'] },
+      toughness: { traits: ['thickskinned', 'resilient', 'fasthealer', 'stout', 'brave'], skills: ['Fitness', 'Strength'] },
+      mood: { traits: ['nutritionist', 'lighteater', 'needslesssleep', 'cook', 'fasthealer'], skills: ['Cooking'] },
+      knowledge: { traits: ['tinkerer', 'mechanics', 'inventive', 'fastreader', 'dextrous', 'handy', 'mason', 'artisan', 'eagleeyed', 'formerscout', 'organized'], skills: ['Electrical', 'Mechanics', 'Carpentry', 'Carving', 'Maintenance', 'Masonry', 'Metalworking'] },
+      driving: { traits: ['mechanics', 'speeddemon', 'tinkerer', 'inventive'], skills: ['Mechanics', 'Metalworking', 'Maintenance'] },
+      electrical: { traits: ['tinkerer', 'inventive', 'crafty', 'organized'], skills: ['Electrical', 'Mechanics'] },
+      crafting: { traits: ['handy', 'crafty', 'mason', 'artisan', 'whittler', 'blacksmith', 'tailor', 'inventive'], skills: ['Carpentry', 'Carving', 'Maintenance', 'Masonry', 'Metalworking', 'Blacksmithing'] },
+      cooking: { traits: ['cook', 'gardener', 'fishing', 'nutritionist', 'hunter'], skills: ['Cooking', 'Butchering', 'Farming'] },
+      awareness: { traits: ['eagleeyed', 'keenhearing', 'nightvision', 'brave', 'hunter'], skills: ['Foraging', 'First Aid', 'Sneaking'] }
+    };
+
+    function redemptionStatOgCondensedItems(statKey) {
+      var spec = REDEMPTION_STAT_OG_CONDENSED[statKey];
+      if (!spec) return [];
+      var out = [];
+      var byId = b42TraitCatalogById();
+      (spec.traits || []).forEach(function (id) {
+        var t = byId[id];
+        if (!t) return;
+        out.push({ kind: 'trait', name: t.name, cost: t.cost });
+      });
+      (spec.skills || []).forEach(function (name) {
+        out.push({ kind: 'skill', name: name });
+      });
+      return out;
+    }
+
+    function redemptionOgPreviewCount(tier, total) {
+      tier = clampTier(tier);
+      if (tier <= 0 || total <= 0) return 0;
+      if (tier >= 5) return total;
+      return Math.max(1, Math.ceil((tier / 5) * total));
+    }
+
+    function redemptionStatOgPreviewLines(statKey, tier) {
+      var items = redemptionStatOgCondensedItems(statKey);
+      if (!items.length) return [];
+      var n = redemptionOgPreviewCount(tier, items.length);
+      return items.slice(0, n).map(function (it) {
+        if (it.kind === 'trait') {
+          if (it.cost > 0) return '• ' + it.name + ' (trait +' + it.cost + ')';
+          if (it.cost < 0) return '• ' + it.name + ' (trait ' + it.cost + ')';
+          return '• ' + it.name + ' (trait)';
+        }
+        return '• ' + it.name + ' (skill)';
+      });
+    }
+
+    function redemptionStatTooltip(def, tier) {
       if (!def) return '';
+      tier = tier === undefined ? REDEMPTION_PILLAR_SPEND_BASELINE : clampTier(tier);
       var lines = [def.label + (def.blurb ? ' — ' + def.blurb : '')];
+      var ogLines = redemptionStatOgPreviewLines(def.key, tier);
+      if (ogLines.length) {
+        lines.push('');
+        lines.push('Condensed OG traits & skills inside (tier ' + tier + ' preview):');
+        ogLines.forEach(function (l) { lines.push(l); });
+        var all = redemptionStatOgCondensedItems(def.key);
+        if (tier < 5 && all.length > ogLines.length) {
+          lines.push('… +' + (all.length - ogLines.length) + ' more unlocked at tier 5');
+        }
+      }
       if (def.boosts && def.boosts.length) {
         lines.push('');
         lines.push('Each point boosts:');
