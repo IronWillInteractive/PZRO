@@ -677,8 +677,8 @@
     }
     .bar-track--tier .bar-tier-rail {
       position: absolute;
-      left: 5px;
-      right: 5px;
+      left: 0;
+      right: 0;
       top: 50%;
       height: 3px;
       margin-top: -1.5px;
@@ -687,7 +687,7 @@
       overflow: hidden;
     }
     .bar-track--tier .bar-tier-rail .bar-fill {
-      border-radius: 2px;
+      display: none;
     }
     .bar-track--tier .tier-dot-row {
       position: relative;
@@ -736,7 +736,7 @@
     .occ-pillar-grid {
       display: grid;
       gap: 0.3rem;
-      min-width: 10.5rem;
+      min-width: 11.5rem;
     }
     .occ-pillar {
       display: grid;
@@ -749,17 +749,198 @@
       letter-spacing: 0.05em;
       color: var(--ash);
     }
-    .occ-pillar .bar-track--tier { height: 12px; }
     .occ-pillar .cmp-tier-foot {
       font-size: 0.56rem;
       min-width: 2rem;
       text-align: right;
+    }
+    .occ-pillar-graph {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 1px;
+      min-height: 8px;
+      line-height: 0;
+    }
+    .occ-pillar-graph .tier-dot {
+      width: 5px;
+      height: 5px;
+      flex: 0 0 5px;
+      border-radius: 50%;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-sizing: border-box;
+    }
+    .occ-pillar-graph.is-og .tier-dot.is-on {
+      background: #e8e4dc;
+      border-color: #e8e4dc;
+    }
+    .occ-pillar-web .occ-pillar-graph .tier-dot {
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .occ-pillar-web .occ-pillar-graph .tier-dot:hover {
+      border-color: rgba(255, 255, 255, 0.9);
+    }
+    .occ-pillar-web .occ-pillar-graph.is-red .tier-dot.is-on {
+      background: #fff;
+      border-color: #fff;
+      box-shadow: 0 0 3px rgba(255, 255, 255, 0.35);
+    }
+    .occ-pillar-link {
+      grid-column: 1 / -1;
+      font-size: 0.52rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ash);
+      opacity: 0.85;
+      padding: 0 0 0 3.4rem;
+      line-height: 1.2;
+    }
+    .occ-pillar-link--trade { color: #f4a0a4; }
+    .occ-pillar-link--sync { color: #9ec8e8; }
+    .occ-pillar-web-hint {
+      font-size: 0.78rem;
+      color: var(--ash);
+      margin: 0.35rem 0 0.65rem;
+      line-height: 1.4;
     }
     .occ-og-flat {
       font-size: 0.82rem;
       color: var(--ash);
       margin: 0 0 0.45rem;
       line-height: 1.35;
+    }
+    /* B42 character creation (OG column) — mirrors CharacterCreationProfession lists */
+    .occ-b42 {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.62rem;
+      line-height: 1.25;
+      max-width: 17.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.35rem 0.4rem 0.45rem;
+    }
+    .occ-b42__head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem;
+      margin-bottom: 0.3rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(232, 228, 220, 0.92);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.58rem;
+    }
+    .occ-b42__prof-cost {
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .occ-b42__prof-cost.is-good { color: #6fcf97; }
+    .occ-b42__prof-cost.is-bad { color: #eb6b6f; }
+    .occ-b42__prof-cost.is-neutral { color: rgba(232, 228, 220, 0.85); }
+    .occ-b42__section {
+      margin-top: 0.28rem;
+    }
+    .occ-b42__label {
+      font-size: 0.56rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ash);
+      margin: 0 0 0.15rem;
+    }
+    .occ-b42__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .occ-b42__row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      min-height: 1.35rem;
+    }
+    .occ-b42__row:last-child { border-bottom: none; }
+    .occ-b42__row.is-empty {
+      color: var(--ash);
+      font-style: italic;
+      grid-template-columns: 1fr;
+    }
+    .occ-b42__name { color: rgba(232, 228, 220, 0.92); }
+    .occ-b42__name.is-good { color: #6fcf97; }
+    .occ-b42__name.is-bad { color: #eb6b6f; }
+    .occ-b42__cost {
+      font-weight: 600;
+      min-width: 1.6rem;
+      text-align: right;
+    }
+    .occ-b42__cost.is-good { color: #6fcf97; }
+    .occ-b42__cost.is-bad { color: #eb6b6f; }
+    .occ-b42-skill {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .occ-b42-skill:last-child { border-bottom: none; }
+    .occ-b42-skill__name { color: #6fcf97; }
+    .occ-b42-skill__blits {
+      display: flex;
+      gap: 1px;
+      align-items: center;
+    }
+    .occ-b42-skill__blit {
+      width: 3px;
+      height: 9px;
+      background: #6fcf97;
+      opacity: 0.95;
+    }
+    .occ-b42-skill__pct {
+      color: #6fcf97;
+      font-size: 0.56rem;
+      min-width: 2.4rem;
+      text-align: right;
+    }
+    .occ-b42__points {
+      display: flex;
+      justify-content: flex-end;
+      align-items: baseline;
+      gap: 0.35rem;
+      margin-top: 0.35rem;
+      padding-top: 0.28rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(232, 228, 220, 0.9);
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .occ-b42__points-val {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #6fcf97;
+    }
+    .occ-b42__points-val.is-warn { color: #eb6b6f; }
+    .occ-b42__sandbox {
+      font-size: 0.52rem;
+      color: var(--ash);
+      margin-top: 0.2rem;
+      line-height: 1.3;
+    }
+    .occ-red-pool {
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f4a0a4;
+      margin: 0 0 0.4rem;
+      font-family: "JetBrains Mono", monospace;
     }
     .cmp-table .stat-examples {
       display: block;
@@ -1119,9 +1300,8 @@
       </div>
       <p class="compare-intro">Here&apos;s everything Redemption changes, in plain English.</p>
       <p class="compare-note">
-        These numbers come from the mod&apos;s default world rules — the same <strong>Apocalypse</strong> setup Build 42 uses out of the box.
-        <strong>42 OG</strong> is a fresh Apocalypse world in unmodded Build 42.
-        <strong>Redemption</strong> is the mod&apos;s arcade preset — faster fights, richer loot, lighter needs, and expanded cooking.
+        <strong>42 OG</strong> is vanilla Build 42 <strong>Apocalypse</strong> (<code>Sandbox/Apocalypse.lua</code>).
+        <strong>Redemption</strong> uses the mod&apos;s <strong>Redemption</strong> sandbox preset (<code>Sandbox/Redemption.lua</code>) plus <code>media/lua/shared/Redemption/</code> hooks — numbers below match those files in the installer.
         <strong>Green</strong> marks Redemption values that differ from OG.
         Slider-style stats use <strong>filled dot bars</strong> (1–5) like the in-game sandbox — same scale as the tables and bar rows below.
       </p>
@@ -1174,7 +1354,7 @@
               <tr>
                 <td><span class="stat-name">Zombie walk speed</span><span class="stat-help">How fast undead shuffle or sprint at you.</span></td>
                 <td class="val-same"><div class="cmp-tier-cell"><span class="cmp-tier-label">Mixed speeds</span><span class="tier-dots is-og" data-tier="4" data-tier-max="5" role="img" aria-label="4 of 5"></span><span class="cmp-tier-foot">4 / 5</span></div></td>
-                <td class="val-buff"><div class="cmp-tier-cell"><span class="cmp-tier-label">Mostly shamblers · rare sprinters (~4%)</span><span class="tier-dots is-red" data-tier="2" data-tier-max="5" role="img" aria-label="2 of 5"></span><span class="cmp-tier-foot">2 / 5</span></div></td>
+                <td class="val-buff"><div class="cmp-tier-cell"><span class="cmp-tier-label">Random speed · <strong>4%</strong> sprinters</span><span class="tier-dots is-red" data-tier="2" data-tier-max="5" role="img" aria-label="2 of 5"></span><span class="cmp-tier-foot">2 / 5</span></div></td>
               </tr>
               <tr>
                 <td><span class="stat-name">Hit strength</span><span class="stat-help">How hard each bite and scratch hurts.</span></td>
@@ -1205,6 +1385,11 @@
                 <td><span class="stat-name">Knocked down in a pile</span><span class="stat-help">Standing in a mob risks a drag-down attack.</span></td>
                 <td class="val-same">On</td>
                 <td class="val-buff">Off — no drag-down</td>
+              </tr>
+              <tr>
+                <td><span class="stat-name">Your weapon hit damage</span><span class="stat-help">Arcade layer on top of sandbox zombie fragility.</span></td>
+                <td class="val-same">1.0× (vanilla)</td>
+                <td class="val-buff">2.5× extra hit damage vs zombies (<code>RedemptionConfig</code>)</td>
               </tr>
             </tbody>
           </table>
@@ -1259,7 +1444,17 @@
               <tr>
                 <td><span class="stat-name">Cooking &amp; mood</span><span class="stat-help">Meal prep, boredom, and comfort tied to food.</span></td>
                 <td class="val-same">Vanilla recipes &amp; mood rules</td>
-                <td class="val-buff">Expanded arcade recipes · meal heals · mood rewards cooking</td>
+                <td class="val-buff">Meal heal: <strong>3 + hunger×1.25</strong>, ×<strong>2.2</strong> if cooked, Smith tier ×<strong>1.35</strong>; boredom <strong>−8</strong> on cooked meals</td>
+              </tr>
+              <tr>
+                <td><span class="stat-name">Night readability</span><span class="stat-help">Sandbox lighting sliders (Redemption preset).</span></td>
+                <td class="val-same">NightDarkness <strong>3</strong> · NightLength <strong>3</strong> · MaxFog <strong>1</strong></td>
+                <td class="val-buff">NightDarkness <strong>2</strong> · NightLength <strong>4</strong> (shorter nights) · MaxFog <strong>3</strong> (lower cap)</td>
+              </tr>
+              <tr>
+                <td><span class="stat-name">New-character starter kit</span><span class="stat-help">Extra items on first spawn (<code>OnNewGame</code>).</span></td>
+                <td class="val-same">StarterKit off · vanilla spawn</td>
+                <td class="val-buff">2× Money, Kitchen Knife, Pot, Hiking Bag (<code>grantStarterEconomy</code>)</td>
               </tr>
             </tbody>
           </table>
@@ -1296,17 +1491,17 @@
               <tr>
                 <td><span class="stat-name">Player walk &amp; run baseline</span><span class="stat-help">Default foot speed before buffs.</span></td>
                 <td class="val-same"><div class="cmp-tier-cell"><span class="cmp-tier-label">Apocalypse default</span><span class="tier-dots is-og" data-tier="3" data-tier-max="5"></span><span class="cmp-tier-foot">3 / 5</span></div></td>
-                <td class="val-buff"><div class="cmp-tier-cell"><span class="cmp-tier-label">Snappier out of the gate</span><span class="tier-dots is-red" data-tier="4" data-tier-max="5"></span><span class="cmp-tier-foot">4 / 5</span></div></td>
+                <td class="val-buff">Baseline move mult <strong>1.08×</strong>; Sprinting XP mult <strong>1.12×</strong> in preset</td>
               </tr>
               <tr>
                 <td><span class="stat-name">Speed from meals &amp; drinks</span><span class="stat-help">Certain arcade foods grant a short move-speed edge.</span></td>
                 <td class="val-same">Mostly hunger/thirst only</td>
-                <td class="val-buff">Meals &amp; energizing foods can spike peak speed (up to ~5 / 5 while buff lasts)</td>
+                <td class="val-buff">Cooked meals: peak <strong>1.15×</strong> for <strong>2</strong> in-game hours</td>
               </tr>
               <tr>
                 <td><span class="stat-name">March momentum</span><span class="stat-help">Walking long distances builds a stacking tempo bonus.</span></td>
                 <td class="val-same">No built-in march bonus</td>
-                <td class="val-buff">Extended walking ramps speed — rewards road trips between towns</td>
+                <td class="val-buff">+1 stack per <strong>120</strong> tiles walked, max <strong>8</strong> stacks (+<strong>1%</strong> move per stack)</td>
               </tr>
               <tr>
                 <td><span class="stat-name">Easy vehicle mode</span><span class="stat-help">Simpler starts, brakes, and general car hassle.</span></td>
@@ -1319,22 +1514,22 @@
         <div class="compare-rows" aria-label="Player movement dot bars">
           <div class="cmp-row">
             <div class="cmp-label">
-              <span>Baseline foot speed (sandbox dots)</span>
-              <span class="cmp-values"><span class="og">3 / 5</span> · <span class="red">4 / 5</span></span>
+              <span>Baseline foot speed (arcade mult)</span>
+              <span class="cmp-values"><span class="og">1.0×</span> · <span class="red">1.08×</span></span>
             </div>
             <div class="bar-pair">
-              <div class="bar-line bar-line--tier"><span>42 OG</span><div class="bar-track bar-track--tier" data-tier="3" data-tier-max="5" data-tier-variant="og"></div><span class="cmp-tier-foot">3 / 5</span></div>
-              <div class="bar-line bar-line--tier"><span>Redemption</span><div class="bar-track bar-track--tier" data-tier="4" data-tier-max="5" data-tier-variant="red"></div><span class="cmp-tier-foot">4 / 5</span></div>
+              <div class="bar-line bar-line--tier"><span>42 OG</span><div class="bar-track bar-track--tier" data-tier="3" data-tier-max="5" data-tier-variant="og"></div><span class="cmp-tier-foot">default</span></div>
+              <div class="bar-line bar-line--tier"><span>Redemption</span><div class="bar-track bar-track--tier" data-tier="4" data-tier-max="5" data-tier-variant="red"></div><span class="cmp-tier-foot">1.08×</span></div>
             </div>
           </div>
           <div class="cmp-row">
             <div class="cmp-label">
-              <span>Peak speed (food buff ceiling)</span>
-              <span class="cmp-values"><span class="og">~3 / 5</span> · <span class="red">~5 / 5</span></span>
+              <span>Peak speed (food buff)</span>
+              <span class="cmp-values"><span class="og">1.0×</span> · <span class="red">1.15× · 2 h</span></span>
             </div>
             <div class="bar-pair">
               <div class="bar-line bar-line--tier"><span>42 OG</span><div class="bar-track bar-track--tier" data-tier="3" data-tier-max="5" data-tier-variant="og"></div><span class="cmp-tier-foot">typical cap</span></div>
-              <div class="bar-line bar-line--tier"><span>Redemption</span><div class="bar-track bar-track--tier" data-tier="5" data-tier-max="5" data-tier-variant="red"></div><span class="cmp-tier-foot">with meal buff</span></div>
+              <div class="bar-line bar-line--tier"><span>Redemption</span><div class="bar-track bar-track--tier" data-tier="4" data-tier-max="5" data-tier-variant="red"></div><span class="cmp-tier-foot">1.15× peak</span></div>
             </div>
           </div>
         </div>
@@ -1342,14 +1537,15 @@
 
       <div class="compare-group" id="occupations-tiers">
         <h3>Occupations — ability matrix</h3>
-        <p class="group-hint">Each job gets <strong>five ability pillars</strong> (combat, scavenge, vehicles, craft, engine). Redemption shows them as <strong>filled dot bars</strong> (1–5) at character create; pillars level up from what you do and unlock traits on the web. <strong>42 OG</strong> has no matrix — only flat perks/XP.</p>
+        <p class="group-hint"><strong>42 OG</strong> columns mirror Build 42 <em>Select occupation &amp; traits</em> (<code>CharacterCreationProfession.lua</code>): profession <code>Cost</code>, granted traits (free), <strong>Major Skills</strong> green blits — data from <code>character_professions.txt</code> + EN <code>UI.json</code>. Apocalypse sandbox adds <code>CharacterFreePoints = 0</code>. <strong>Redemption</strong> keeps the custom <strong>14-point</strong> trait web pool (<code>TRAIT_POOL_POINTS</code>) and <strong>20-dot</strong> ability pillars (<code>OccupationTiers</code>).</p>
+        <p class="occ-pillar-web-hint"><strong>Redemption only:</strong> <strong>20</strong> tight dots per pillar (hollow vs solid). <strong>Combat ↔ Scavenge</strong> trades <strong>1:1</strong> (<code>TRAIT_LINKED_AXES.power_agility</code>). <strong>Vehicles ↔ Engine</strong> sync. Click Redemption dots to try push/pull. OG rows do not use this graph.</p>
         <div class="cmp-table-wrap">
           <table class="cmp-table" id="occupation-matrix-table">
             <thead>
               <tr>
                 <th scope="col">Occupation</th>
-                <th scope="col" class="col-og">42 OG</th>
-                <th scope="col" class="col-red">Redemption · ability pillars (dot bars)</th>
+                <th scope="col" class="col-og">42 OG · trait screen (vanilla)</th>
+                <th scope="col" class="col-red">Redemption · trait web + ability pillars</th>
               </tr>
             </thead>
             <tbody id="occupation-matrix-body"></tbody>
@@ -1480,12 +1676,12 @@
               <tr>
                 <td><span class="stat-name">Trait design</span><span class="stat-help">How occupations and traits relate.</span></td>
                 <td class="val-same">Mostly flat picks at char create</td>
-                <td class="val-buff"><strong>Trait web</strong> — jobs and traits link (combat, forage, vehicles, crafting)</td>
+                <td class="val-buff"><strong>Trait web ON</strong> — <strong>14</strong>-point shared pool; costs e.g. Strong <strong>4</strong>, Stout <strong>3</strong>, Athletic <strong>4</strong>, Gymnast <strong>2</strong>, Jogger <strong>2</strong>; linked axis <strong>strong/stout ↔ athletic/gymnast/jogger</strong> auto trade-off <strong>1:1</strong></td>
               </tr>
               <tr>
                 <td><span class="stat-name">Ability stats</span><span class="stat-help">What actually levels as you play.</span></td>
                 <td class="val-same">Classic skills &amp; vanilla XP</td>
-                <td class="val-buff">Overhauled <strong>ability stats</strong> fed by actions (fights, drives, cooks, scavenges)</td>
+                <td class="val-buff"><code>RedemptionAbilities</code> pillars; combat XP from hits × occupation combat multiplier</td>
               </tr>
               <tr>
                 <td><span class="stat-name">Synergy unlocks</span><span class="stat-help">Bonus traits when your build connects.</span></td>
@@ -1495,12 +1691,12 @@
               <tr>
                 <td><span class="stat-name">Occupation identity</span><span class="stat-help">What your job means mid-run.</span></td>
                 <td class="val-same">Mostly XP &amp; starter loot</td>
-                <td class="val-buff">Loot bias, crafting access, vehicle tiers — multipliers feed hotwire speed &amp; other systems</td>
+                <td class="val-buff">Pillar loot/XP multiplier <strong>1 + 0.05×(pillar−2)</strong>; engine tier scales hotwire delay (× <strong>0.03</strong> per engine dot)</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="compare-note" style="margin-top:0.75rem">In short: you still start with an occupation, but Redemption tracks <strong>ability stats</strong> from what you do in Knox. Hit milestones to grow the stat, unlock web traits, and stack movement or combat perks that show up in the dot bars above (speed, stamina, melee tempo).</p>
+        <p class="compare-note" style="margin-top:0.75rem">Character creation hooks <code>TraitWebClient.lua</code>: picking power traits refunds/spends against the agility side of the pool and vice versa so you cannot max both ends.</p>
       </div>
 
       <div class="compare-group">
@@ -1548,7 +1744,7 @@
               <tr>
                 <td><span class="stat-name">Ammo piles</span><span class="stat-help">Bullets and magazines in shops and stashes.</span></td>
                 <td class="val-same">0.6× abundance</td>
-                <td class="val-buff">2.4× (~4× effective with arcade rolls)</td>
+                <td class="val-buff">2.4× sandbox · +<strong>2.0×</strong> ammo stacks in containers · RollsMultiplier <strong>1.15</strong> (extra mag rule <strong>+2</strong> in config)</td>
               </tr>
               <tr>
                 <td><span class="stat-name">Guns &amp; ranged gear</span><span class="stat-help">Firearms and related loot.</span></td>
@@ -1563,7 +1759,7 @@
               <tr>
                 <td><span class="stat-name">Junk &amp; everyday items</span><span class="stat-help">General supplies multiplier.</span></td>
                 <td class="val-same">0.8× other loot category</td>
-                <td class="val-buff">1.4× other + abundant roll bias</td>
+                <td class="val-buff">1.4× other loot · RollsMultiplier <strong>1.15</strong></td>
               </tr>
             </tbody>
           </table>
@@ -1626,8 +1822,8 @@
       </div>
 
       <div class="compare-group">
-        <h3>Recipes <span class="badge-planned">Planned</span></h3>
-        <p class="group-hint">Arcade crafting for Redemption (planned) — instant formulas, no prep steps or cook timers. Ingredient side is <strong>food only</strong> (no knives, pans, stoves, ovens, or other tools). Names match the craft menu.</p>
+        <h3>Recipes &amp; Recipe Smith</h3>
+        <p class="group-hint">Design recipes below; <code>RecipeSmithPZ.lua</code> ships data for <strong>Smith Omelet</strong> (min Cooking <strong>1</strong>, egg×2). Full <code>craftRecipe</code> scripts and spice rows still expanding.</p>
         <div class="cmp-table-wrap">
           <table class="cmp-table">
             <thead>
@@ -1673,7 +1869,7 @@
           </table>
         </div>
         <p class="compare-note" style="margin-top:0.75rem">
-          Planned arcade recipes — one-shot crafts only; cookware never listed as an ingredient. Spice variants add salt, pepper, or curry on top of the same base result. Not in the mod download yet.
+          Meal heal hooks are live on eat; Smith meals should set <code>SmithTier</code> in data for the ×1.35 premium heal branch.
         </p>
       </div>
     </section>
@@ -1681,40 +1877,27 @@
     <section class="implementation-status" id="shipped-and-planned" aria-labelledby="implementation-heading">
       <h2 id="implementation-heading">What&apos;s shipped &amp; what&apos;s next</h2>
       <p class="compare-note" style="margin-bottom:1rem">
-        The compare tables and replayability notes describe the <strong>arcade target</strong>. This section separates what is already in the GitHub / installer build from polish that is documented but not wired in Lua yet (verified against the repo, Dec 2026).
+        Compare tables above mirror committed Lua. Pick sandbox preset <strong>Redemption</strong> in-game (not Apocalypse) for zombie/loot/lighting numbers; enable the mod for hooks under <code>media/lua/shared/Redemption/</code>.
       </p>
       <div class="status-block">
-        <h3>Shipped today — how it was built</h3>
-        <p>These pieces exist in <code>PZRO</code> and the downloadable mod package:</p>
+        <h3>Shipped in the mod package</h3>
         <ul class="status-list">
-          <li><strong>Local install / uninstall</strong> — <code>INSTALL.bat</code> and <code>UNINSTALL.bat</code> at the repo root call <code>ProjectREDEMPTION/INSTALL.ps1</code> (WinForms GUI). Install copies <code>Contents/mods/RedemptionOverhaul</code> into your chosen PZ <code>mods/</code> folder, writes <code>.redemption_installed.json</code>, and can copy <code>title_background_playlist.txt</code> into <code>media/ui/</code>. Uninstall reverses the mod copy when the marker matches.</li>
-          <li><strong>Mod identity</strong> — <code>42/mod.info</code>, <code>poster.png</code>, and the packaged Build 42 media tree (baseline clone for testing and distribution).</li>
-          <li><strong>Custom main-menu logo</strong> — the only custom gameplay Lua hook today: <code>media/lua/client/OptionScreens/MainScreen.lua</code> points at <code>media/ui/RedemptionOverhaul_Logo.png</code>.</li>
-          <li><strong>Legal &amp; docs</strong> — <code>ProjectREDEMPTION/legal/</code> (LICENSE, EULA, privacy) plus <code>ProjectREDEMPTION/README.md</code> and root <code>README.md</code> with design targets and roadmap rows.</li>
-          <li><strong>This landing page</strong> — <code>index.html</code>: showcase crossfade, How It Compares tables, loot pie charts, occupation ability matrix and dot bars (<strong>visual / copy only</strong>), replayability <strong>i</strong> modal, and install CTAs.</li>
-          <li><strong>GitHub Pages</strong> — <code>.github/workflows/static.yml</code> publishes a trimmed <code>_site</code> (HTML, install bats, showcase, legal), not the full 47k-file mod tree.</li>
-          <li><strong>Large assets</strong> — Git LFS for banks, <code>binary.dat</code>, showcase MP4s, and other heavy files per <code>.gitattributes</code>.</li>
+          <li><strong>Redemption sandbox preset</strong> — <code>Sandbox/Redemption.lua</code> (sprinter <strong>4%</strong>, weak zeds, multi-hit, loot multipliers, lighting <strong>2/4/3</strong>, StatsDecrease <strong>1</strong>, EndRegen <strong>5</strong>, VehicleEasyUse, RollsMultiplier <strong>1.15</strong>).</li>
+          <li><strong>RedemptionArcade</strong> — 2.5× zombie hit damage, meal heal + boredom hook, container ammo <strong>2.0×</strong>, starter economy, sprinter sync.</li>
+          <li><strong>Trait web</strong> — <strong>14</strong>-point pool, linked <strong>strong/stout ↔ athletic/gymnast/jogger</strong> auto trade (<code>TraitWeb.lua</code> + <code>TraitWebClient.lua</code>).</li>
+          <li><strong>Occupations</strong> — pillar table + <strong>1 + 0.05×(lvl−2)</strong> math, hotwire tiers (<code>OccupationTiers.lua</code>, <code>VehicleEngineStart.lua</code>).</li>
+          <li><strong>Movement</strong> — <strong>1.08×</strong> base, <strong>1.15×</strong> meal peak (2 h), march stacks (<code>RedemptionClient.lua</code>).</li>
+          <li><strong>Recipe Smith data</strong> — <code>RecipeSmithPZ.lua</code> (Smith Omelet, Cooking <strong>1</strong>); install/poster/logo/Page workflows unchanged.</li>
         </ul>
       </div>
       <div class="status-block">
-        <h3>Planned / not yet built <span class="badge-planned">In game code</span></h3>
-        <p>Documented in README, compare copy, Recipe Smith plan, or replayability text — <strong>no matching implementation</strong> in <code>media/lua/shared/Redemption/</code> or a <code>RedemptionArcade</code> module (searched; absent). Shipped <code>Sandbox/Apocalypse.lua</code> still matches vanilla Apocalypse numbers; compare-page Redemption values are targets.</p>
+        <h3>Still polishing <span class="badge-planned">Next passes</span></h3>
         <ul class="status-list">
-          <li><strong>Trait web &amp; point budget</strong> — shared-pool constraint solver; filling strength/muscle auto-unfills linked speed/agility; occupation multipliers on universal pillars (not hard gates); synergy unlocks on the graph.</li>
-          <li><strong>Occupations (in-game)</strong> — ability pillars that level from play; engine-start delay tiers by job; loot/craft/vehicle biases tied to profession (matrix on this site is static data only).</li>
-          <li><strong>Abilities overhaul</strong> — action-driven ability stats, milestone growth, web traits unlocked by playstyle (beyond vanilla perks/XP).</li>
-          <li><strong>Movement &amp; momentum</strong> — higher baseline walk/run, meal/drink speed buffs, long-walk march momentum stacking.</li>
-          <li><strong>Arcade sandbox preset</strong> — mostly shambler-paced zeds with a <strong>low random sprinter %</strong>, weak lore, multi-hit melee, no drag-down, easy vehicles, slower needs / faster stamina, loot multipliers matching the green compare column (tune <code>Apocalypse.lua</code> or a dedicated Redemption preset).</li>
-          <li><strong>RedemptionArcade layer</strong> — <code>media/lua/shared/Redemption/</code> modules (partial): damage multiplier, meal-heal hook shell, occupation hotwire ticks; starter economy &amp; defines loot bumps still TODO.</li>
-          <li><strong>Hotwire / vehicles</strong> — on-seat auto-start, skip hotwire minigame when enabled, occupation-scaled engine delay (vanilla <code>ISHotwireVehicle</code> still active).</li>
-          <li><strong>Combat polish</strong> — ~2.5× weapon damage toggle; deeper combat pass (root README roadmap).</li>
-          <li><strong>Loot &amp; ammo</strong> — ~3–4× effective ammo, boosted box yields, extra full magazines; abundant-roll bias described in compare charts.</li>
-          <li><strong>Cooking</strong> — Recipe Smith / arcade one-shot recipes, spice variants, food-only ingredients (see Recipes table marked Planned; <code>RECIPE_SMITH_PZ_PLAN.md</code>).</li>
-          <li><strong>Health &amp; mood hooks</strong> — meal-based general healing, cooking rewards tied to boredom/stress/comfort in the arcade layer.</li>
-          <li><strong>Branding media</strong> — custom title-screen <code>.bik</code> (README: still vanilla BIK until a compliant encode ships); playlist rotation wiring.</li>
-          <li><strong>Replay loops (systems)</strong> — tying loot spikes, diet plans, and sandbox knobs to live saves once arcade Lua lands (page copy describes intent today).</li>
-          <li><strong>Site polish</strong> — browsable <code>ProjectREDEMPTION/</code> index on GitHub Pages; align marketing compare values with committed sandbox files.</li>
-          <li><strong>Future roadmap</strong> — lighting overhaul, broader combat overhaul, optional planes if the engine allows (root README “Planned for Later”).</li>
+          <li><strong>Full Recipe Smith catalog</strong> — spice rows on this page + <code>craftRecipe</code> script stubs.</li>
+          <li><strong>Ammo magazines</strong> — <code>AMMO_EXTRA_MAG_COUNT = 2</code> config only; per-gun mag spawn hook not fully wired.</li>
+          <li><strong>Mood</strong> — stress/unhappy constants set; only boredom heal applied on eat today.</li>
+          <li><strong>Combat &amp; planes</strong> — deeper combat pass; optional aircraft (root README).</li>
+          <li><strong>Branding</strong> — custom title <code>.bik</code>; vanilla copy in package until encode ships.</li>
         </ul>
       </div>
     </section>
@@ -1764,21 +1947,19 @@
     data-info-expand="1"
     data-info-title="More replayable runs"
     data-info-short="Each life stays fresh: richer loot and food, deeper cooking, and systems that tie health, mood, and survival together."
-    data-info-more="Abundance &amp; loot — You see more useful spawns in the categories that matter for long runs (guns, food, ammo, melee). That means fewer dry starts and more meaningful choices about where to go next, not empty cupboard weeks.
+    data-info-more="Abundance &amp; loot — Redemption preset: RangedWeaponLootNew 1.6, FoodLootNew 1.4, AmmoLootNew 2.4, WeaponLootNew 1.0, RollsMultiplier 1.15, plus 2.0× ammo stacks in containers from RedemptionArcade.
 
-Cooking &amp; recipes — Food is easier to find and the expanded recipe set gives you real reasons to cook instead of spamming one snack. Spice variants and arcade-style combinations reward experimenting from run to run.
+Cooking &amp; recipes — Loot food 1.4×; eating cooked meals heals (3 + hunger×1.25, ×2.2 cooked, ×1.35 Smith tier) and cuts boredom by 8. Recipe Smith data includes Smith Omelet at Cooking 1.
 
-Health &amp; attributes — Survivors recover and perform in ways that support longer arcs: less punishing attrition, clearer feedback when you are hurt or tired, and tuning that lets you push a build instead of resetting the whole story.
+Health &amp; attributes — StatsDecrease 1 and EndRegen 5 on the Redemption preset; 2.5× hit damage clears threats faster without drag-down piles.
 
-Mood &amp; wellbeing — Boredom, stress, and comfort tie into food and routine so base life feels lived-in. When mood is managed, chores and crafting chains stay fun instead of feeling like dead time.
+Mood &amp; wellbeing — Cooked meals reduce boredom in Lua today; stress/unhappy tuning is configured for the next pass.
 
-Trait web &amp; point budget — Builds run on a shared pool, not isolated trait picks. Filling one linked stat—strength and muscle on one side, speed and agility on the other—automatically pulls back its partner so you cannot max everything at once. Occupations are multipliers on universal skill pillars (combat, scavenge, vehicles, craft, engine), not hard gates: your job tilts the web and how fast pillars grow, but playstyle still moves the dots. On the compare page, those pillars show as filled dot bars at character create and as you specialize across a run.
+Trait web &amp; point budget — 14-point shared pool at character create (TraitWeb ON). Costs include Strong 4, Stout 3, Athletic 4, Gymnast 2, Jogger 2. Picking strong/stout auto-refunds the athletic/gymnast/jogger side 1:1 and drops partner traits if needed. Pillars use 1 + 0.05×(level−2) from occupation baselines in OccupationTiers.
 
-Why it replays — No two runs need the same route: different loot spikes, meal plans, and sandbox knobs change how Knox feels. Redemption is built for &quot;one more month&quot; sessions where you try a new diet, a new loadout, or a new base plan without the vanilla grind wall.
+Why it replays — Sprinter rate 4%, richer ammo (2.4× + 2.0× container), starter cash/kit, movement 1.08× with march stacks, and job-based engine tiers keep runs distinct.
 
-This is the arcade-survival intent of Project REDEMPTION: same Knox County, more reasons to stay.
-
-Shipped vs roadmap — Trait-web auto trade-offs and the other arcade systems above are design targets on this page until the Redemption Lua layer ships. See What&apos;s shipped &amp; what&apos;s next on this page for what is already in the installer versus planned polish."
+Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; what&apos;s next for polish still in flight."
     aria-label="Learn how Redemption Overhaul improves replayability"
   ><span class="info-eye-tip" role="tooltip">Replayability — click to read</span>i</button>
   <div id="info-modal" class="info-modal" hidden aria-hidden="true">
@@ -1876,8 +2057,133 @@ Shipped vs roadmap — Trait-web auto trade-offs and the other arcade systems ab
       host.appendChild(window.createInfoEye(title, short, more));
     }
 
-    function initTierDots() {
-      document.querySelectorAll('.tier-dots[data-tier]').forEach(function (el) {
+    function clampTier(n) {
+      n = Math.round(n);
+      if (n < 0) return 0;
+      if (n > 5) return 5;
+      return n;
+    }
+
+    var OCC_PILLAR_GRAPH_DOTS = 20;
+    var REDEMPTION_TRAIT_POOL_POINTS = 14;
+
+    function tierToFilledCount(tier) {
+      tier = clampTier(tier);
+      if (tier <= 0) return 0;
+      return Math.round((tier / 5) * OCC_PILLAR_GRAPH_DOTS);
+    }
+
+    function dotIndexToTier(index) {
+      return clampTier(Math.ceil((index / OCC_PILLAR_GRAPH_DOTS) * 5));
+    }
+
+    function renderOccPillarGraph(el, tier, variant) {
+      if (!el) return;
+      var filled = tierToFilledCount(tier);
+      el.className = 'occ-pillar-graph tier-dots is-' + variant + ' occ-pillar-track';
+      el.setAttribute('data-tier', String(clampTier(tier)));
+      el.innerHTML = '';
+      for (var i = 1; i <= OCC_PILLAR_GRAPH_DOTS; i++) {
+        var dot = document.createElement('span');
+        dot.className = 'tier-dot' + (i <= filled ? ' is-on' : '');
+        dot.setAttribute('aria-hidden', 'true');
+        el.appendChild(dot);
+      }
+    }
+
+    /** Lua OccupationTiers.OCCUPATION_PILLARS — unchanged landing values for listed profs. */
+    var REDEMPTION_PILLAR_BY_PROF = {
+      burglar: { combat: 4, scavenge: 4, vehicles: 5, craft: 2, engine: 5 },
+      mechanics: { combat: 2, scavenge: 3, vehicles: 5, craft: 4, engine: 5 },
+      electrician: { combat: 2, scavenge: 2, vehicles: 4, craft: 4, engine: 4 },
+      engineer: { combat: 2, scavenge: 2, vehicles: 3, craft: 5, engine: 4 },
+      repairman: { combat: 2, scavenge: 3, vehicles: 4, craft: 4, engine: 4 },
+      chef: { combat: 1, scavenge: 3, vehicles: 2, craft: 5, engine: 3 },
+      farmer: { combat: 2, scavenge: 4, vehicles: 3, craft: 4, engine: 3 },
+      policeofficer: { combat: 5, scavenge: 2, vehicles: 3, craft: 2, engine: 3 },
+      fireofficer: { combat: 4, scavenge: 2, vehicles: 3, craft: 2, engine: 3 },
+      nurse: { combat: 1, scavenge: 2, vehicles: 2, craft: 3, engine: 3 },
+      unemployed: { combat: 2, scavenge: 2, vehicles: 2, craft: 2, engine: 2 }
+    };
+
+    function redemptionPillarsFor(row) {
+      var rowProf = row.prof;
+      if (rowProf && REDEMPTION_PILLAR_BY_PROF[rowProf]) {
+        return Object.assign({}, REDEMPTION_PILLAR_BY_PROF[rowProf]);
+      }
+      return { combat: 2, scavenge: 2, vehicles: 2, craft: 2, engine: 2 };
+    }
+
+    /** Mirrors RedemptionConfig.TRAIT_LINKED_AXES + mechanic vehicle web on the landing page. */
+    var PILLAR_WEB = {
+      tradeAxes: [
+        { id: 'power_agility', poleA: 'combat', poleB: 'scavenge', ratio: 1.0 }
+      ],
+      syncPairs: [
+        { a: 'vehicles', b: 'engine' }
+      ]
+    };
+
+    function applyPillarWebChange(pillars, pillarKey, newTier) {
+      var old = pillars[pillarKey];
+      newTier = clampTier(newTier);
+      if (newTier === old) return;
+      pillars[pillarKey] = newTier;
+      var delta = newTier - old;
+      if (delta > 0) {
+        PILLAR_WEB.tradeAxes.forEach(function (axis) {
+          var ratio = axis.ratio || 1;
+          if (pillarKey === axis.poleA) {
+            pillars[axis.poleB] = clampTier(pillars[axis.poleB] - delta * ratio);
+          } else if (pillarKey === axis.poleB) {
+            pillars[axis.poleA] = clampTier(pillars[axis.poleA] - delta * ratio);
+          }
+        });
+      }
+      PILLAR_WEB.syncPairs.forEach(function (pair) {
+        if (pillarKey === pair.a || pillarKey === pair.b) {
+          pillars[pair.a] = newTier;
+          pillars[pair.b] = newTier;
+        }
+      });
+    }
+
+    function refreshOccPillarGrid(grid) {
+      var pillars = grid._pillars;
+      if (!pillars) return;
+      var keys = ['combat', 'scavenge', 'vehicles', 'craft', 'engine'];
+      keys.forEach(function (key) {
+        var track = grid.querySelector('.occ-pillar-track[data-pillar="' + key + '"]');
+        if (!track) return;
+        var tier = clampTier(pillars[key]);
+        pillars[key] = tier;
+        track.setAttribute('data-tier', String(tier));
+        var foot = track.closest('.occ-pillar').querySelector('.cmp-tier-foot');
+        if (foot) foot.textContent = tier + ' / 5';
+        var variant = grid.classList.contains('occ-pillar-web') ? 'red' : 'og';
+        renderOccPillarGraph(track, tier, variant);
+      });
+    }
+
+    function bindOccPillarWeb(grid) {
+      if (!grid || !grid.classList.contains('occ-pillar-web')) return;
+      grid.querySelectorAll('.occ-pillar-track').forEach(function (track) {
+        track.addEventListener('click', function (e) {
+          var dot = e.target.closest('.tier-dot');
+          if (!dot) return;
+          var dots = track.querySelectorAll('.tier-dot');
+          var idx = Array.prototype.indexOf.call(dots, dot) + 1;
+          var key = track.getAttribute('data-pillar');
+          if (!key || !grid._pillars) return;
+          applyPillarWebChange(grid._pillars, key, dotIndexToTier(idx));
+          refreshOccPillarGrid(grid);
+        });
+      });
+    }
+
+    function initTierDots(root) {
+      var scope = root && root.querySelectorAll ? root : document;
+      scope.querySelectorAll('.tier-dots[data-tier]').forEach(function (el) {
         var max = parseInt(el.getAttribute('data-tier-max') || '5', 10);
         var tier = parseInt(el.getAttribute('data-tier') || '0', 10);
         if (tier < 0) tier = 0;
@@ -1889,7 +2195,7 @@ Shipped vs roadmap — Trait-web auto trade-offs and the other arcade systems ab
           el.appendChild(dot);
         }
       });
-      document.querySelectorAll('.bar-track--tier[data-tier]').forEach(function (track) {
+      scope.querySelectorAll('.bar-track--tier[data-tier]:not(.occ-pillar-track)').forEach(function (track) {
         var max = parseInt(track.getAttribute('data-tier-max') || '5', 10);
         var tier = parseInt(track.getAttribute('data-tier') || '0', 10);
         var variant = track.getAttribute('data-tier-variant') === 'red' ? 'red' : 'og';
@@ -1900,7 +2206,6 @@ Shipped vs roadmap — Trait-web auto trade-offs and the other arcade systems ab
         rail.className = 'bar-tier-rail';
         var fill = document.createElement('div');
         fill.className = 'bar-fill bar-fill-' + variant;
-        fill.style.width = (max ? (tier / max) * 100 : 0) + '%';
         rail.appendChild(fill);
         track.appendChild(rail);
         var row = document.createElement('div');
@@ -2008,33 +2313,49 @@ Shipped vs roadmap — Trait-web auto trade-offs and the other arcade systems ab
       document.body.setAttribute('data-info-pie-legend-eyes', String(pieLegendExtra));
     }
 
-    function occPillarBar(label, tier, variant) {
+    function occPillarLink(text, kind) {
+      var el = document.createElement('div');
+      el.className = 'occ-pillar-link occ-pillar-link--' + kind;
+      el.textContent = text;
+      return el;
+    }
+
+    function occPillarBar(label, tier, variant, pillarKey) {
       var wrap = document.createElement('div');
       wrap.className = 'occ-pillar';
       var lab = document.createElement('span');
       lab.textContent = label;
-      var track = document.createElement('div');
-      track.className = 'bar-track bar-track--tier';
-      track.setAttribute('data-tier', String(tier));
-      track.setAttribute('data-tier-max', '5');
-      track.setAttribute('data-tier-variant', variant);
+      var graph = document.createElement('div');
+      if (pillarKey) graph.setAttribute('data-pillar', pillarKey);
+      renderOccPillarGraph(graph, tier, variant);
       var foot = document.createElement('span');
       foot.className = 'cmp-tier-foot';
-      foot.textContent = tier + ' / 5';
+      foot.textContent = clampTier(tier) + ' / 5';
       wrap.appendChild(lab);
-      wrap.appendChild(track);
+      wrap.appendChild(graph);
       wrap.appendChild(foot);
       return wrap;
     }
 
     function buildOccPillarGrid(stats, variant) {
       var grid = document.createElement('div');
-      grid.className = 'occ-pillar-grid';
-      grid.appendChild(occPillarBar('Combat', stats.combat, variant));
-      grid.appendChild(occPillarBar('Scavenge', stats.scavenge, variant));
-      grid.appendChild(occPillarBar('Vehicles', stats.vehicles, variant));
-      grid.appendChild(occPillarBar('Craft', stats.craft, variant));
-      grid.appendChild(occPillarBar('Engine', stats.engine, variant));
+      var interactive = variant === 'red';
+      grid.className = 'occ-pillar-grid' + (interactive ? ' occ-pillar-web' : '');
+      grid._pillars = {
+        combat: clampTier(stats.combat),
+        scavenge: clampTier(stats.scavenge),
+        vehicles: clampTier(stats.vehicles),
+        craft: clampTier(stats.craft),
+        engine: clampTier(stats.engine)
+      };
+      grid.appendChild(occPillarBar('Combat', grid._pillars.combat, variant, 'combat'));
+      if (interactive) grid.appendChild(occPillarLink('↔ trade 1:1 · power ↔ agility', 'trade'));
+      grid.appendChild(occPillarBar('Scavenge', grid._pillars.scavenge, variant, 'scavenge'));
+      grid.appendChild(occPillarBar('Vehicles', grid._pillars.vehicles, variant, 'vehicles'));
+      grid.appendChild(occPillarBar('Craft', grid._pillars.craft, variant, 'craft'));
+      if (interactive) grid.appendChild(occPillarLink('⇄ sync · vehicles ↔ engine', 'sync'));
+      grid.appendChild(occPillarBar('Engine', grid._pillars.engine, variant, 'engine'));
+      if (interactive) bindOccPillarWeb(grid);
       return grid;
     }
 
@@ -2073,6 +2394,114 @@ Shipped vs roadmap — Trait-web auto trade-offs and the other arcade systems ab
       };
     }
 
+    function b42SkillPct(level, skillName) {
+      if (skillName === 'Fitness' || skillName === 'Strength') return '';
+      if (level <= 1) return '+ 75%';
+      if (level === 2) return '+ 100%';
+      return '+ 125%';
+    }
+
+    function b42FormatProfCost(cost) {
+      if (cost > 0) return '+' + cost;
+      return String(cost);
+    }
+
+    function buildOgB42Panel(profKey) {
+      var data = window.B42_OCCUPATION_OG && window.B42_OCCUPATION_OG[profKey];
+      var wrap = document.createElement('div');
+      wrap.className = 'occ-b42';
+      if (!data) {
+        wrap.textContent = 'Missing B42 data for ' + profKey;
+        return wrap;
+      }
+      var head = document.createElement('div');
+      head.className = 'occ-b42__head';
+      var occLabel = document.createElement('span');
+      occLabel.textContent = data.job;
+      var profCost = document.createElement('span');
+      profCost.className = 'occ-b42__prof-cost ' + (data.cost > 0 ? 'is-good' : data.cost < 0 ? 'is-bad' : 'is-neutral');
+      profCost.textContent = 'Cost ' + b42FormatProfCost(data.cost);
+      head.appendChild(occLabel);
+      head.appendChild(profCost);
+      wrap.appendChild(head);
+
+      var traitsSec = document.createElement('div');
+      traitsSec.className = 'occ-b42__section';
+      var traitsLbl = document.createElement('p');
+      traitsLbl.className = 'occ-b42__label';
+      traitsLbl.textContent = 'Chosen traits';
+      traitsSec.appendChild(traitsLbl);
+      var traitsList = document.createElement('ul');
+      traitsList.className = 'occ-b42__list';
+      if (!data.traits || !data.traits.length) {
+        var empty = document.createElement('li');
+        empty.className = 'occ-b42__row is-empty';
+        empty.textContent = '(none — pick traits in center lists)';
+        traitsList.appendChild(empty);
+      } else {
+        data.traits.forEach(function (t) {
+          var li = document.createElement('li');
+          li.className = 'occ-b42__row';
+          var nm = document.createElement('span');
+          nm.className = 'occ-b42__name';
+          nm.textContent = t.name;
+          li.appendChild(nm);
+          traitsList.appendChild(li);
+        });
+      }
+      traitsSec.appendChild(traitsList);
+      wrap.appendChild(traitsSec);
+
+      var skillsSec = document.createElement('div');
+      skillsSec.className = 'occ-b42__section';
+      var skillsLbl = document.createElement('p');
+      skillsLbl.className = 'occ-b42__label';
+      skillsLbl.textContent = 'Major skills';
+      skillsSec.appendChild(skillsLbl);
+      var skillsList = document.createElement('ul');
+      skillsList.className = 'occ-b42__list';
+      (data.skills || []).forEach(function (sk) {
+        var li = document.createElement('li');
+        li.className = 'occ-b42-skill';
+        var nm = document.createElement('span');
+        nm.className = 'occ-b42-skill__name';
+        nm.textContent = sk.skill;
+        var blits = document.createElement('span');
+        blits.className = 'occ-b42-skill__blits';
+        for (var i = 0; i < sk.level; i++) {
+          var b = document.createElement('span');
+          b.className = 'occ-b42-skill__blit';
+          blits.appendChild(b);
+        }
+        var pct = document.createElement('span');
+        pct.className = 'occ-b42-skill__pct';
+        pct.textContent = b42SkillPct(sk.level, sk.skill);
+        li.appendChild(nm);
+        li.appendChild(blits);
+        li.appendChild(pct);
+        skillsList.appendChild(li);
+      });
+      skillsSec.appendChild(skillsList);
+      wrap.appendChild(skillsSec);
+
+      var pts = document.createElement('div');
+      pts.className = 'occ-b42__points';
+      var ptsLbl = document.createElement('span');
+      ptsLbl.textContent = 'Points to spend';
+      var ptsVal = document.createElement('span');
+      ptsVal.className = 'occ-b42__points-val' + (data.pointsToSpend < 0 ? ' is-warn' : '');
+      ptsVal.textContent = String(data.pointsToSpend);
+      pts.appendChild(ptsLbl);
+      pts.appendChild(ptsVal);
+      wrap.appendChild(pts);
+
+      var sand = document.createElement('p');
+      sand.className = 'occ-b42__sandbox';
+      sand.textContent = 'Profession only · Apocalypse CharacterFreePoints 0 · extra traits change the live total.';
+      wrap.appendChild(sand);
+      return wrap;
+    }
+
     function renderOccupationMatrix() {
       var body = document.getElementById('occupation-matrix-body');
       if (!body || !window.OCCUPATION_PROFILES) return;
@@ -2083,21 +2512,20 @@ Shipped vs roadmap — Trait-web auto trade-offs and the other arcade systems ab
         tdName.innerHTML = '<span class="stat-name">' + esc(row.job) + '</span><span class="stat-help">' + esc(row.hint || '') + '</span>';
         var tdOg = document.createElement('td');
         tdOg.className = 'val-same';
-        var ogNote = document.createElement('p');
-        ogNote.className = 'occ-og-flat';
-        ogNote.textContent = row.ogNote || 'Build 42 vanilla XP boosts & granted traits → pillar read (character_professions.txt):';
-        var ogPillars = row.vanillaOg || buildVanillaOgPillars(row.vanillaXp || {}, row.vanillaTraitBonus || {});
-        tdOg.appendChild(ogNote);
-        tdOg.appendChild(buildOccPillarGrid(ogPillars, 'og'));
+        tdOg.appendChild(buildOgB42Panel(row.prof));
         var tdRed = document.createElement('td');
         tdRed.className = 'val-buff';
-        tdRed.appendChild(buildOccPillarGrid(row, 'red'));
+        var poolNote = document.createElement('p');
+        poolNote.className = 'occ-red-pool';
+        poolNote.textContent = 'Trait web pool: ' + REDEMPTION_TRAIT_POOL_POINTS + ' pts (RedemptionConfig)';
+        tdRed.appendChild(poolNote);
+        var redGrid = buildOccPillarGrid(redemptionPillarsFor(row), 'red');
+        tdRed.appendChild(redGrid);
         tr.appendChild(tdName);
         tr.appendChild(tdOg);
         tr.appendChild(tdRed);
         body.appendChild(tr);
       });
-      initTierDots();
     }
 
     window.addEventListener('load', function () {
@@ -2109,34 +2537,45 @@ Shipped vs roadmap — Trait-web auto trade-offs and the other arcade systems ab
   </script>
   <script>
   (function () {
+    window.B42_OCCUPATION_OG = {"burglar":{"cost":-6,"pointsToSpend":-6,"job":"Burglar","traits":[{"name":"Burglar","id":"burglar"}],"skills":[{"skill":"Fitness","level":5},{"skill":"Lightfooted","level":2},{"skill":"Nimble","level":2},{"skill":"Sneaking","level":2},{"skill":"Strength","level":5}]},"burgerflipper":{"cost":2,"pointsToSpend":2,"job":"Burger Flipper","traits":[{"name":"Keen Cook","id":"cook2"}],"skills":[{"skill":"Cooking","level":2},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Short Blade","level":1},{"skill":"Strength","level":5}]},"carpenter":{"cost":-2,"pointsToSpend":-2,"job":"Carpenter","traits":[],"skills":[{"skill":"Carpentry","level":4},{"skill":"Carving","level":1},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Masonry","level":1},{"skill":"Short Blunt","level":1},{"skill":"Strength","level":5}]},"chef":{"cost":-2,"pointsToSpend":-2,"job":"Chef","traits":[{"name":"Keen Cook","id":"cook2"}],"skills":[{"skill":"Butchering","level":2},{"skill":"Cooking","level":4},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Short Blade","level":1},{"skill":"Strength","level":5}]},"constructionworker":{"cost":-2,"pointsToSpend":-2,"job":"Construction Worker","traits":[],"skills":[{"skill":"Carpentry","level":1},{"skill":"Fitness","level":5},{"skill":"Long Blunt","level":1},{"skill":"Maintenance","level":1},{"skill":"Masonry","level":2},{"skill":"Short Blunt","level":2},{"skill":"Strength","level":5}]},"doctor":{"cost":0,"pointsToSpend":0,"job":"Doctor","traits":[],"skills":[{"skill":"First Aid","level":6},{"skill":"Fitness","level":5},{"skill":"Short Blade","level":1},{"skill":"Strength","level":5}]},"electrician":{"cost":-2,"pointsToSpend":-2,"job":"Electrician","traits":[],"skills":[{"skill":"Electrical","level":5},{"skill":"Fitness","level":5},{"skill":"Strength","level":5}]},"engineer":{"cost":-4,"pointsToSpend":-4,"job":"Engineer","traits":[],"skills":[{"skill":"Carpentry","level":1},{"skill":"Electrical","level":1},{"skill":"Fitness","level":5},{"skill":"Masonry","level":1},{"skill":"Strength","level":5}]},"farmer":{"cost":0,"pointsToSpend":0,"job":"Farmer","traits":[],"skills":[{"skill":"Farming","level":4},{"skill":"Fitness","level":5},{"skill":"Husbandry","level":1},{"skill":"Strength","level":6}]},"fireofficer":{"cost":0,"pointsToSpend":0,"job":"Firefighter","traits":[],"skills":[{"skill":"Axe","level":1},{"skill":"Fitness","level":6},{"skill":"Sprinting","level":1},{"skill":"Strength","level":6}]},"fisherman":{"cost":-2,"pointsToSpend":-2,"job":"Fishing Guide","traits":[],"skills":[{"skill":"Butchering","level":1},{"skill":"Fishing","level":3},{"skill":"Fitness","level":5},{"skill":"Foraging","level":1},{"skill":"Strength","level":5}]},"fitnessinstructor":{"cost":-6,"pointsToSpend":-6,"job":"Fitness Instructor","traits":[{"name":"Nutritionist","id":"nutritionist2"}],"skills":[{"skill":"Fitness","level":8},{"skill":"Sprinting","level":2},{"skill":"Strength","level":6}]},"lumberjack":{"cost":0,"pointsToSpend":0,"job":"Lumberjack","traits":[{"name":"Ax-pert","id":"axeman"}],"skills":[{"skill":"Axe","level":2},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Strength","level":6}]},"mechanics":{"cost":-4,"pointsToSpend":-4,"job":"Mechanic","traits":[{"name":"Vehicle Knowledge","id":"mechanics2"}],"skills":[{"skill":"Fitness","level":5},{"skill":"Mechanics","level":4},{"skill":"Metalworking","level":1},{"skill":"Strength","level":5}]},"metalworker":{"cost":-4,"pointsToSpend":-4,"job":"Welder","traits":[],"skills":[{"skill":"Fitness","level":5},{"skill":"Metalworking","level":4},{"skill":"Strength","level":5}]},"nurse":{"cost":0,"pointsToSpend":0,"job":"Nurse","traits":[{"name":"Night Owl","id":"nightowl"}],"skills":[{"skill":"First Aid","level":3},{"skill":"Fitness","level":6},{"skill":"Lightfooted","level":1},{"skill":"Strength","level":5}]},"parkranger":{"cost":-4,"pointsToSpend":-4,"job":"Park Ranger","traits":[{"name":"Herbalist","id":"herbalist_prof"}],"skills":[{"skill":"Carving","level":1},{"skill":"First Aid","level":1},{"skill":"Fitness","level":5},{"skill":"Foraging","level":1},{"skill":"Knapping","level":1},{"skill":"Strength","level":5},{"skill":"Trapping","level":1}]},"policeofficer":{"cost":-4,"pointsToSpend":-4,"job":"Police Officer","traits":[],"skills":[{"skill":"Aiming","level":4},{"skill":"Fitness","level":5},{"skill":"Nimble","level":1},{"skill":"Reloading","level":1},{"skill":"Strength","level":5}]},"rancher":{"cost":0,"pointsToSpend":0,"job":"Rancher","traits":[],"skills":[{"skill":"Butchering","level":3},{"skill":"Fitness","level":6},{"skill":"Husbandry","level":4},{"skill":"Strength","level":5}]},"repairman":{"cost":-2,"pointsToSpend":-2,"job":"DIY Expert","traits":[{"name":"Inventive","id":"inventive_prof"}],"skills":[{"skill":"Carpentry","level":1},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":2},{"skill":"Masonry","level":1},{"skill":"Short Blunt","level":1},{"skill":"Strength","level":5}]},"securityguard":{"cost":-2,"pointsToSpend":-2,"job":"Security Guard","traits":[{"name":"Night Owl","id":"nightowl"}],"skills":[{"skill":"Fitness","level":5},{"skill":"Lightfooted","level":1},{"skill":"Short Blunt","level":1},{"skill":"Sprinting","level":2},{"skill":"Strength","level":5}]},"smither":{"cost":-6,"pointsToSpend":-6,"job":"Blacksmith","traits":[{"name":"Blacksmith Knowledge","id":"blacksmith2"}],"skills":[{"skill":"Blacksmithing","level":4},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Short Blunt","level":1},{"skill":"Strength","level":5}]},"tailor":{"cost":2,"pointsToSpend":2,"job":"Tailor","traits":[],"skills":[{"skill":"Fitness","level":5},{"skill":"Strength","level":5},{"skill":"Tailoring","level":4}]},"unemployed":{"cost":8,"pointsToSpend":8,"job":"Custom Occupation","traits":[],"skills":[{"skill":"Fitness","level":5},{"skill":"Strength","level":5}]},"veteran":{"cost":-8,"pointsToSpend":-8,"job":"Veteran","traits":[{"name":"Desensitized","id":"desensitized"}],"skills":[{"skill":"Aiming","level":2},{"skill":"Fitness","level":5},{"skill":"Reloading","level":2},{"skill":"Strength","level":5}]}};
+    window.B42_OG_SOURCES = {
+      professions: 'media/scripts/generated/characters/character_professions.txt',
+      traits: 'media/scripts/generated/characters/character_traits.txt',
+      ui: 'media/lua/shared/Translate/EN/UI.json',
+      charCreate: 'media/lua/client/OptionScreens/CharacterCreationProfession.lua',
+      sandboxFreePoints: 'media/lua/shared/Sandbox/Apocalypse.lua (CharacterFreePoints=0)'
+    };
     window.OCCUPATION_PROFILES = [
-      { job: 'Burglar', hint: 'Vehicle/web scrapper.', combat: 4, scavenge: 4, vehicles: 5, craft: 2, engine: 5,
-        vanillaXp: { Nimble: 2, Sneak: 2, Lightfoot: 2 }, vanillaTraitBonus: { engine: 2 } },
-      { job: 'Mechanic', hint: 'Parts & engines.', combat: 2, scavenge: 3, vehicles: 5, craft: 4, engine: 5,
-        vanillaXp: { Mechanics: 4, MetalWelding: 1 } },
-      { job: 'Electrician', hint: 'Power & wiring.', combat: 2, scavenge: 2, vehicles: 4, craft: 4, engine: 4,
-        vanillaXp: { Electricity: 5 } },
-      { job: 'Engineer', hint: 'Builds & contraptions.', combat: 2, scavenge: 2, vehicles: 3, craft: 5, engine: 4,
-        vanillaXp: { Electricity: 1, Woodwork: 1, Masonry: 1 } },
-      { job: 'Repairman', hint: 'Fix-it generalist.', combat: 2, scavenge: 3, vehicles: 4, craft: 4, engine: 4,
-        vanillaXp: { Woodwork: 1, Maintenance: 2, SmallBlunt: 1, Masonry: 1 } },
-      { job: 'Chef', hint: 'Arcade meals & mood.', combat: 1, scavenge: 3, vehicles: 2, craft: 5, engine: 3,
-        vanillaXp: { Cooking: 4, Maintenance: 1, SmallBlade: 1, Butchering: 2 } },
-      { job: 'Farmer', hint: 'Food loop & forage.', combat: 2, scavenge: 4, vehicles: 3, craft: 4, engine: 3,
-        vanillaXp: { Farming: 4, Husbandry: 1, Strength: 1 } },
-      { job: 'Police Officer', hint: 'Ranged & control.', combat: 5, scavenge: 2, vehicles: 3, craft: 2, engine: 3,
-        vanillaXp: { Aiming: 4, Reloading: 1, Nimble: 1 } },
-      { job: 'Fire Officer', hint: 'Breach & rescue tempo.', combat: 4, scavenge: 2, vehicles: 3, craft: 2, engine: 3,
-        vanillaXp: { Sprinting: 1, Strength: 1, Fitness: 1, Axe: 1 } },
-      { job: 'Nurse', hint: 'Health & support.', combat: 1, scavenge: 2, vehicles: 2, craft: 3, engine: 3,
-        vanillaXp: { Doctor: 3, Lightfoot: 1, Fitness: 1 } },
-      { job: 'Unemployed', hint: 'Blank slate — web catches up in play.', combat: 2, scavenge: 2, vehicles: 2, craft: 2, engine: 2,
-        vanillaXp: {} }
+      { prof: 'burglar', job: 'Burglar', hint: 'Vehicle/web scrapper.', vanillaXp: { Nimble: 2, Sneak: 2, Lightfoot: 2 }, vanillaTraitBonus: { engine: 2 } },
+      { prof: 'burgerflipper', job: 'Burger Flipper', hint: 'Short-order cook.', vanillaXp: { Cooking: 2, Maintenance: 1, SmallBlade: 1 } },
+      { prof: 'carpenter', job: 'Carpenter', hint: 'Wood & build.', vanillaXp: { Woodwork: 4, Carving: 1, SmallBlunt: 1, Masonry: 1, Maintenance: 1 } },
+      { prof: 'chef', job: 'Chef', hint: 'Arcade meals & mood.', vanillaXp: { Cooking: 4, Maintenance: 1, SmallBlade: 1, Butchering: 2 } },
+      { prof: 'constructionworker', job: 'Construction Worker', hint: 'Demo & masonry.', vanillaXp: { SmallBlunt: 2, Blunt: 1, Masonry: 2, Woodwork: 1, Maintenance: 1 } },
+      { prof: 'doctor', job: 'Doctor', hint: 'Trauma specialist.', vanillaXp: { Doctor: 6, SmallBlade: 1 } },
+      { prof: 'electrician', job: 'Electrician', hint: 'Power & wiring.', vanillaXp: { Electricity: 5 } },
+      { prof: 'engineer', job: 'Engineer', hint: 'Builds & contraptions.', vanillaXp: { Electricity: 1, Woodwork: 1, Masonry: 1 } },
+      { prof: 'farmer', job: 'Farmer', hint: 'Food loop & forage.', vanillaXp: { Farming: 4, Husbandry: 1, Strength: 1 } },
+      { prof: 'fireofficer', job: 'Firefighter', hint: 'Breach & rescue tempo.', vanillaXp: { Sprinting: 1, Strength: 1, Fitness: 1, Axe: 1 } },
+      { prof: 'fisherman', job: 'Fishing Guide', hint: 'Rivers & traps.', vanillaXp: { Fishing: 3, PlantScavenging: 1, Butchering: 1 } },
+      { prof: 'fitnessinstructor', job: 'Fitness Instructor', hint: 'Cardio & strength.', vanillaXp: { Fitness: 3, Sprinting: 2, Strength: 1 } },
+      { prof: 'lumberjack', job: 'Lumberjack', hint: 'Axes & forestry.', vanillaXp: { Axe: 2, Strength: 1, Maintenance: 1 } },
+      { prof: 'mechanics', job: 'Mechanic', hint: 'Parts & engines.', vanillaXp: { Mechanics: 4, MetalWelding: 1 } },
+      { prof: 'metalworker', job: 'Welder', hint: 'Metal fabrication.', vanillaXp: { MetalWelding: 4 } },
+      { prof: 'nurse', job: 'Nurse', hint: 'Health & support.', vanillaXp: { Doctor: 3, Lightfoot: 1, Fitness: 1 } },
+      { prof: 'parkranger', job: 'Park Ranger', hint: 'Forage & traps.', vanillaXp: { Trapping: 1, Doctor: 1, PlantScavenging: 1, FlintKnapping: 1, Carving: 1 } },
+      { prof: 'policeofficer', job: 'Police Officer', hint: 'Ranged & control.', vanillaXp: { Aiming: 4, Reloading: 1, Nimble: 1 } },
+      { prof: 'rancher', job: 'Rancher', hint: 'Livestock & butcher.', vanillaXp: { Husbandry: 4, Butchering: 3, Fitness: 1 } },
+      { prof: 'repairman', job: 'DIY Expert', hint: 'Fix-it generalist.', vanillaXp: { Woodwork: 1, Maintenance: 2, SmallBlunt: 1, Masonry: 1 } },
+      { prof: 'securityguard', job: 'Security Guard', hint: 'Patrol & blunt.', vanillaXp: { Sprinting: 2, Lightfoot: 1, SmallBlunt: 1 } },
+      { prof: 'smither', job: 'Blacksmith', hint: 'Forge & metal.', vanillaXp: { Blacksmith: 4, Maintenance: 1, SmallBlunt: 1 } },
+      { prof: 'tailor', job: 'Tailor', hint: 'Cloth & leather.', vanillaXp: { Tailoring: 4 } },
+      { prof: 'unemployed', job: 'Custom Occupation', hint: 'Blank slate — web catches up in play.', vanillaXp: {} },
+      { prof: 'veteran', job: 'Veteran', hint: 'Ranged veteran.', vanillaXp: { Aiming: 2, Reloading: 2 } }
     ];
     var LOOT_CATS = [
       { id: 'guns', label: 'Guns & ranged gear', color: '#ef4444', og: 1.2, red: 1.6, note: 'Richest combat find category on shelves.', short: 'OG 1.2× on shelves · Redemption 1.6×.', more: 'Apocalypse defaults to 1.2× for ranged loot. Redemption bumps ranged spawns for more firearm variety per run.' },
       { id: 'food', label: 'Food in buildings', color: '#22c55e', og: 0.8, red: 1.4, note: 'Kitchens, shops, and fridges.', short: 'OG 0.8× · Redemption 1.4× building food.', more: 'Vanilla Apocalypse runs leaner kitchens. Redemption raises FoodLootNew and global food passes so cooking chains stay stocked.' },
-      { id: 'ammo', label: 'Ammo piles', color: '#3b82f6', og: 0.6, red: 2.4, note: 'Bullets and magazines in shops and stashes.', short: 'OG 0.6× · Redemption 2.4× sandbox ammo.', more: 'Base Apocalypse ammo is scarce at 0.6×. Redemption targets roughly 3–4× effective ammo between sandbox multipliers and arcade bonus rolls.' },
+      { id: 'ammo', label: 'Ammo piles', color: '#3b82f6', og: 0.6, red: 2.4, note: 'Bullets and magazines in shops and stashes.', short: 'OG 0.6× · Redemption 2.4× + 2.0× container.', more: 'Redemption preset sets AmmoLootNew 2.4 and OnFillContainer duplicates ammo stacks at 2.0×. RollsMultiplier 1.15; AMMO_EXTRA_MAG_COUNT 2 is config for a future mag hook.' },
       { id: 'melee', label: 'Melee weapons & tools', color: '#eab308', og: 0.6, red: 1.0, note: 'Axes, bats, and similar finds.', short: 'OG 0.6× · Redemption 1.0× baseline melee.', more: 'Melee tools move from 60% of baseline up to a full 1.0× rate so backup weapons appear more often.' }
     ];
 
