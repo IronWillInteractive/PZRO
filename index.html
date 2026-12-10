@@ -822,7 +822,7 @@
     }
     .pie-tooltip {
       position: fixed;
-      z-index: 100;
+      z-index: 2147482000;
       pointer-events: none;
       max-width: 260px;
       padding: 0.65rem 0.75rem;
@@ -851,7 +851,7 @@
     .pie-tooltip .tt-note { margin-top: 0.35rem; font-size: 0.72rem; color: var(--ash); }
     .occ-cursor-tip {
       position: fixed;
-      z-index: 9999;
+      z-index: 2147482000;
       max-width: min(20rem, calc(100vw - 1.5rem));
       padding: 0.5rem 0.6rem;
       background: rgba(8, 8, 10, 0.97);
@@ -1145,12 +1145,38 @@
     .occ-b42__row.is-trait-hover {
       cursor: default;
     }
+    .occ-b42__catalog-toggle {
+      display: block;
+      width: 100%;
+      margin: 0.35rem 0 0;
+      padding: 0.3rem 0.4rem;
+      text-align: left;
+      font: inherit;
+      font-size: 0.52rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(232, 228, 220, 0.9);
+      background: rgba(111, 207, 151, 0.08);
+      border: 1px solid rgba(111, 207, 151, 0.35);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .occ-b42__catalog-toggle:hover,
+    .occ-b42__catalog-toggle:focus-visible {
+      background: rgba(111, 207, 151, 0.16);
+      outline: none;
+    }
+    .occ-b42__traits-zone.is-open .occ-b42__catalog-toggle {
+      border-color: rgba(111, 207, 151, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(111, 207, 151, 0.15);
+    }
     .occ-b42__trait-catalog {
       display: none;
       position: absolute;
       left: 0;
       right: 0;
-      top: calc(100% + 4px);
+      top: 100%;
+      margin-top: 2px;
       z-index: 70;
       max-height: 11rem;
       overflow-y: auto;
@@ -1161,9 +1187,17 @@
       padding: 0.25rem 0;
       font-size: 0.54rem;
     }
-    .occ-b42__traits-zone.is-open .occ-b42__trait-catalog,
-    .occ-b42__traits-zone:hover .occ-b42__trait-catalog {
+    .occ-b42__traits-zone.is-open .occ-b42__trait-catalog {
       display: block;
+    }
+    .occ-b42__traits-zone.is-open::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 6px;
+      z-index: 71;
     }
     .occ-b42__trait-catalog-hd {
       padding: 0.25rem 0.4rem;
@@ -1246,7 +1280,7 @@
       border: 1px solid rgba(244, 160, 164, 0.35);
       background: rgba(0, 0, 0, 0.28);
       padding: 0.4rem 0.45rem 0.45rem;
-      min-width: 12.5rem;
+      min-width: 15.75rem;
     }
     .occ-thps-pool {
       display: flex;
@@ -1300,8 +1334,18 @@
       box-shadow: 0 0 3px rgba(255, 107, 74, 0.45);
     }
     .occ-thps-web .occ-pillar {
-      grid-template-columns: 5.8rem 1fr auto;
+      grid-template-columns: 5.4rem minmax(8.5rem, 1fr) auto;
       font-size: 0.52rem;
+    }
+    .occ-thps-web .occ-pillar-graph {
+      flex: 0 0 auto;
+      min-width: calc(20 * 6px + 19 * 1px);
+      overflow: visible;
+    }
+    .occ-thps-web .occ-pillar .cmp-tier-foot {
+      min-width: 3.35rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     .occ-thps-web .occ-pillar-grid {
       max-height: 22rem;
@@ -1419,42 +1463,6 @@
       background: rgba(196, 30, 36, 0.15);
       outline: none;
     }
-    .occ-matrix-tip-btn__bubble {
-      position: absolute;
-      left: 50%;
-      bottom: calc(100% + 8px);
-      transform: translateX(-50%);
-      width: min(18rem, calc(100vw - 2rem));
-      padding: 0.55rem 0.65rem;
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 400;
-      line-height: 1.45;
-      text-align: left;
-      letter-spacing: normal;
-      text-transform: none;
-      color: var(--bone);
-      background: rgba(10, 10, 14, 0.97);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      z-index: 50;
-      transition: opacity 0.15s ease, visibility 0.15s ease;
-    }
-    .occ-matrix-tip-btn:hover .occ-matrix-tip-btn__bubble,
-    .occ-matrix-tip-btn:focus-visible .occ-matrix-tip-btn__bubble {
-      opacity: 1;
-      visibility: visible;
-    }
-    @media (max-width: 540px) {
-      .occ-matrix-tip-btn__bubble {
-        left: 0;
-        transform: none;
-      }
-    }
     .compare-group > h3 .info-eye {
       margin-left: 0.45rem;
       vertical-align: middle;
@@ -1532,32 +1540,17 @@
     }
     .info-eye:hover .info-eye-icon,
     .info-eye:focus-visible .info-eye-icon { opacity: 1; }
-    .info-eye-tip {
+    .info-eye-tip,
+    .occ-matrix-tip-btn__bubble {
       position: absolute;
-      left: 50%;
-      bottom: calc(100% + 6px);
-      transform: translateX(-50%);
-      width: max-content;
-      max-width: 240px;
-      padding: 0.45rem 0.55rem;
-      font-size: 0.7rem;
-      line-height: 1.35;
-      font-weight: 400;
-      color: var(--bone);
-      background: rgba(10, 10, 14, 0.96);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      z-index: 40;
-      transition: opacity 0.12s ease, visibility 0.12s ease;
-    }
-    .info-eye:hover .info-eye-tip,
-    .info-eye:focus-visible .info-eye-tip {
-      opacity: 1;
-      visibility: visible;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
     body.info-modal-open {
       overflow: hidden;
@@ -2146,11 +2139,11 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
           <span>Occupations — ability matrix</span>
           <button type="button" class="occ-matrix-tip-btn" aria-label="About the occupations matrix">
             <span aria-hidden="true">i</span>
-            <span class="occ-matrix-tip-btn__bubble" role="tooltip">Side-by-side jobs: vanilla trait pick list versus Redemption&apos;s spendable ability grid. In-game you get <strong>14 points</strong> on the trait web; this page uses <strong>20</strong> so you can preview the full THPS-style pillar board. Hover stats in the grid for trade-offs.</span>
+            <span class="occ-matrix-tip-btn__bubble" id="occ-matrix-tip-bubble" role="tooltip">Side-by-side jobs: vanilla trait pick list versus Redemption spendable ability grid. Each Redemption row shows filled dots totaling your spendable points for that build; you can re-click anytime. Hover stat names or dots for trade-offs.</span>
           </button>
         </h3>
         <p class="group-hint"><strong>42 OG (left):</strong> Classic Build 42 — choose a job, then shop traits once. Your budget depends on the profession: some careers eat points, others give extra back. It is mostly a flat checklist, not a growing stat board.</p>
-        <p class="occ-pillar-web-hint"><strong>Redemption (right):</strong> A completely different create-a-survivor flow — <strong>14 spendable points in the mod</strong> (this demo shows <strong>20</strong> across <strong>16 ability pillars</strong> so you can click the grid). You see points left, click dots to spend, and linked stats push back on each other — going heavy on muscle pulls from speed, leaning combat taxes stealth, and your job sets starting baselines plus perks like faster engine starts. The feel is inspired by <strong>Tony Hawk&apos;s Pro Skater 2</strong> and <strong>GTA San Andreas</strong>: visible points, instant allocation, and a build that reads like an arcade stat screen instead of a one-time trait receipt. That is why it replays: every occupation is a different point puzzle, not the same vanilla screen with a new hat.</p>
+        <p class="occ-pillar-web-hint" id="occ-matrix-redemption-hint"><strong>Redemption (right):</strong> A completely different create-a-survivor flow — <strong><span id="occ-redemption-dot-count">—</span> of 320 points still available</strong> (<strong>20 dots × 16 rows</strong>; each row shows spent as <strong>X of 20</strong>) on this demo grid. You can <strong>change these anytime</strong> by clicking dots; linked stats push back on each other — muscle pulls from speed, combat taxes stealth, and your job sets starting baselines plus perks like faster engine starts. The feel is inspired by <strong>Tony Hawk&apos;s Pro Skater 2</strong> and <strong>GTA San Andreas</strong>: visible points, instant allocation, and a build that reads like an arcade stat screen instead of a one-time trait receipt. That is why it replays: every occupation is a different point puzzle, not the same vanilla screen with a new hat.</p>
         <div class="cmp-table-wrap">
           <table class="cmp-table" id="occupation-matrix-table">
             <thead>
@@ -3046,7 +3039,11 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
     }
 
     var OCC_PILLAR_GRAPH_DOTS = 20;
-    var REDEMPTION_TRAIT_POOL_POINTS = 20;
+    var REDEMPTION_MATRIX_ROW_COUNT = 16;
+    var REDEMPTION_MATRIX_MAX_POINTS = OCC_PILLAR_GRAPH_DOTS * REDEMPTION_MATRIX_ROW_COUNT;
+    /** In-game demo trait-web spend cap (tiers above baseline); matrix UI allows up to 320 dots. */
+    var REDEMPTION_DEMO_TIER_SPEND_POOL = 20;
+    var REDEMPTION_TRAIT_POOL_POINTS = REDEMPTION_DEMO_TIER_SPEND_POOL;
     /** OccupationTiers.PILLAR_DEFAULT — tiers above this spend from the demo pool. */
     var REDEMPTION_PILLAR_SPEND_BASELINE = 2;
     /** 16-row Zomboid-flavored roster (landing-page trait web / pillars). */
@@ -3119,12 +3116,61 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       return spent;
     }
 
+    function countRedemptionFilledDotsFromStats(stats) {
+      if (!stats) return 0;
+      var total = 0;
+      REDEMPTION_STAT_DEFS.forEach(function (def) {
+        total += tierToFilledCount(stats[def.key]);
+      });
+      return total;
+    }
+
+    function countRedemptionFilledDotsInGrid(grid) {
+      if (!grid) return 0;
+      return grid.querySelectorAll('.occ-pillar-track[data-pillar] .tier-dot.is-on').length;
+    }
+
+    function redemptionFilledDotsTotal(statsOrGrid) {
+      if (statsOrGrid && statsOrGrid.querySelectorAll) {
+        return countRedemptionFilledDotsInGrid(statsOrGrid);
+      }
+      return countRedemptionFilledDotsFromStats(statsOrGrid);
+    }
+
+    function redemptionRemainingPoints(statsOrGrid) {
+      var filled = redemptionFilledDotsTotal(statsOrGrid);
+      return Math.max(0, REDEMPTION_MATRIX_MAX_POINTS - filled);
+    }
+
+    function redemptionPillarFootText(tier, variant) {
+      if (variant === 'red') {
+        return tierToFilledCount(tier) + ' of ' + OCC_PILLAR_GRAPH_DOTS;
+      }
+      return clampTier(tier) + ' / 5';
+    }
+
     function updateRedemptionPoolCounter(grid) {
-      if (!grid || !grid._poolValEl || !grid._stats) return;
-      var left = REDEMPTION_TRAIT_POOL_POINTS - statPointsSpent(grid._stats);
-      grid._poolValEl.textContent = String(Math.max(0, left));
-      grid._poolValEl.classList.toggle('is-empty', left <= 0);
-      grid._poolValEl.classList.toggle('is-warn', left < 0);
+      if (!grid || !grid._poolValEl) return;
+      var remaining = redemptionRemainingPoints(grid);
+      grid._poolValEl.textContent = String(remaining);
+      grid._poolValEl.setAttribute('title', remaining + ' of ' + REDEMPTION_MATRIX_MAX_POINTS + ' unspent');
+      grid._poolValEl.classList.toggle('is-empty', remaining <= 0);
+      grid._poolValEl.classList.toggle('is-warn', remaining > 0 && remaining <= 24);
+    }
+
+    function updateOccMatrixSectionDotCopy(referenceGrid) {
+      var grid = referenceGrid || document.querySelector('#occupation-matrix-body .occ-pillar-grid');
+      var stats = grid && grid._stats
+        ? grid._stats
+        : redemptionStatsForRow({ prof: 'burglar' });
+      var remaining = grid ? redemptionRemainingPoints(grid) : redemptionRemainingPoints(stats);
+      var filled = REDEMPTION_MATRIX_MAX_POINTS - remaining;
+      var countEl = document.getElementById('occ-redemption-dot-count');
+      if (countEl) countEl.textContent = String(remaining);
+      var bubble = document.getElementById('occ-matrix-tip-bubble');
+      if (bubble) {
+        bubble.textContent = 'Side-by-side jobs: vanilla trait list versus Redemption ability grid. Up to ' + REDEMPTION_MATRIX_MAX_POINTS + ' spendable dots (20 per row × 16 rows). This demo row has ' + filled + ' spent and ' + remaining + ' left; each pillar shows spent as X of 20. Re-click dots anytime. Hover stat names or dots for trade-offs.';
+      }
     }
 
     function buildRedemptionThpsShell(row) {
@@ -3330,10 +3376,11 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         if (!track) return;
         track.setAttribute('data-tier', String(tier));
         var foot = track.closest('.occ-pillar').querySelector('.cmp-tier-foot');
-        if (foot) foot.textContent = tier + ' / 5';
+        if (foot) foot.textContent = redemptionPillarFootText(tier, 'red');
         renderOccPillarGraph(track, tier, 'red');
       });
       updateRedemptionPoolCounter(grid);
+      updateOccMatrixSectionDotCopy(grid);
     }
 
     function snapshotRedemptionStats(stats) {
@@ -3358,10 +3405,11 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
           if (!key || !grid._stats) return;
           var before = snapshotRedemptionStats(grid._stats);
           applyRedemptionStatChange(grid._stats, key, dotIndexToTier(idx));
-          if (statPointsSpent(grid._stats) > REDEMPTION_TRAIT_POOL_POINTS) {
+          if (redemptionFilledDotsTotal(grid._stats) > REDEMPTION_MATRIX_MAX_POINTS) {
             restoreRedemptionStats(grid._stats, before);
           }
           refreshRedemptionStatGrid(grid);
+          updateRedemptionPoolCounter(grid);
         });
       });
     }
@@ -3516,7 +3564,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       renderOccPillarGraph(graph, tier, variant);
       var foot = document.createElement('span');
       foot.className = 'cmp-tier-foot';
-      foot.textContent = clampTier(tier) + ' / 5';
+      foot.textContent = redemptionPillarFootText(tier, variant);
       wrap.appendChild(lab);
       wrap.appendChild(graph);
       wrap.appendChild(foot);
@@ -3728,7 +3776,34 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       return lines.join('\n');
     }
 
+    function portalFloatingTipLayers() {
+      var occ = document.getElementById('occ-cursor-tip');
+      if (occ && occ.parentNode !== document.body) document.body.appendChild(occ);
+      var pie = document.getElementById('loot-pie-tooltip');
+      if (pie && pie.parentNode !== document.body) document.body.appendChild(pie);
+    }
+
+    function layoutPortaledTip(tip, clientX, clientY) {
+      var pad = 8;
+      tip.style.left = clientX + 'px';
+      tip.style.top = clientY + 'px';
+      tip.style.transform = 'translate(-50%, calc(-100% - 10px))';
+      requestAnimationFrame(function () {
+        var rect = tip.getBoundingClientRect();
+        var x = clientX;
+        var y = clientY;
+        var transform = 'translate(-50%, calc(-100% - 10px))';
+        if (rect.top < pad) transform = 'translate(-50%, 14px)';
+        if (rect.left < pad) x = clientX + (pad - rect.left);
+        else if (rect.right > window.innerWidth - pad) x = clientX - (rect.right - (window.innerWidth - pad));
+        tip.style.left = x + 'px';
+        tip.style.top = y + 'px';
+        tip.style.transform = transform;
+      });
+    }
+
     function ensureOccCursorTip() {
+      portalFloatingTipLayers();
       var el = document.getElementById('occ-cursor-tip');
       if (!el) {
         el = document.createElement('div');
@@ -3745,8 +3820,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       el._occTipBound = true;
       var tip = ensureOccCursorTip();
       function move(e) {
-        tip.style.left = e.clientX + 'px';
-        tip.style.top = e.clientY + 'px';
+        layoutPortaledTip(tip, e.clientX, e.clientY);
       }
       function show(e) {
         var txt = typeof textFn === 'function' ? textFn() : textFn;
@@ -3762,6 +3836,61 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       el.addEventListener('mouseenter', show);
       el.addEventListener('mousemove', move);
       el.addEventListener('mouseleave', hide);
+      el.addEventListener('focus', show);
+      el.addEventListener('blur', hide);
+    }
+
+    function bindPortalHoverTips() {
+      document.querySelectorAll('.info-eye').forEach(function (btn) {
+        if (btn.classList.contains('info-modal-trigger') || btn._occTipBound) return;
+        var inline = btn.querySelector('.info-eye-tip');
+        if (!inline) return;
+        bindOccCursorTip(btn, function () { return inline.textContent.trim(); }, 'og');
+      });
+      document.querySelectorAll('.occ-matrix-tip-btn').forEach(function (btn) {
+        if (btn._occTipBound) return;
+        var bubble = btn.querySelector('.occ-matrix-tip-btn__bubble');
+        if (!bubble) return;
+        bindOccCursorTip(btn, function () { return bubble.textContent.trim(); }, 'red');
+      });
+    }
+
+    function bindOgTraitCatalogZone(zone) {
+      if (!zone || zone._catalogBound) return;
+      zone._catalogBound = true;
+      var toggle = zone.querySelector('.occ-b42__catalog-toggle');
+      var catalog = zone.querySelector('.occ-b42__trait-catalog');
+      if (!toggle || !catalog) return;
+      function setOpen(open) {
+        zone.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      toggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(!zone.classList.contains('is-open'));
+      });
+      catalog.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+      if (!window._ogTraitCatalogDocCloseBound) {
+        window._ogTraitCatalogDocCloseBound = true;
+        document.addEventListener('click', function (e) {
+          document.querySelectorAll('.occ-b42__traits-zone.is-open').forEach(function (z) {
+            if (z.contains(e.target)) return;
+            z.classList.remove('is-open');
+            var t = z.querySelector('.occ-b42__catalog-toggle');
+            if (t) t.setAttribute('aria-expanded', 'false');
+          });
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape') return;
+          document.querySelectorAll('.occ-b42__traits-zone.is-open').forEach(function (z) {
+            z.classList.remove('is-open');
+            var t = z.querySelector('.occ-b42__catalog-toggle');
+            if (t) t.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
     }
 
     function buildOgTraitCatalogEl() {
@@ -3769,7 +3898,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       pop.className = 'occ-b42__trait-catalog';
       var hd = document.createElement('div');
       hd.className = 'occ-b42__trait-catalog-hd';
-      hd.textContent = 'Available traits · hover away to close';
+      hd.textContent = 'Available traits · Esc or click outside to close';
       pop.appendChild(hd);
       (window.B42_TRAIT_CATALOG || []).forEach(function (t) {
         var row = document.createElement('div');
@@ -3848,17 +3977,24 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       traitsSec.className = 'occ-b42__section occ-b42__traits-zone';
       var traitsLbl = document.createElement('p');
       traitsLbl.className = 'occ-b42__label';
-      traitsLbl.textContent = 'Chosen traits (hover for detail · list below for catalog)';
+      traitsLbl.textContent = 'Chosen traits (hover each row for detail)';
       traitsSec.appendChild(traitsLbl);
       var traitsList = document.createElement('ul');
       traitsList.className = 'occ-b42__list';
       var chosen = ogChosenTraitsForProf(profKey, data.traits);
       chosen.forEach(function (t) { appendOgTraitRow(traitsList, t); });
       traitsSec.appendChild(traitsList);
-      traitsSec.appendChild(buildOgTraitCatalogEl());
-      traitsSec.addEventListener('click', function () {
-        traitsSec.classList.toggle('is-open');
-      });
+      var catalogToggle = document.createElement('button');
+      catalogToggle.type = 'button';
+      catalogToggle.className = 'occ-b42__catalog-toggle';
+      catalogToggle.setAttribute('aria-expanded', 'false');
+      catalogToggle.setAttribute('aria-controls', 'occ-b42-catalog-' + profKey);
+      catalogToggle.textContent = 'Browse full trait catalog';
+      traitsSec.appendChild(catalogToggle);
+      var catalog = buildOgTraitCatalogEl();
+      catalog.id = 'occ-b42-catalog-' + profKey;
+      traitsSec.appendChild(catalog);
+      bindOgTraitCatalogZone(traitsSec);
       wrap.appendChild(traitsSec);
 
       var skillsSec = document.createElement('div');
@@ -3935,9 +4071,12 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         tr.appendChild(tdRed);
         body.appendChild(tr);
       });
+      var firstGrid = body.querySelector('.occ-pillar-grid');
+      updateOccMatrixSectionDotCopy(firstGrid);
     }
 
     window.addEventListener('load', function () {
+      portalFloatingTipLayers();
       initTierDots();
       function paintMatrixWhenReady() {
         var p = window.OCCUPATION_PROFILES;
@@ -3949,6 +4088,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       }
       paintMatrixWhenReady();
       initPageEyes();
+      bindPortalHoverTips();
     });
   })();
   </script>
