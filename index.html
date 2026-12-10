@@ -1002,6 +1002,50 @@
       color: var(--ash);
     }
     .recipe-variants strong { color: var(--bone); font-weight: 600; }
+    .implementation-status {
+      margin-bottom: clamp(2.5rem, 6vw, 4rem);
+      animation: rise 1.1s var(--ease-out) 0.48s both;
+    }
+    .implementation-status h2 {
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+      letter-spacing: 0.06em;
+      margin: 0 0 0.5rem;
+      color: #fff;
+    }
+    .status-block {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .status-block h3 {
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.07em;
+      color: var(--ember);
+      margin: 0 0 0.5rem;
+    }
+    .status-block p {
+      margin: 0 0 0.65rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--ash);
+    }
+    .status-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--bone);
+    }
+    .status-list li { margin-bottom: 0.4rem; }
+    .status-list code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: #e8b4b4;
+    }
     .badge-planned {
       display: inline-block;
       font-size: 0.6rem;
@@ -1634,6 +1678,47 @@
       </div>
     </section>
 
+    <section class="implementation-status" id="shipped-and-planned" aria-labelledby="implementation-heading">
+      <h2 id="implementation-heading">What&apos;s shipped &amp; what&apos;s next</h2>
+      <p class="compare-note" style="margin-bottom:1rem">
+        The compare tables and replayability notes describe the <strong>arcade target</strong>. This section separates what is already in the GitHub / installer build from polish that is documented but not wired in Lua yet (verified against the repo, Dec 2026).
+      </p>
+      <div class="status-block">
+        <h3>Shipped today — how it was built</h3>
+        <p>These pieces exist in <code>PZRO</code> and the downloadable mod package:</p>
+        <ul class="status-list">
+          <li><strong>Local install / uninstall</strong> — <code>INSTALL.bat</code> and <code>UNINSTALL.bat</code> at the repo root call <code>ProjectREDEMPTION/INSTALL.ps1</code> (WinForms GUI). Install copies <code>Contents/mods/RedemptionOverhaul</code> into your chosen PZ <code>mods/</code> folder, writes <code>.redemption_installed.json</code>, and can copy <code>title_background_playlist.txt</code> into <code>media/ui/</code>. Uninstall reverses the mod copy when the marker matches.</li>
+          <li><strong>Mod identity</strong> — <code>42/mod.info</code>, <code>poster.png</code>, and the packaged Build 42 media tree (baseline clone for testing and distribution).</li>
+          <li><strong>Custom main-menu logo</strong> — the only custom gameplay Lua hook today: <code>media/lua/client/OptionScreens/MainScreen.lua</code> points at <code>media/ui/RedemptionOverhaul_Logo.png</code>.</li>
+          <li><strong>Legal &amp; docs</strong> — <code>ProjectREDEMPTION/legal/</code> (LICENSE, EULA, privacy) plus <code>ProjectREDEMPTION/README.md</code> and root <code>README.md</code> with design targets and roadmap rows.</li>
+          <li><strong>This landing page</strong> — <code>index.html</code>: showcase crossfade, How It Compares tables, loot pie charts, occupation ability matrix and dot bars (<strong>visual / copy only</strong>), replayability <strong>i</strong> modal, and install CTAs.</li>
+          <li><strong>GitHub Pages</strong> — <code>.github/workflows/static.yml</code> publishes a trimmed <code>_site</code> (HTML, install bats, showcase, legal), not the full 47k-file mod tree.</li>
+          <li><strong>Large assets</strong> — Git LFS for banks, <code>binary.dat</code>, showcase MP4s, and other heavy files per <code>.gitattributes</code>.</li>
+        </ul>
+      </div>
+      <div class="status-block">
+        <h3>Planned / not yet built <span class="badge-planned">In game code</span></h3>
+        <p>Documented in README, compare copy, Recipe Smith plan, or replayability text — <strong>no matching implementation</strong> in <code>media/lua/shared/Redemption/</code> or a <code>RedemptionArcade</code> module (searched; absent). Shipped <code>Sandbox/Apocalypse.lua</code> still matches vanilla Apocalypse numbers; compare-page Redemption values are targets.</p>
+        <ul class="status-list">
+          <li><strong>Trait web &amp; point budget</strong> — shared-pool constraint solver; filling strength/muscle auto-unfills linked speed/agility; occupation multipliers on universal pillars (not hard gates); synergy unlocks on the graph.</li>
+          <li><strong>Occupations (in-game)</strong> — ability pillars that level from play; engine-start delay tiers by job; loot/craft/vehicle biases tied to profession (matrix on this site is static data only).</li>
+          <li><strong>Abilities overhaul</strong> — action-driven ability stats, milestone growth, web traits unlocked by playstyle (beyond vanilla perks/XP).</li>
+          <li><strong>Movement &amp; momentum</strong> — higher baseline walk/run, meal/drink speed buffs, long-walk march momentum stacking.</li>
+          <li><strong>Arcade sandbox preset</strong> — shamblers/weak zeds, multi-hit melee, no drag-down, easy vehicles, slower needs / faster stamina, loot multipliers matching the green compare column (tune <code>Apocalypse.lua</code> or a dedicated Redemption preset).</li>
+          <li><strong>RedemptionArcade layer</strong> — <code>defines.lua</code> loot bumps, BOTW-style meal healing on eat, starter cash/cooking kit/duffel, sandbox keys for toggles.</li>
+          <li><strong>Hotwire / vehicles</strong> — on-seat auto-start, skip hotwire minigame when enabled, occupation-scaled engine delay (vanilla <code>ISHotwireVehicle</code> still active).</li>
+          <li><strong>Combat polish</strong> — ~2.5× weapon damage toggle; deeper combat pass (root README roadmap).</li>
+          <li><strong>Loot &amp; ammo</strong> — ~3–4× effective ammo, boosted box yields, extra full magazines; abundant-roll bias described in compare charts.</li>
+          <li><strong>Cooking</strong> — Recipe Smith / arcade one-shot recipes, spice variants, food-only ingredients (see Recipes table marked Planned; <code>RECIPE_SMITH_PZ_PLAN.md</code>).</li>
+          <li><strong>Health &amp; mood hooks</strong> — meal-based general healing, cooking rewards tied to boredom/stress/comfort in the arcade layer.</li>
+          <li><strong>Branding media</strong> — custom title-screen <code>.bik</code> (README: still vanilla BIK until a compliant encode ships); playlist rotation wiring.</li>
+          <li><strong>Replay loops (systems)</strong> — tying loot spikes, diet plans, and sandbox knobs to live saves once arcade Lua lands (page copy describes intent today).</li>
+          <li><strong>Site polish</strong> — browsable <code>ProjectREDEMPTION/</code> index on GitHub Pages; align marketing compare values with committed sandbox files.</li>
+          <li><strong>Future roadmap</strong> — lighting overhaul, broader combat overhaul, optional planes if the engine allows (root README “Planned for Later”).</li>
+        </ul>
+      </div>
+    </section>
+
     <div class="grid">
       <section class="copy">
         <h2>What it is</h2>
@@ -1687,9 +1772,13 @@ Health &amp; attributes — Survivors recover and perform in ways that support l
 
 Mood &amp; wellbeing — Boredom, stress, and comfort tie into food and routine so base life feels lived-in. When mood is managed, chores and crafting chains stay fun instead of feeling like dead time.
 
+Trait web &amp; point budget — Builds run on a shared pool, not isolated trait picks. Filling one linked stat—strength and muscle on one side, speed and agility on the other—automatically pulls back its partner so you cannot max everything at once. Occupations are multipliers on universal skill pillars (combat, scavenge, vehicles, craft, engine), not hard gates: your job tilts the web and how fast pillars grow, but playstyle still moves the dots. On the compare page, those pillars show as filled dot bars at character create and as you specialize across a run.
+
 Why it replays — No two runs need the same route: different loot spikes, meal plans, and sandbox knobs change how Knox feels. Redemption is built for &quot;one more month&quot; sessions where you try a new diet, a new loadout, or a new base plan without the vanilla grind wall.
 
-This is the arcade-survival intent of Project REDEMPTION: same Knox County, more reasons to stay."
+This is the arcade-survival intent of Project REDEMPTION: same Knox County, more reasons to stay.
+
+Shipped vs roadmap — Trait-web auto trade-offs and the other arcade systems above are design targets on this page until the Redemption Lua layer ships. See What&apos;s shipped &amp; what&apos;s next on this page for what is already in the installer versus planned polish."
     aria-label="Learn how Redemption Overhaul improves replayability"
   ><span class="info-eye-tip" role="tooltip">Replayability — click to read</span>i</button>
   <div id="info-modal" class="info-modal" hidden aria-hidden="true">
