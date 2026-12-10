@@ -28,6 +28,31 @@
     html {
       scroll-behavior: smooth;
       background: var(--void);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(140, 136, 128, 0.5) rgba(0, 0, 0, 0.4);
+    }
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(140, 136, 128, 0.5) rgba(0, 0, 0, 0.4);
+    }
+    *::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    *::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 4px;
+    }
+    *::-webkit-scrollbar-thumb {
+      background: rgba(140, 136, 128, 0.38);
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.3);
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background: rgba(200, 196, 188, 0.45);
+    }
+    *::-webkit-scrollbar-corner {
+      background: rgba(0, 0, 0, 0.4);
     }
 
     body {
@@ -611,6 +636,25 @@
       color: var(--ash);
     }
     .pie-tooltip .tt-note { margin-top: 0.35rem; font-size: 0.72rem; color: var(--ash); }
+    .occ-cursor-tip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 16rem;
+      padding: 0.4rem 0.5rem;
+      background: rgba(8, 8, 10, 0.97);
+      border-radius: 4px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.52rem;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--bone);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      white-space: normal;
+      transform: translate(-50%, calc(-100% - 10px));
+    }
+    .occ-cursor-tip--og { border: 1px solid rgba(111, 207, 151, 0.45); }
+    .occ-cursor-tip--red { border: 1px solid rgba(255, 107, 74, 0.45); }
     .compare-rows {
       display: flex;
       flex-direction: column;
@@ -884,7 +928,9 @@
     .occ-b42__cost.is-bad { color: #eb6b6f; }
     .occ-b42__traits-zone {
       position: relative;
-      cursor: help;
+    }
+    .occ-b42__row.is-trait-hover {
+      cursor: default;
     }
     .occ-b42__trait-catalog {
       display: none;
@@ -1055,41 +1101,10 @@
     }
     .occ-stat-label {
       position: relative;
-      cursor: help;
+      cursor: default;
       border-bottom: 1px dotted rgba(255, 255, 255, 0.28);
       text-transform: capitalize;
       letter-spacing: 0.03em;
-    }
-    .occ-stat-label[data-tip]:hover::after {
-      content: attr(data-tip);
-      position: absolute;
-      left: 0;
-      top: calc(100% + 4px);
-      z-index: 60;
-      width: 15rem;
-      padding: 0.4rem 0.45rem;
-      background: rgba(8, 8, 10, 0.96);
-      border: 1px solid rgba(255, 107, 74, 0.45);
-      border-radius: 4px;
-      font-size: 0.52rem;
-      font-weight: 400;
-      text-transform: none;
-      letter-spacing: 0;
-      line-height: 1.35;
-      color: var(--bone);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
-      pointer-events: none;
-      white-space: normal;
-    }
-    .occ-stat-label[data-tip]:hover::before {
-      content: '';
-      position: absolute;
-      left: 0.5rem;
-      top: 100%;
-      border: 5px solid transparent;
-      border-bottom-color: rgba(255, 107, 74, 0.45);
-      z-index: 61;
-      pointer-events: none;
     }
     .cmp-table .stat-examples {
       display: block;
@@ -1870,6 +1885,7 @@
           </div>
         </div>
         <div id="loot-pie-tooltip" class="pie-tooltip" hidden></div>
+        <div id="occ-cursor-tip" class="occ-cursor-tip occ-cursor-tip--og" hidden></div>
         <div class="cmp-table-wrap">
           <table class="cmp-table">
             <thead>
@@ -2219,22 +2235,22 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
     var REDEMPTION_PILLAR_SPEND_BASELINE = 2;
     /** 16-row Zomboid-flavored roster (landing-page trait web / pillars). */
     var REDEMPTION_STAT_DEFS = [
-      { key: 'muscle', label: 'Muscle', tip: 'Strong/Stout trait-web pole (RedemptionConfig TRAIT_LINKED_AXES). Carry weight, melee power. +Muscle raises Combat Level and taxes Speed.' },
-      { key: 'speed', label: 'Speed', tip: 'Athletic/Jogger/Gymnast pole. Sprinting, nimble movement (RedemptionConfig movement buffs). Drops when Muscle rises.' },
-      { key: 'fitness', label: 'Fitness', tip: 'Baseline cardio (OccupationTiers Fitness boosts). Feeds march stamina and movement multipliers (MOVEMENT_BASE_MULT).' },
-      { key: 'stamina', label: 'Stamina', tip: 'Long treks & fight endurance. Ties to MARCH_MOMENTUM stacks in RedemptionConfig.' },
-      { key: 'combat', label: 'Combat Level', tip: 'AbilityStats.lua combat pillar — XP from weapon hits × occupation combat multiplier. Trades 1:1 with Scavenging/Stealth when raised directly.' },
-      { key: 'melee', label: 'Melee', tip: 'Axes, blunts, blades (WEAPON_DAMAGE_MULTIPLIER). Synced with Combat Level; power side of the combat web.' },
-      { key: 'stealth', label: 'Stealth', tip: 'Sneak, lightfoot, burglary jobs. Agility side of looting — trades against Combat/Melee pressure.' },
-      { key: 'scavenging', label: 'Scavenging', tip: 'OccupationTiers scavenge pillar — foraging, trapping, shelf loot bias. Trades 1:1 vs Combat Level (TRAIT_LINKED power↔agility).' },
-      { key: 'toughness', label: 'Toughness', tip: 'Health and bruise tolerance on the arcade survival layer. Pairs with Fitness for chip damage.' },
-      { key: 'mood', label: 'Mood', tip: 'Meal mood perks (MEAL_MOOD_BOREDOM / STRESS / UNHAPPY in RedemptionConfig) from cooked food.' },
-      { key: 'knowledge', label: 'Knowledge', tip: 'Lockpicking, hotwiring, key molds, engine-start tiers (OccupationTiers engine + VehicleEngineStart). Synced with Driving.' },
-      { key: 'driving', label: 'Driving', tip: 'Vehicle handling & mechanics pillar (OccupationTiers vehicles). Synced with Knowledge utility skills.' },
-      { key: 'electrical', label: 'Electrical', tip: 'Generators, alarms, remote triggers (electrician/engineer recipes). Bridges craft and knowledge.' },
-      { key: 'crafting', label: 'Crafting Skill', tip: 'OccupationTiers craft — carpentry, metalwork, maintenance, inventions (Inventive prof).' },
-      { key: 'cooking', label: 'Cooking Skill', tip: 'Meal heal / Recipe Smith (MEAL_HEAL_*). Chef & cook jobs; pairs with Crafting.' },
-      { key: 'awareness', label: 'Awareness', tip: 'Sprinter radar & threat read (SPRINTER_PERCENTAGE sandbox sync). Spotting before fights.' }
+      { key: 'muscle', label: 'Muscle', tip: 'Strong/Stout trait-web pole (TraitWeb TRAIT_LINKED_AXES). Carry weight & melee power.', effects: 'Each +dot: +Combat Level, +Melee. −Speed (muscle taxes speed).' },
+      { key: 'speed', label: 'Speed', tip: 'Athletic/Jogger/Gymnast pole; movement buffs (RedemptionConfig MOVEMENT_BASE_MULT).', effects: 'Each +dot: pulls from Muscle, Combat Level, Melee (speed build).' },
+      { key: 'fitness', label: 'Fitness', tip: 'OccupationTiers cardio baseline; march & sprint economy.', effects: 'Each +dot: also nudges +Stamina (paired cardio).' },
+      { key: 'stamina', label: 'Stamina', tip: 'Fight endurance & MARCH_MOMENTUM stacks (RedemptionConfig).', effects: 'Fed by Fitness; supports long fights and marches.' },
+      { key: 'combat', label: 'Combat Level', tip: 'AbilityStats combat pillar — weapon XP × occupation combat multiplier.', effects: 'Each +dot: −Scavenging, −Stealth, −Speed. Melee mirrors this tier.' },
+      { key: 'melee', label: 'Melee', tip: 'Weapon damage side (WEAPON_DAMAGE_MULTIPLIER); power axis.', effects: 'Locked to Combat Level. Shares combat trades vs Scavenging/Stealth.' },
+      { key: 'stealth', label: 'Stealth', tip: 'Sneak, lightfoot, burglary identity (agility axis).', effects: 'Each +dot: −Combat Level / Melee. Pairs with Scavenging pressure.' },
+      { key: 'scavenging', label: 'Scavenging', tip: 'OccupationTiers scavenge — forage, traps, shelf loot bias.', effects: 'Each +dot: −Combat Level / Melee (TRAIT_LINKED power↔agility).' },
+      { key: 'toughness', label: 'Toughness', tip: 'Arcade bruise tolerance & chip damage.', effects: 'Complements Fitness/Stamina for staying upright in hordes.' },
+      { key: 'mood', label: 'Mood', tip: 'Meal mood hooks (MEAL_MOOD_* in RedemptionConfig).', effects: 'Cooking Skill & chef jobs amplify meal outcomes.' },
+      { key: 'knowledge', label: 'Knowledge', tip: 'Hotwire, locks, engine-start tiers (OccupationTiers + VehicleEngineStart).', effects: 'Driving mirrors every Knowledge change (utility sync).' },
+      { key: 'driving', label: 'Driving', tip: 'Vehicles pillar (OccupationTiers); mechanics jobs.', effects: 'Mirrors Knowledge; engine-delay tiers on the matrix below.' },
+      { key: 'electrical', label: 'Electrical', tip: 'Generators, alarms, engineer/electrician recipes.', effects: 'Bridges Crafting Skill & Knowledge utility builds.' },
+      { key: 'crafting', label: 'Crafting Skill', tip: 'Carpentry, metalwork, maintenance (OccupationTiers craft).', effects: 'Each +dot: can pull +Cooking Skill up one step (craft↔cook sync).' },
+      { key: 'cooking', label: 'Cooking Skill', tip: 'Meal heal / Recipe Smith (MEAL_HEAL_*).', effects: 'Rises with Crafting; feeds Mood on cooked meals.' },
+      { key: 'awareness', label: 'Awareness', tip: 'Sprinter read & threat radar (SPRINTER_PERCENTAGE sync).', effects: 'Spotting before Combat; pairs with Stealth scouting.' }
     ];
 
     function statPointsSpent(stats) {
@@ -2660,7 +2676,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       grid.className = 'occ-pillar-grid occ-pillar-web';
       grid._stats = stats;
       REDEMPTION_STAT_DEFS.forEach(function (def, idx) {
-        grid.appendChild(occPillarBar(def.label, stats[def.key], 'red', def.key, def.tip));
+        grid.appendChild(occPillarBar(def.label, stats[def.key], 'red', def.key, redemptionStatTooltip(def)));
         if (def.key === 'muscle') {
           grid.appendChild(occPillarLink('↔ Muscle fuels Combat; taxes Speed', 'trade'));
         }
@@ -2675,6 +2691,10 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         }
       });
       bindRedemptionStatGrid(grid);
+      grid.querySelectorAll('.occ-stat-label').forEach(function (lab) {
+        var tip = lab.getAttribute('data-tip') || '';
+        bindOccCursorTip(lab, tip, 'red');
+      });
       return grid;
     }
 
@@ -2774,6 +2794,105 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       return map;
     }
 
+  var B42_TRAIT_DETAILS = {
+      graceful: 'Quieter footsteps and fewer clumsy bumps (Lightfooted / Nimble flavor).',
+      inconspicuous: 'Harder for zombies to spot you at distance.',
+      smoker: 'Stress relief, but recurring cigarette need and mood hits when deprived.',
+      lighteater: 'Needs less food each day; good for lean survival runs.',
+      heartyappetite: 'Gets hungry faster — plan bigger food loops.',
+      handy: 'Faster repairs and better maintenance outcomes.',
+      crafty: 'Crafting actions complete a bit faster.',
+      clumsy: 'More noise and fumbling when moving items.',
+      strong: 'Extra carry weight and harder melee hits.',
+      stout: 'Moderate strength boost without max-tier cost.',
+      slowlearner: 'Skill XP gains slower across the board.',
+      fasthealer: 'Injuries and scratches resolve faster.',
+      hemophobic: 'Panic/stress when treating blood or corpses.',
+      organized: 'More container capacity; tidy stash layouts.',
+      tinkerer: 'Better odds on electrical & appliance repairs.',
+      shortsighted: 'Narrower view cone; reading takes longer.',
+      inventive: 'Unlocks inventive recipe angles (profession synergy).',
+      gardener: 'Farming yields and plant care improve.',
+      brave: 'Less panic in combat; steadier aim under pressure.',
+      athletic: 'Top-tier fitness baseline; strong runner.',
+      fishing: 'Angling skill head start; better river loot.',
+      outdoorsman: 'Camping, weather, and forage resilience.',
+      jogger: 'Sprint economy; Runner trait pole.',
+      mechanics: 'Vehicle repairs, part installs, engine odds.',
+      speeddemon: 'Faster driving; louder crashes if reckless.',
+      mason: 'Masonry builds and stone/cement recipes.',
+      firstaid: 'Bandaging and first-aid actions more effective.',
+      needsmoresleep: 'Needs extra sleep to stay rested.',
+      hunter: 'Tracking and hunting loot bias.',
+      marksman: 'Aiming XP and firearm handling (if pickable).',
+      cowardly: 'Panics easier; refunds points for careful play.',
+      fastlearner: 'All skills level faster — premium generalist pick.',
+      artisan: 'Artisan / forge-quality crafting branch.',
+      dextrous: 'Faster looting and transfer animations.',
+      tailor: 'Clothing repair and tailoring recipes.',
+      disorganized: 'Less stash space; refunds points.',
+      nightvision: "Cat's Eyes — slightly better night vision."
+    };
+
+    function b42TraitTooltipText(item) {
+      if (!item) return '';
+      var name = item.name || 'Trait';
+      var id = item.id || '';
+      if (item.cost === undefined || item.cost === 0) {
+        return name + ' — Profession-granted (free). Cannot remove in OG char create for this job.';
+      }
+      var detail = B42_TRAIT_DETAILS[id];
+      if (!detail && id) {
+        var cat = b42TraitCatalogById()[id];
+        if (cat && cat.name === name) detail = '';
+      }
+      var costLine = item.cost > 0
+        ? 'Costs ' + item.cost + ' char-create points (shown as −' + item.cost + ' on screen).'
+        : 'Refunds ' + Math.abs(item.cost) + ' points (shown as +' + Math.abs(item.cost) + ').';
+      return name + (detail ? ' — ' + detail : ' — Build 42 passive trait.') + ' ' + costLine;
+    }
+
+    function redemptionStatTooltip(def) {
+      if (!def) return '';
+      return def.tip + (def.effects ? '\n\nLinked stats: ' + def.effects : '');
+    }
+
+    function ensureOccCursorTip() {
+      var el = document.getElementById('occ-cursor-tip');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'occ-cursor-tip';
+        el.className = 'occ-cursor-tip occ-cursor-tip--og';
+        el.hidden = true;
+        document.body.appendChild(el);
+      }
+      return el;
+    }
+
+    function bindOccCursorTip(el, textFn, variant) {
+      if (!el || el._occTipBound) return;
+      el._occTipBound = true;
+      var tip = ensureOccCursorTip();
+      function move(e) {
+        tip.style.left = e.clientX + 'px';
+        tip.style.top = e.clientY + 'px';
+      }
+      function show(e) {
+        var txt = typeof textFn === 'function' ? textFn() : textFn;
+        if (!txt) return;
+        tip.textContent = txt;
+        tip.className = 'occ-cursor-tip occ-cursor-tip--' + (variant || 'og');
+        tip.hidden = false;
+        move(e);
+      }
+      function hide() {
+        tip.hidden = true;
+      }
+      el.addEventListener('mouseenter', show);
+      el.addEventListener('mousemove', move);
+      el.addEventListener('mouseleave', hide);
+    }
+
     function buildOgTraitCatalogEl() {
       var pop = document.createElement('div');
       pop.className = 'occ-b42__trait-catalog';
@@ -2792,6 +2911,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         co.textContent = b42TraitCostLabel(t.cost);
         row.appendChild(nm);
         row.appendChild(co);
+        bindOccCursorTip(row, function () { return b42TraitTooltipText(t); }, 'og');
         pop.appendChild(row);
       });
       return pop;
@@ -2814,7 +2934,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
 
     function appendOgTraitRow(traitsList, item) {
       var li = document.createElement('li');
-      li.className = 'occ-b42__row';
+      li.className = 'occ-b42__row is-trait-hover';
       var nm = document.createElement('span');
       var cost = item.cost;
       if (cost === undefined || cost === 0) {
@@ -2830,6 +2950,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
         li.appendChild(nm);
         li.appendChild(co);
       }
+      bindOccCursorTip(li, function () { return b42TraitTooltipText(item); }, 'og');
       traitsList.appendChild(li);
     }
 
@@ -2856,7 +2977,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       traitsSec.className = 'occ-b42__section occ-b42__traits-zone';
       var traitsLbl = document.createElement('p');
       traitsLbl.className = 'occ-b42__label';
-      traitsLbl.textContent = 'Chosen traits (hover for full list)';
+      traitsLbl.textContent = 'Chosen traits (hover for detail · list below for catalog)';
       traitsSec.appendChild(traitsLbl);
       var traitsList = document.createElement('ul');
       traitsList.className = 'occ-b42__list';
@@ -2947,7 +3068,15 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
 
     window.addEventListener('load', function () {
       initTierDots();
-      renderOccupationMatrix();
+      function paintMatrixWhenReady() {
+        var p = window.OCCUPATION_PROFILES;
+        if (p && p.length && p[0] && typeof p[0].prof === 'string') {
+          renderOccupationMatrix();
+          return;
+        }
+        setTimeout(paintMatrixWhenReady, 0);
+      }
+      paintMatrixWhenReady();
       initPageEyes();
     });
   })();
@@ -2964,7 +3093,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
     };
     window.B42_TRAIT_CATALOG = [{"id":"athletic","name":"Athletic","cost":10},{"id":"strong","name":"Strong","cost":10},{"id":"wildernessknowledge","name":"Bushcrafter","cost":8},{"id":"handy","name":"Handy","cost":8},{"id":"hunter","name":"Hunter","cost":8},{"id":"thickskinned","name":"Thick-skinned","cost":8},{"id":"blacksmith","name":"Blacksmith Knowledge","cost":6},{"id":"brawler","name":"Brawler","cost":6},{"id":"fasthealer","name":"Fast Healer","cost":6},{"id":"fastlearner","name":"Fast Learner","cost":6},{"id":"fit","name":"Fit","cost":6},{"id":"formerscout","name":"Former Scout","cost":6},{"id":"keenhearing","name":"Keen Hearing","cost":6},{"id":"stout","name":"Stout","cost":6},{"id":"gymnast","name":"Gymnast","cost":5},{"id":"hiker","name":"Hiker","cost":5},{"id":"target_shooter","name":"Target Shooter","cost":5},{"id":"adrenalinejunkie","name":"Adrenaline Junkie","cost":4},{"id":"fishing","name":"Angler","cost":4},{"id":"baseballplayer","name":"Baseball Player","cost":4},{"id":"brave","name":"Brave","cost":4},{"id":"eagleeyed","name":"Eagle Eyed","cost":4},{"id":"graceful","name":"Graceful","cost":4},{"id":"herbalist","name":"Herbalist","cost":4},{"id":"inconspicuous","name":"Inconspicuous","cost":4},{"id":"organized","name":"Organized","cost":4},{"id":"resilient","name":"Resilient","cost":4},{"id":"jogger","name":"Runner","cost":4},{"id":"tailor","name":"Sewer","cost":4},{"id":"tinkerer","name":"Tinkerer","cost":4},{"id":"nightvision","name":"Cat's Eyes","cost":3},{"id":"crafty","name":"Crafty","cost":3},{"id":"cook","name":"Keen Cook","cost":3},{"id":"mechanics","name":"Vehicle Knowledge","cost":3},{"id":"needslesssleep","name":"Wakeful","cost":3},{"id":"artisan","name":"Artisan","cost":2},{"id":"dextrous","name":"Dextrous","cost":2},{"id":"fastreader","name":"Fast Reader","cost":2},{"id":"firstaid","name":"First Aider","cost":2},{"id":"gardener","name":"Gardener","cost":2},{"id":"inventive","name":"Inventive","cost":2},{"id":"irongut","name":"Iron Gut","cost":2},{"id":"lighteater","name":"Light Eater","cost":2},{"id":"lowthirst","name":"Low Thirst","cost":2},{"id":"mason","name":"Mason","cost":2},{"id":"nutritionist","name":"Nutritionist","cost":2},{"id":"outdoorsman","name":"Outdoorsy","cost":2},{"id":"whittler","name":"Whittler","cost":2},{"id":"speeddemon","name":"Speed Demon","cost":1},{"id":"sundaydriver","name":"Sunday Driver","cost":-1},{"id":"allthumbs","name":"All Thumbs","cost":-2},{"id":"clumsy","name":"Clumsy","cost":-2},{"id":"cowardly","name":"Cowardly","cost":-2},{"id":"weightloss","name":"Fast Metabolism","cost":-2},{"id":"highthirst","name":"High Thirst","cost":-2},{"id":"shortsighted","name":"Short Sighted","cost":-2},{"id":"weightgain","name":"Slow Metabolism","cost":-2},{"id":"slowreader","name":"Slow Reader","cost":-2},{"id":"weakstomach","name":"Weak Stomach","cost":-2},{"id":"slowhealer","name":"Slow Healer","cost":-3},{"id":"smoker","name":"Smoker","cost":-3},{"id":"agoraphobic","name":"Agoraphobic","cost":-4},{"id":"claustrophobic","name":"Claustrophobic","cost":-4},{"id":"conspicuous","name":"Conspicuous","cost":-4},{"id":"hardofhearing","name":"Hard of Hearing","cost":-4},{"id":"heartyappetite","name":"Hearty Appetite","cost":-4},{"id":"pronetoillness","name":"Prone to Illness","cost":-4},{"id":"needsmoresleep","name":"Sleepyhead","cost":-4},{"id":"hemophobic","name":"Fear of Blood","cost":-5},{"id":"pacifist","name":"Reluctant Fighter","cost":-5},{"id":"asthmatic","name":"Short of Breath","cost":-5},{"id":"disorganized","name":"Disorganized","cost":-6},{"id":"insomniac","name":"Restless Sleeper","cost":-6},{"id":"slowlearner","name":"Slow Learner","cost":-6},{"id":"feeble","name":"Weak","cost":-6},{"id":"thinskinned","name":"Thin-skinned","cost":-8},{"id":"illiterate","name":"Illiterate","cost":-10},{"id":"weak","name":"Puny","cost":-10},{"id":"unfit","name":"Unfit","cost":-10},{"id":"deaf","name":"Deaf","cost":-12}];
     window.OCCUPATION_OG_PICKED_TRAITS = {"burglar":["graceful","inconspicuous","smoker"],"burgerflipper":["lighteater","heartyappetite","smoker"],"carpenter":["handy","crafty","clumsy"],"chef":["heartyappetite","smoker","slowreader"],"constructionworker":["strong","stout","slowlearner"],"doctor":["fasthealer","hemophobic","organized"],"electrician":["tinkerer","organized","hardofhearing"],"engineer":["inventive","organized","shortsighted"],"farmer":["gardener","heartyappetite","hardofhearing"],"fireofficer":["brave","athletic","smoker"],"fisherman":["fishing","outdoorsman","smoker"],"fitnessinstructor":["athletic","jogger"],"lumberjack":["strong","stout","smoker"],"mechanics":["speeddemon","mechanics","smoker"],"metalworker":["mason","strong","smoker"],"nurse":["firstaid","hemophobic","needsmoresleep"],"parkranger":["hunter","outdoorsman","hardofhearing"],"policeofficer":["marksman","brave","smoker"],"rancher":["hunter","heartyappetite","smoker"],"repairman":["handy","tinkerer","disorganized"],"securityguard":["nightvision","brave","smoker"],"smither":["artisan","strong","smoker"],"tailor":["tailor","dextrous","shortsighted"],"unemployed":["fastlearner","organized","cowardly","smoker"],"veteran":["marksman","brave","smoker"]};
-    window.OCCUPATION_PROFILES = [window.OCCUPATION_PROFILES = [
+    window.OCCUPATION_PROFILES = [
       { prof: 'burglar', job: 'Burglar', hint: 'Vehicle/web scrapper.', vanillaXp: { Nimble: 2, Sneak: 2, Lightfoot: 2 }, vanillaTraitBonus: { engine: 2 } },
       { prof: 'burgerflipper', job: 'Burger Flipper', hint: 'Short-order cook.', vanillaXp: { Cooking: 2, Maintenance: 1, SmallBlade: 1 } },
       { prof: 'carpenter', job: 'Carpenter', hint: 'Wood & build.', vanillaXp: { Woodwork: 4, Carving: 1, SmallBlunt: 1, Masonry: 1, Maintenance: 1 } },
