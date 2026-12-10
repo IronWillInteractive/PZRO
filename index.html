@@ -882,6 +882,46 @@
     }
     .occ-b42__cost.is-good { color: #6fcf97; }
     .occ-b42__cost.is-bad { color: #eb6b6f; }
+    .occ-b42__traits-zone {
+      position: relative;
+      cursor: help;
+    }
+    .occ-b42__trait-catalog {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      z-index: 70;
+      max-height: 11rem;
+      overflow-y: auto;
+      background: rgba(6, 6, 8, 0.97);
+      border: 1px solid rgba(111, 207, 151, 0.35);
+      border-radius: 4px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+      padding: 0.25rem 0;
+      font-size: 0.54rem;
+    }
+    .occ-b42__traits-zone.is-open .occ-b42__trait-catalog,
+    .occ-b42__traits-zone:hover .occ-b42__trait-catalog {
+      display: block;
+    }
+    .occ-b42__trait-catalog-hd {
+      padding: 0.25rem 0.4rem;
+      color: var(--ash);
+      font-size: 0.5rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .occ-b42__trait-catalog-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.35rem;
+      padding: 0.12rem 0.4rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .occ-b42__trait-catalog-row:last-child { border-bottom: none; }
     .occ-b42-skill {
       display: grid;
       grid-template-columns: 1fr auto auto;
@@ -2202,6 +2242,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       var spent = 0;
       for (var i = 0; i < REDEMPTION_STAT_DEFS.length; i++) {
         var k = REDEMPTION_STAT_DEFS[i].key;
+        if (k === 'melee' || k === 'driving') continue;
         spent += Math.max(0, clampTier(stats[k]) - REDEMPTION_PILLAR_SPEND_BASELINE);
       }
       return spent;
@@ -2290,60 +2331,75 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       return { combat: 2, scavenge: 2, vehicles: 2, craft: 2, engine: 2 };
     }
 
-    function applyRedemptionArcadeBoost(stats) {
-      if (!stats) return stats;
-      var bump = ['fitness', 'stamina', 'toughness', 'awareness'];
-      for (var i = 0; i < bump.length; i++) {
-        var k = bump[i];
-        if (stats[k] < 5) stats[k] = clampTier(stats[k] + 1);
+    /** Per-job THPS starting tiers: spend ≈ (20 − left) of the demo pool; left is Points Available. */
+    var REDEMPTION_PROF_PRESETS = {
+      burglar: { left: 0, flavor: { stealth: 5, speed: 4, knowledge: 5, awareness: 4, muscle: 3 } },
+      burgerflipper: { left: 0, flavor: { cooking: 5, crafting: 4, mood: 4, scavenging: 3, speed: 3 } },
+      carpenter: { left: 1, flavor: { crafting: 5, muscle: 4, toughness: 3, knowledge: 3 } },
+      constructionworker: { left: 0, flavor: { muscle: 5, toughness: 4, crafting: 4, combat: 4, melee: 4 } },
+      doctor: { left: 3, flavor: { knowledge: 4, toughness: 3, mood: 4, scavenging: 3 } },
+      electrician: { left: 0, flavor: { electrical: 5, knowledge: 4, driving: 4, crafting: 4 } },
+      engineer: { left: 0, flavor: { electrical: 4, crafting: 5, knowledge: 4, scavenging: 3 } },
+      farmer: { left: 0, flavor: { scavenging: 5, cooking: 4, toughness: 3, fitness: 4 } },
+      fireofficer: { left: 0, flavor: { combat: 5, melee: 5, muscle: 4, toughness: 4, fitness: 4 } },
+      fisherman: { left: 4, flavor: { scavenging: 4, cooking: 3, stealth: 3, awareness: 3 } },
+      fitnessinstructor: { left: 0, flavor: { fitness: 5, stamina: 5, muscle: 4, speed: 4, mood: 3 } },
+      lumberjack: { left: 0, flavor: { muscle: 5, melee: 4, combat: 4, toughness: 4, crafting: 3 } },
+      mechanics: { left: 0, flavor: { driving: 5, knowledge: 5, crafting: 4, electrical: 4 } },
+      metalworker: { left: 0, flavor: { crafting: 5, muscle: 4, toughness: 4, electrical: 3 } },
+      nurse: { left: 7, flavor: { mood: 4, scavenging: 3, stealth: 3, toughness: 3 } },
+      parkranger: { left: 0, flavor: { scavenging: 5, stealth: 4, awareness: 4, toughness: 3 } },
+      policeofficer: { left: 0, flavor: { combat: 5, melee: 5, awareness: 4, driving: 3, muscle: 4 } },
+      rancher: { left: 0, flavor: { scavenging: 4, cooking: 4, toughness: 4, fitness: 4 } },
+      repairman: { left: 0, flavor: { crafting: 5, knowledge: 4, electrical: 4, driving: 4 } },
+      securityguard: { left: 0, flavor: { awareness: 4, combat: 4, stealth: 3, speed: 3, toughness: 3 } },
+      smither: { left: 0, flavor: { crafting: 5, muscle: 4, toughness: 4, melee: 4 } },
+      tailor: { left: 9, flavor: { crafting: 4, stealth: 3, mood: 3 } },
+      unemployed: { left: 12, flavor: { speed: 3, fitness: 3, scavenging: 3 } },
+      veteran: { left: 0, flavor: { combat: 5, melee: 5, awareness: 4, toughness: 4, muscle: 4 } }
+    };
+
+    function redemptionApplyStatSync(stats) {
+      if (!stats) return;
+      stats.driving = clampTier(stats.knowledge);
+      if (clampTier(stats.muscle) > clampTier(stats.combat)) {
+        stats.combat = clampTier(stats.muscle);
       }
-      if (stats.crafting < 5) stats.crafting = clampTier(stats.crafting + 1);
-      if (stats.cooking < 5 && stats.cooking >= 3) stats.cooking = clampTier(stats.cooking + 1);
-      if (stats.knowledge < 5) stats.knowledge = clampTier(stats.knowledge + 1);
-      stats.driving = stats.knowledge;
-      if (stats.combat < stats.muscle) stats.combat = stats.muscle;
-      if (stats.melee < stats.combat) stats.melee = stats.combat;
+      stats.melee = clampTier(stats.combat);
+    }
+
+    function redemptionStatsPreset(prof, preset) {
+      var targetLeft = preset.left;
+      var flavor = preset.flavor || {};
+      var stats = {};
+      var fillOrder = ['muscle', 'speed', 'fitness', 'stamina', 'stealth', 'scavenging', 'toughness', 'mood', 'knowledge', 'electrical', 'crafting', 'cooking', 'awareness'];
+      var i;
+      for (i = 0; i < REDEMPTION_STAT_DEFS.length; i++) {
+        stats[REDEMPTION_STAT_DEFS[i].key] = REDEMPTION_PILLAR_SPEND_BASELINE;
+      }
+      Object.keys(flavor).forEach(function (k) {
+        if (!Object.prototype.hasOwnProperty.call(stats, k)) return;
+        stats[k] = clampTier(flavor[k]);
+      });
+      redemptionApplyStatSync(stats);
+      var pass = 0;
+      while (statPointsSpent(stats) < REDEMPTION_TRAIT_POOL_POINTS - targetLeft && pass < 500) {
+        var key = fillOrder[pass % fillOrder.length];
+        if (stats[key] < 5) {
+          stats[key] = clampTier(stats[key] + 1);
+          redemptionApplyStatSync(stats);
+        }
+        pass++;
+      }
+      redemptionApplyStatSync(stats);
       return stats;
     }
 
-    function redemptionStatsFromProf(row) {
-      var p = redemptionPillarsFor(row);
-      var prof = row.prof || '';
-      var cookBoost = prof === 'chef' || prof === 'burgerflipper' ? p.craft : REDEMPTION_PILLAR_SPEND_BASELINE;
-      var muscle = clampTier(Math.max(REDEMPTION_PILLAR_SPEND_BASELINE, p.combat - 1));
-      var stats = {
-        muscle: muscle,
-        speed: clampTier(p.scavenge),
-        fitness: clampTier(p.combat >= 4 ? 4 : 3),
-        stamina: clampTier(p.scavenge >= 4 ? 4 : 3),
-        combat: clampTier(p.combat),
-        melee: clampTier(p.combat),
-        stealth: clampTier(p.scavenge),
-        scavenging: clampTier(p.scavenge),
-        toughness: clampTier(prof === 'policeofficer' || prof === 'veteran' ? 3 : 2),
-        mood: clampTier(prof === 'chef' || prof === 'burgerflipper' ? 3 : 2),
-        knowledge: clampTier(p.engine),
-        driving: clampTier(p.vehicles),
-        electrical: clampTier(Math.round((p.craft + p.engine) / 2)),
-        crafting: clampTier(p.craft),
-        cooking: clampTier(cookBoost),
-        awareness: clampTier(prof === 'policeofficer' || prof === 'burglar' ? 3 : 2)
-      };
-      return applyRedemptionArcadeBoost(stats);
-    }
-
-    function redemptionStatsMergedCook() {
-      var burger = redemptionStatsFromProf({ prof: 'burgerflipper' });
-      var chef = redemptionStatsFromProf({ prof: 'chef' });
-      var merged = {};
-      REDEMPTION_STAT_DEFS.forEach(function (def) {
-        merged[def.key] = clampTier(Math.max(burger[def.key], chef[def.key]));
-      });
-      merged.cooking = 5;
-      merged.crafting = clampTier(Math.max(burger.crafting, chef.crafting));
-      merged.mood = clampTier(Math.max(burger.mood, chef.mood) + 1);
-      if (merged.mood > 5) merged.mood = 5;
-      return merged;
+    function redemptionStatsForRow(row) {
+      var prof = (row && row.prof) || 'unemployed';
+      var preset = REDEMPTION_PROF_PRESETS[prof];
+      if (preset) return redemptionStatsPreset(prof, preset);
+      return redemptionStatsPreset('unemployed', REDEMPTION_PROF_PRESETS.unemployed);
     }
 
   function applyRedemptionStatChange(stats, statKey, newTier) {
@@ -2599,13 +2655,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
 
     function buildRedemptionStatGrid(rowOrPillars) {
       var stats;
-      if (rowOrPillars && rowOrPillars.prof === 'burgerflipper') {
-        stats = redemptionStatsMergedCook();
-      } else if (rowOrPillars && rowOrPillars.prof) {
-        stats = redemptionStatsFromProf(rowOrPillars);
-      } else {
-        stats = redemptionStatsFromProf({ prof: 'unemployed' });
-      }
+      stats = redemptionStatsForRow(rowOrPillars || { prof: 'unemployed' });
       var grid = document.createElement('div');
       grid.className = 'occ-pillar-grid occ-pillar-web';
       grid._stats = stats;
@@ -2712,6 +2762,77 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       return String(cost);
     }
 
+    function b42TraitCostLabel(cost) {
+      if (cost > 0) return String(-cost);
+      if (cost < 0) return '+' + Math.abs(cost);
+      return '';
+    }
+
+    function b42TraitCatalogById() {
+      var map = {};
+      (window.B42_TRAIT_CATALOG || []).forEach(function (t) { map[t.id] = t; });
+      return map;
+    }
+
+    function buildOgTraitCatalogEl() {
+      var pop = document.createElement('div');
+      pop.className = 'occ-b42__trait-catalog';
+      var hd = document.createElement('div');
+      hd.className = 'occ-b42__trait-catalog-hd';
+      hd.textContent = 'Available traits · hover away to close';
+      pop.appendChild(hd);
+      (window.B42_TRAIT_CATALOG || []).forEach(function (t) {
+        var row = document.createElement('div');
+        row.className = 'occ-b42__trait-catalog-row';
+        var nm = document.createElement('span');
+        nm.className = 'occ-b42__name ' + (t.cost > 0 ? 'is-good' : 'is-bad');
+        nm.textContent = t.name;
+        var co = document.createElement('span');
+        co.className = 'occ-b42__cost ' + (t.cost > 0 ? 'is-good' : 'is-bad');
+        co.textContent = b42TraitCostLabel(t.cost);
+        row.appendChild(nm);
+        row.appendChild(co);
+        pop.appendChild(row);
+      });
+      return pop;
+    }
+
+    function ogChosenTraitsForProf(profKey, granted) {
+      var list = (granted || []).slice();
+      var picks = (window.OCCUPATION_OG_PICKED_TRAITS && window.OCCUPATION_OG_PICKED_TRAITS[profKey]) || [];
+      var byId = b42TraitCatalogById();
+      var have = {};
+      list.forEach(function (t) { have[t.name] = true; });
+      picks.forEach(function (id) {
+        var t = byId[id];
+        if (!t || have[t.name]) return;
+        have[t.name] = true;
+        list.push({ name: t.name, id: id, cost: t.cost });
+      });
+      return list;
+    }
+
+    function appendOgTraitRow(traitsList, item) {
+      var li = document.createElement('li');
+      li.className = 'occ-b42__row';
+      var nm = document.createElement('span');
+      var cost = item.cost;
+      if (cost === undefined || cost === 0) {
+        nm.className = 'occ-b42__name';
+        nm.textContent = item.name;
+        li.appendChild(nm);
+      } else {
+        nm.className = 'occ-b42__name ' + (cost > 0 ? 'is-good' : 'is-bad');
+        nm.textContent = item.name;
+        var co = document.createElement('span');
+        co.className = 'occ-b42__cost ' + (cost > 0 ? 'is-good' : 'is-bad');
+        co.textContent = b42TraitCostLabel(cost);
+        li.appendChild(nm);
+        li.appendChild(co);
+      }
+      traitsList.appendChild(li);
+    }
+
     function buildOgB42Panel(profKey) {
       var data = window.B42_OCCUPATION_OG && window.B42_OCCUPATION_OG[profKey];
       var wrap = document.createElement('div');
@@ -2732,30 +2853,20 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       wrap.appendChild(head);
 
       var traitsSec = document.createElement('div');
-      traitsSec.className = 'occ-b42__section';
+      traitsSec.className = 'occ-b42__section occ-b42__traits-zone';
       var traitsLbl = document.createElement('p');
       traitsLbl.className = 'occ-b42__label';
-      traitsLbl.textContent = 'Chosen traits';
+      traitsLbl.textContent = 'Chosen traits (hover for full list)';
       traitsSec.appendChild(traitsLbl);
       var traitsList = document.createElement('ul');
       traitsList.className = 'occ-b42__list';
-      if (!data.traits || !data.traits.length) {
-        var empty = document.createElement('li');
-        empty.className = 'occ-b42__row is-empty';
-        empty.textContent = '(none — pick traits in center lists)';
-        traitsList.appendChild(empty);
-      } else {
-        data.traits.forEach(function (t) {
-          var li = document.createElement('li');
-          li.className = 'occ-b42__row';
-          var nm = document.createElement('span');
-          nm.className = 'occ-b42__name';
-          nm.textContent = t.name;
-          li.appendChild(nm);
-          traitsList.appendChild(li);
-        });
-      }
+      var chosen = ogChosenTraitsForProf(profKey, data.traits);
+      chosen.forEach(function (t) { appendOgTraitRow(traitsList, t); });
       traitsSec.appendChild(traitsList);
+      traitsSec.appendChild(buildOgTraitCatalogEl());
+      traitsSec.addEventListener('click', function () {
+        traitsSec.classList.toggle('is-open');
+      });
       wrap.appendChild(traitsSec);
 
       var skillsSec = document.createElement('div');
@@ -2843,7 +2954,7 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
   </script>
   <script>
   (function () {
-    window.B42_OCCUPATION_OG = {"burglar":{"cost":-6,"pointsToSpend":-6,"job":"Burglar","traits":[{"name":"Burglar","id":"burglar"}],"skills":[{"skill":"Fitness","level":5},{"skill":"Lightfooted","level":2},{"skill":"Nimble","level":2},{"skill":"Sneaking","level":2},{"skill":"Strength","level":5}]},"burgerflipper":{"cost":2,"pointsToSpend":2,"job":"Burger Flipper","traits":[{"name":"Keen Cook","id":"cook2"}],"skills":[{"skill":"Cooking","level":2},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Short Blade","level":1},{"skill":"Strength","level":5}]},"carpenter":{"cost":-2,"pointsToSpend":-2,"job":"Carpenter","traits":[],"skills":[{"skill":"Carpentry","level":4},{"skill":"Carving","level":1},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Masonry","level":1},{"skill":"Short Blunt","level":1},{"skill":"Strength","level":5}]},"chef":{"cost":-2,"pointsToSpend":-2,"job":"Chef","traits":[{"name":"Keen Cook","id":"cook2"}],"skills":[{"skill":"Butchering","level":2},{"skill":"Cooking","level":4},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Short Blade","level":1},{"skill":"Strength","level":5}]},"constructionworker":{"cost":-2,"pointsToSpend":-2,"job":"Construction Worker","traits":[],"skills":[{"skill":"Carpentry","level":1},{"skill":"Fitness","level":5},{"skill":"Long Blunt","level":1},{"skill":"Maintenance","level":1},{"skill":"Masonry","level":2},{"skill":"Short Blunt","level":2},{"skill":"Strength","level":5}]},"doctor":{"cost":0,"pointsToSpend":0,"job":"Doctor","traits":[],"skills":[{"skill":"First Aid","level":6},{"skill":"Fitness","level":5},{"skill":"Short Blade","level":1},{"skill":"Strength","level":5}]},"electrician":{"cost":-2,"pointsToSpend":-2,"job":"Electrician","traits":[],"skills":[{"skill":"Electrical","level":5},{"skill":"Fitness","level":5},{"skill":"Strength","level":5}]},"engineer":{"cost":-4,"pointsToSpend":-4,"job":"Engineer","traits":[],"skills":[{"skill":"Carpentry","level":1},{"skill":"Electrical","level":1},{"skill":"Fitness","level":5},{"skill":"Masonry","level":1},{"skill":"Strength","level":5}]},"farmer":{"cost":0,"pointsToSpend":0,"job":"Farmer","traits":[],"skills":[{"skill":"Farming","level":4},{"skill":"Fitness","level":5},{"skill":"Husbandry","level":1},{"skill":"Strength","level":6}]},"fireofficer":{"cost":0,"pointsToSpend":0,"job":"Firefighter","traits":[],"skills":[{"skill":"Axe","level":1},{"skill":"Fitness","level":6},{"skill":"Sprinting","level":1},{"skill":"Strength","level":6}]},"fisherman":{"cost":-2,"pointsToSpend":-2,"job":"Fishing Guide","traits":[],"skills":[{"skill":"Butchering","level":1},{"skill":"Fishing","level":3},{"skill":"Fitness","level":5},{"skill":"Foraging","level":1},{"skill":"Strength","level":5}]},"fitnessinstructor":{"cost":-6,"pointsToSpend":-6,"job":"Fitness Instructor","traits":[{"name":"Nutritionist","id":"nutritionist2"}],"skills":[{"skill":"Fitness","level":8},{"skill":"Sprinting","level":2},{"skill":"Strength","level":6}]},"lumberjack":{"cost":0,"pointsToSpend":0,"job":"Lumberjack","traits":[{"name":"Ax-pert","id":"axeman"}],"skills":[{"skill":"Axe","level":2},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Strength","level":6}]},"mechanics":{"cost":-4,"pointsToSpend":-4,"job":"Mechanic","traits":[{"name":"Vehicle Knowledge","id":"mechanics2"}],"skills":[{"skill":"Fitness","level":5},{"skill":"Mechanics","level":4},{"skill":"Metalworking","level":1},{"skill":"Strength","level":5}]},"metalworker":{"cost":-4,"pointsToSpend":-4,"job":"Welder","traits":[],"skills":[{"skill":"Fitness","level":5},{"skill":"Metalworking","level":4},{"skill":"Strength","level":5}]},"nurse":{"cost":0,"pointsToSpend":0,"job":"Nurse","traits":[{"name":"Night Owl","id":"nightowl"}],"skills":[{"skill":"First Aid","level":3},{"skill":"Fitness","level":6},{"skill":"Lightfooted","level":1},{"skill":"Strength","level":5}]},"parkranger":{"cost":-4,"pointsToSpend":-4,"job":"Park Ranger","traits":[{"name":"Herbalist","id":"herbalist_prof"}],"skills":[{"skill":"Carving","level":1},{"skill":"First Aid","level":1},{"skill":"Fitness","level":5},{"skill":"Foraging","level":1},{"skill":"Knapping","level":1},{"skill":"Strength","level":5},{"skill":"Trapping","level":1}]},"policeofficer":{"cost":-4,"pointsToSpend":-4,"job":"Police Officer","traits":[],"skills":[{"skill":"Aiming","level":4},{"skill":"Fitness","level":5},{"skill":"Nimble","level":1},{"skill":"Reloading","level":1},{"skill":"Strength","level":5}]},"rancher":{"cost":0,"pointsToSpend":0,"job":"Rancher","traits":[],"skills":[{"skill":"Butchering","level":3},{"skill":"Fitness","level":6},{"skill":"Husbandry","level":4},{"skill":"Strength","level":5}]},"repairman":{"cost":-2,"pointsToSpend":-2,"job":"DIY Expert","traits":[{"name":"Inventive","id":"inventive_prof"}],"skills":[{"skill":"Carpentry","level":1},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":2},{"skill":"Masonry","level":1},{"skill":"Short Blunt","level":1},{"skill":"Strength","level":5}]},"securityguard":{"cost":-2,"pointsToSpend":-2,"job":"Security Guard","traits":[{"name":"Night Owl","id":"nightowl"}],"skills":[{"skill":"Fitness","level":5},{"skill":"Lightfooted","level":1},{"skill":"Short Blunt","level":1},{"skill":"Sprinting","level":2},{"skill":"Strength","level":5}]},"smither":{"cost":-6,"pointsToSpend":-6,"job":"Blacksmith","traits":[{"name":"Blacksmith Knowledge","id":"blacksmith2"}],"skills":[{"skill":"Blacksmithing","level":4},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Short Blunt","level":1},{"skill":"Strength","level":5}]},"tailor":{"cost":2,"pointsToSpend":2,"job":"Tailor","traits":[],"skills":[{"skill":"Fitness","level":5},{"skill":"Strength","level":5},{"skill":"Tailoring","level":4}]},"unemployed":{"cost":8,"pointsToSpend":8,"job":"Custom Occupation","traits":[],"skills":[{"skill":"Fitness","level":5},{"skill":"Strength","level":5}]},"veteran":{"cost":-8,"pointsToSpend":-8,"job":"Veteran","traits":[{"name":"Desensitized","id":"desensitized"}],"skills":[{"skill":"Aiming","level":2},{"skill":"Fitness","level":5},{"skill":"Reloading","level":2},{"skill":"Strength","level":5}]}};
+        window.B42_OCCUPATION_OG = {"burglar":{"cost":-6,"pointsToSpend":-6,"job":"Burglar","traits":[{"name":"Burglar","id":"burglar"}],"skills":[{"skill":"Fitness","level":5},{"skill":"Lightfooted","level":2},{"skill":"Nimble","level":2},{"skill":"Sneaking","level":2},{"skill":"Strength","level":5}]},"burgerflipper":{"cost":2,"pointsToSpend":2,"job":"Burger Flipper","traits":[{"name":"Keen Cook","id":"cook2"}],"skills":[{"skill":"Cooking","level":2},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Short Blade","level":1},{"skill":"Strength","level":5}]},"carpenter":{"cost":-2,"pointsToSpend":-2,"job":"Carpenter","traits":[],"skills":[{"skill":"Carpentry","level":4},{"skill":"Carving","level":1},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Masonry","level":1},{"skill":"Short Blunt","level":1},{"skill":"Strength","level":5}]},"chef":{"cost":-2,"pointsToSpend":-2,"job":"Chef","traits":[{"name":"Keen Cook","id":"cook2"}],"skills":[{"skill":"Butchering","level":2},{"skill":"Cooking","level":4},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Short Blade","level":1},{"skill":"Strength","level":5}]},"constructionworker":{"cost":-2,"pointsToSpend":-2,"job":"Construction Worker","traits":[],"skills":[{"skill":"Carpentry","level":1},{"skill":"Fitness","level":5},{"skill":"Long Blunt","level":1},{"skill":"Maintenance","level":1},{"skill":"Masonry","level":2},{"skill":"Short Blunt","level":2},{"skill":"Strength","level":5}]},"doctor":{"cost":0,"pointsToSpend":0,"job":"Doctor","traits":[],"skills":[{"skill":"First Aid","level":6},{"skill":"Fitness","level":5},{"skill":"Short Blade","level":1},{"skill":"Strength","level":5}]},"electrician":{"cost":-2,"pointsToSpend":-2,"job":"Electrician","traits":[],"skills":[{"skill":"Electrical","level":5},{"skill":"Fitness","level":5},{"skill":"Strength","level":5}]},"engineer":{"cost":-4,"pointsToSpend":-4,"job":"Engineer","traits":[],"skills":[{"skill":"Carpentry","level":1},{"skill":"Electrical","level":1},{"skill":"Fitness","level":5},{"skill":"Masonry","level":1},{"skill":"Strength","level":5}]},"farmer":{"cost":0,"pointsToSpend":0,"job":"Farmer","traits":[],"skills":[{"skill":"Farming","level":4},{"skill":"Fitness","level":5},{"skill":"Husbandry","level":1},{"skill":"Strength","level":6}]},"fireofficer":{"cost":0,"pointsToSpend":0,"job":"Firefighter","traits":[],"skills":[{"skill":"Axe","level":1},{"skill":"Fitness","level":6},{"skill":"Sprinting","level":1},{"skill":"Strength","level":6}]},"fisherman":{"cost":-2,"pointsToSpend":-2,"job":"Fishing Guide","traits":[],"skills":[{"skill":"Butchering","level":1},{"skill":"Fishing","level":3},{"skill":"Fitness","level":5},{"skill":"Foraging","level":1},{"skill":"Strength","level":5}]},"fitnessinstructor":{"cost":-6,"pointsToSpend":-6,"job":"Fitness Instructor","traits":[{"name":"Nutritionist","id":"nutritionist2"}],"skills":[{"skill":"Fitness","level":8},{"skill":"Sprinting","level":2},{"skill":"Strength","level":6}]},"lumberjack":{"cost":0,"pointsToSpend":0,"job":"Lumberjack","traits":[{"name":"Ax-pert","id":"axeman"}],"skills":[{"skill":"Axe","level":2},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Strength","level":6}]},"mechanics":{"cost":-4,"pointsToSpend":-4,"job":"Mechanic","traits":[{"name":"Vehicle Knowledge","id":"mechanics2"}],"skills":[{"skill":"Fitness","level":5},{"skill":"Mechanics","level":4},{"skill":"Metalworking","level":1},{"skill":"Strength","level":5}]},"metalworker":{"cost":-4,"pointsToSpend":-4,"job":"Welder","traits":[],"skills":[{"skill":"Fitness","level":5},{"skill":"Metalworking","level":4},{"skill":"Strength","level":5}]},"nurse":{"cost":0,"pointsToSpend":0,"job":"Nurse","traits":[{"name":"Night Owl","id":"nightowl"}],"skills":[{"skill":"First Aid","level":3},{"skill":"Fitness","level":6},{"skill":"Lightfooted","level":1},{"skill":"Strength","level":5}]},"parkranger":{"cost":-4,"pointsToSpend":-4,"job":"Park Ranger","traits":[{"name":"Herbalist","id":"herbalist_prof"}],"skills":[{"skill":"Carving","level":1},{"skill":"First Aid","level":1},{"skill":"Fitness","level":5},{"skill":"Foraging","level":1},{"skill":"Knapping","level":1},{"skill":"Strength","level":5},{"skill":"Trapping","level":1}]},"policeofficer":{"cost":-4,"pointsToSpend":-4,"job":"Police Officer","traits":[],"skills":[{"skill":"Aiming","level":4},{"skill":"Fitness","level":5},{"skill":"Nimble","level":1},{"skill":"Reloading","level":1},{"skill":"Strength","level":5}]},"rancher":{"cost":0,"pointsToSpend":0,"job":"Rancher","traits":[],"skills":[{"skill":"Butchering","level":3},{"skill":"Fitness","level":6},{"skill":"Husbandry","level":4},{"skill":"Strength","level":5}]},"repairman":{"cost":-2,"pointsToSpend":-2,"job":"DIY Expert","traits":[{"name":"Inventive","id":"inventive_prof"}],"skills":[{"skill":"Carpentry","level":1},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":2},{"skill":"Masonry","level":1},{"skill":"Short Blunt","level":1},{"skill":"Strength","level":5}]},"securityguard":{"cost":-2,"pointsToSpend":-2,"job":"Security Guard","traits":[{"name":"Night Owl","id":"nightowl"}],"skills":[{"skill":"Fitness","level":5},{"skill":"Lightfooted","level":1},{"skill":"Short Blunt","level":1},{"skill":"Sprinting","level":2},{"skill":"Strength","level":5}]},"smither":{"cost":-6,"pointsToSpend":-6,"job":"Blacksmith","traits":[{"name":"Blacksmith Knowledge","id":"blacksmith2"}],"skills":[{"skill":"Blacksmithing","level":4},{"skill":"Fitness","level":5},{"skill":"Maintenance","level":1},{"skill":"Short Blunt","level":1},{"skill":"Strength","level":5}]},"tailor":{"cost":2,"pointsToSpend":2,"job":"Tailor","traits":[],"skills":[{"skill":"Fitness","level":5},{"skill":"Strength","level":5},{"skill":"Tailoring","level":4}]},"unemployed":{"cost":8,"pointsToSpend":8,"job":"Custom Occupation","traits":[],"skills":[{"skill":"Fitness","level":5},{"skill":"Strength","level":5}]},"veteran":{"cost":-8,"pointsToSpend":-8,"job":"Veteran","traits":[{"name":"Desensitized","id":"desensitized"}],"skills":[{"skill":"Aiming","level":2},{"skill":"Fitness","level":5},{"skill":"Reloading","level":2},{"skill":"Strength","level":5}]}};
     window.B42_OG_SOURCES = {
       professions: 'media/scripts/generated/characters/character_professions.txt',
       traits: 'media/scripts/generated/characters/character_traits.txt',
@@ -2851,7 +2962,9 @@ Use sandbox preset Redemption + enable the mod. See What&apos;s shipped &amp; wh
       charCreate: 'media/lua/client/OptionScreens/CharacterCreationProfession.lua',
       sandboxFreePoints: 'media/lua/shared/Sandbox/Apocalypse.lua (CharacterFreePoints=0)'
     };
-    window.OCCUPATION_PROFILES = [
+    window.B42_TRAIT_CATALOG = [{"id":"athletic","name":"Athletic","cost":10},{"id":"strong","name":"Strong","cost":10},{"id":"wildernessknowledge","name":"Bushcrafter","cost":8},{"id":"handy","name":"Handy","cost":8},{"id":"hunter","name":"Hunter","cost":8},{"id":"thickskinned","name":"Thick-skinned","cost":8},{"id":"blacksmith","name":"Blacksmith Knowledge","cost":6},{"id":"brawler","name":"Brawler","cost":6},{"id":"fasthealer","name":"Fast Healer","cost":6},{"id":"fastlearner","name":"Fast Learner","cost":6},{"id":"fit","name":"Fit","cost":6},{"id":"formerscout","name":"Former Scout","cost":6},{"id":"keenhearing","name":"Keen Hearing","cost":6},{"id":"stout","name":"Stout","cost":6},{"id":"gymnast","name":"Gymnast","cost":5},{"id":"hiker","name":"Hiker","cost":5},{"id":"target_shooter","name":"Target Shooter","cost":5},{"id":"adrenalinejunkie","name":"Adrenaline Junkie","cost":4},{"id":"fishing","name":"Angler","cost":4},{"id":"baseballplayer","name":"Baseball Player","cost":4},{"id":"brave","name":"Brave","cost":4},{"id":"eagleeyed","name":"Eagle Eyed","cost":4},{"id":"graceful","name":"Graceful","cost":4},{"id":"herbalist","name":"Herbalist","cost":4},{"id":"inconspicuous","name":"Inconspicuous","cost":4},{"id":"organized","name":"Organized","cost":4},{"id":"resilient","name":"Resilient","cost":4},{"id":"jogger","name":"Runner","cost":4},{"id":"tailor","name":"Sewer","cost":4},{"id":"tinkerer","name":"Tinkerer","cost":4},{"id":"nightvision","name":"Cat's Eyes","cost":3},{"id":"crafty","name":"Crafty","cost":3},{"id":"cook","name":"Keen Cook","cost":3},{"id":"mechanics","name":"Vehicle Knowledge","cost":3},{"id":"needslesssleep","name":"Wakeful","cost":3},{"id":"artisan","name":"Artisan","cost":2},{"id":"dextrous","name":"Dextrous","cost":2},{"id":"fastreader","name":"Fast Reader","cost":2},{"id":"firstaid","name":"First Aider","cost":2},{"id":"gardener","name":"Gardener","cost":2},{"id":"inventive","name":"Inventive","cost":2},{"id":"irongut","name":"Iron Gut","cost":2},{"id":"lighteater","name":"Light Eater","cost":2},{"id":"lowthirst","name":"Low Thirst","cost":2},{"id":"mason","name":"Mason","cost":2},{"id":"nutritionist","name":"Nutritionist","cost":2},{"id":"outdoorsman","name":"Outdoorsy","cost":2},{"id":"whittler","name":"Whittler","cost":2},{"id":"speeddemon","name":"Speed Demon","cost":1},{"id":"sundaydriver","name":"Sunday Driver","cost":-1},{"id":"allthumbs","name":"All Thumbs","cost":-2},{"id":"clumsy","name":"Clumsy","cost":-2},{"id":"cowardly","name":"Cowardly","cost":-2},{"id":"weightloss","name":"Fast Metabolism","cost":-2},{"id":"highthirst","name":"High Thirst","cost":-2},{"id":"shortsighted","name":"Short Sighted","cost":-2},{"id":"weightgain","name":"Slow Metabolism","cost":-2},{"id":"slowreader","name":"Slow Reader","cost":-2},{"id":"weakstomach","name":"Weak Stomach","cost":-2},{"id":"slowhealer","name":"Slow Healer","cost":-3},{"id":"smoker","name":"Smoker","cost":-3},{"id":"agoraphobic","name":"Agoraphobic","cost":-4},{"id":"claustrophobic","name":"Claustrophobic","cost":-4},{"id":"conspicuous","name":"Conspicuous","cost":-4},{"id":"hardofhearing","name":"Hard of Hearing","cost":-4},{"id":"heartyappetite","name":"Hearty Appetite","cost":-4},{"id":"pronetoillness","name":"Prone to Illness","cost":-4},{"id":"needsmoresleep","name":"Sleepyhead","cost":-4},{"id":"hemophobic","name":"Fear of Blood","cost":-5},{"id":"pacifist","name":"Reluctant Fighter","cost":-5},{"id":"asthmatic","name":"Short of Breath","cost":-5},{"id":"disorganized","name":"Disorganized","cost":-6},{"id":"insomniac","name":"Restless Sleeper","cost":-6},{"id":"slowlearner","name":"Slow Learner","cost":-6},{"id":"feeble","name":"Weak","cost":-6},{"id":"thinskinned","name":"Thin-skinned","cost":-8},{"id":"illiterate","name":"Illiterate","cost":-10},{"id":"weak","name":"Puny","cost":-10},{"id":"unfit","name":"Unfit","cost":-10},{"id":"deaf","name":"Deaf","cost":-12}];
+    window.OCCUPATION_OG_PICKED_TRAITS = {"burglar":["graceful","inconspicuous","smoker"],"burgerflipper":["lighteater","heartyappetite","smoker"],"carpenter":["handy","crafty","clumsy"],"chef":["heartyappetite","smoker","slowreader"],"constructionworker":["strong","stout","slowlearner"],"doctor":["fasthealer","hemophobic","organized"],"electrician":["tinkerer","organized","hardofhearing"],"engineer":["inventive","organized","shortsighted"],"farmer":["gardener","heartyappetite","hardofhearing"],"fireofficer":["brave","athletic","smoker"],"fisherman":["fishing","outdoorsman","smoker"],"fitnessinstructor":["athletic","jogger"],"lumberjack":["strong","stout","smoker"],"mechanics":["speeddemon","mechanics","smoker"],"metalworker":["mason","strong","smoker"],"nurse":["firstaid","hemophobic","needsmoresleep"],"parkranger":["hunter","outdoorsman","hardofhearing"],"policeofficer":["marksman","brave","smoker"],"rancher":["hunter","heartyappetite","smoker"],"repairman":["handy","tinkerer","disorganized"],"securityguard":["nightvision","brave","smoker"],"smither":["artisan","strong","smoker"],"tailor":["tailor","dextrous","shortsighted"],"unemployed":["fastlearner","organized","cowardly","smoker"],"veteran":["marksman","brave","smoker"]};
+    window.OCCUPATION_PROFILES = [window.OCCUPATION_PROFILES = [
       { prof: 'burglar', job: 'Burglar', hint: 'Vehicle/web scrapper.', vanillaXp: { Nimble: 2, Sneak: 2, Lightfoot: 2 }, vanillaTraitBonus: { engine: 2 } },
       { prof: 'burgerflipper', job: 'Burger Flipper', hint: 'Short-order cook.', vanillaXp: { Cooking: 2, Maintenance: 1, SmallBlade: 1 } },
       { prof: 'carpenter', job: 'Carpenter', hint: 'Wood & build.', vanillaXp: { Woodwork: 4, Carving: 1, SmallBlunt: 1, Masonry: 1, Maintenance: 1 } },
