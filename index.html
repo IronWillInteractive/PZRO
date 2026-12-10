@@ -669,6 +669,77 @@
     }
     .bar-fill-og { background: #6b7280; }
     .bar-fill-red { background: linear-gradient(90deg, var(--blood), var(--ember)); }
+    .bar-track--tier {
+      position: relative;
+      height: 14px;
+      background: transparent;
+      overflow: visible;
+    }
+    .bar-track--tier .bar-tier-rail {
+      position: absolute;
+      left: 5px;
+      right: 5px;
+      top: 50%;
+      height: 3px;
+      margin-top: -1.5px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .bar-track--tier .bar-tier-rail .bar-fill {
+      border-radius: 2px;
+    }
+    .bar-track--tier .tier-dot-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 14px;
+    }
+    .tier-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-sizing: border-box;
+    }
+    .tier-dot.is-on { border-color: transparent; }
+    .tier-dots.is-og .tier-dot.is-on { background: #9ca3af; }
+    .tier-dots.is-red .tier-dot.is-on { background: linear-gradient(135deg, var(--blood), var(--ember)); }
+    .cmp-tier-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+    }
+    .cmp-tier-label { line-height: 1.35; }
+    .cmp-tier-foot {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.62rem;
+      color: var(--ash);
+      letter-spacing: 0.04em;
+    }
+    .bar-line--tier {
+      grid-template-columns: 4.5rem 1fr auto;
+    }
+    .bar-line--tier .cmp-tier-foot { text-transform: none; letter-spacing: 0; }
+    .occ-tier-note {
+      font-size: 0.82rem;
+      color: var(--ash);
+      margin: 0.65rem 0 0;
+      line-height: 1.45;
+      max-width: 70ch;
+    }
+    .cmp-table .stat-examples {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--ash);
+      margin-top: 0.2rem;
+    }
     .compare-intro {
       font-size: 1.05rem;
       color: var(--bone);
@@ -980,6 +1051,7 @@
         <strong>42 OG</strong> is a fresh Apocalypse world in unmodded Build 42.
         <strong>Redemption</strong> is the mod&apos;s arcade preset — faster fights, richer loot, lighter needs, and expanded cooking.
         <strong>Green</strong> marks Redemption values that differ from OG.
+        Slider-style stats use <strong>filled dot bars</strong> (1–5) like the in-game sandbox — same scale as the tables and bar rows below.
       </p>
       <div class="compare-legend">
         <span><i class="swatch swatch-og" aria-hidden="true"></i> Build 42 original</span>
@@ -1007,6 +1079,11 @@
           <strong class="arrow-up">No drag-down piles</strong>
           <p>Original: on · Redemption: off — standing in a horde is less likely to instant-fail you.</p>
         </div>
+        <div class="callout buff">
+          <div class="callout-tag">Occupations</div>
+          <strong class="arrow-up">Job-based engine tiers</strong>
+          <p>Original: hotwire grind or Burglar · Redemption: hop in the seat — start delay scales by occupation (instant → slow dot tiers).</p>
+        </div>
       </div>
 
       <div class="compare-group">
@@ -1023,19 +1100,19 @@
             </thead>
             <tbody>
               <tr>
-                <td><span class="stat-name">Walking speed</span><span class="stat-help">How fast zombies shuffle or sprint at you.</span></td>
-                <td class="val-same">Mixed speeds (4 of 5 on the sandbox slider)</td>
-                <td class="val-buff">Shamblers (1 of 5) — 0% sprinters</td>
+                <td><span class="stat-name">Zombie walk speed</span><span class="stat-help">How fast undead shuffle or sprint at you.</span></td>
+                <td class="val-same"><div class="cmp-tier-cell"><span class="cmp-tier-label">Mixed speeds</span><span class="tier-dots is-og" data-tier="4" data-tier-max="5" role="img" aria-label="4 of 5"></span><span class="cmp-tier-foot">4 / 5</span></div></td>
+                <td class="val-buff"><div class="cmp-tier-cell"><span class="cmp-tier-label">Shamblers · 0% sprinters</span><span class="tier-dots is-red" data-tier="1" data-tier-max="5" role="img" aria-label="1 of 5"></span><span class="cmp-tier-foot">1 / 5</span></div></td>
               </tr>
               <tr>
                 <td><span class="stat-name">Hit strength</span><span class="stat-help">How hard each bite and scratch hurts.</span></td>
-                <td class="val-same">Normal (2 of 5)</td>
-                <td class="val-buff">Weak (1 of 5) — lighter scratches</td>
+                <td class="val-same"><div class="cmp-tier-cell"><span class="cmp-tier-label">Normal</span><span class="tier-dots is-og" data-tier="2" data-tier-max="5"></span><span class="cmp-tier-foot">2 / 5</span></div></td>
+                <td class="val-buff"><div class="cmp-tier-cell"><span class="cmp-tier-label">Weak — lighter scratches</span><span class="tier-dots is-red" data-tier="1" data-tier-max="5"></span><span class="cmp-tier-foot">1 / 5</span></div></td>
               </tr>
               <tr>
                 <td><span class="stat-name">How tough zeds are</span><span class="stat-help">Extra blows needed on sturdier zombies.</span></td>
-                <td class="val-same">Random mix (4 of 5)</td>
-                <td class="val-buff">Fragile (1 of 5) — fast TTK</td>
+                <td class="val-same"><div class="cmp-tier-cell"><span class="cmp-tier-label">Random mix</span><span class="tier-dots is-og" data-tier="4" data-tier-max="5"></span><span class="cmp-tier-foot">4 / 5</span></div></td>
+                <td class="val-buff"><div class="cmp-tier-cell"><span class="cmp-tier-label">Fragile — fast TTK</span><span class="tier-dots is-red" data-tier="1" data-tier-max="5"></span><span class="cmp-tier-foot">1 / 5</span></div></td>
               </tr>
               <tr>
                 <td><span class="stat-name">Built-in armor</span><span class="stat-help">Baseline damage reduction on some undead.</span></td>
@@ -1060,6 +1137,28 @@
             </tbody>
           </table>
         </div>
+        <div class="compare-rows" aria-label="Combat sandbox dot bars">
+          <div class="cmp-row">
+            <div class="cmp-label">
+              <span>Zombie speed (sandbox dots)</span>
+              <span class="cmp-values"><span class="og">4 / 5</span> · <span class="red">1 / 5</span></span>
+            </div>
+            <div class="bar-pair">
+              <div class="bar-line bar-line--tier"><span>42 OG</span><div class="bar-track bar-track--tier" data-tier="4" data-tier-max="5" data-tier-variant="og"></div><span class="cmp-tier-foot">4 / 5</span></div>
+              <div class="bar-line bar-line--tier"><span>Redemption</span><div class="bar-track bar-track--tier" data-tier="1" data-tier-max="5" data-tier-variant="red"></div><span class="cmp-tier-foot">1 / 5</span></div>
+            </div>
+          </div>
+          <div class="cmp-row">
+            <div class="cmp-label">
+              <span>Zombie toughness (sandbox dots)</span>
+              <span class="cmp-values"><span class="og">4 / 5</span> · <span class="red">1 / 5</span></span>
+            </div>
+            <div class="bar-pair">
+              <div class="bar-line bar-line--tier"><span>42 OG</span><div class="bar-track bar-track--tier" data-tier="4" data-tier-max="5" data-tier-variant="og"></div><span class="cmp-tier-foot">4 / 5</span></div>
+              <div class="bar-line bar-line--tier"><span>Redemption</span><div class="bar-track bar-track--tier" data-tier="1" data-tier-max="5" data-tier-variant="red"></div><span class="cmp-tier-foot">1 / 5</span></div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="compare-group">
@@ -1077,13 +1176,13 @@
             <tbody>
               <tr>
                 <td><span class="stat-name">Hunger, thirst &amp; mood drain</span><span class="stat-help">How quickly needs tick down while you play.</span></td>
-                <td class="val-same">Normal pace (3 of 5)</td>
-                <td class="val-buff">Slow drain (1 of 5) — lighter daily loop</td>
+                <td class="val-same"><div class="cmp-tier-cell"><span class="cmp-tier-label">Normal pace</span><span class="tier-dots is-og" data-tier="3" data-tier-max="5"></span><span class="cmp-tier-foot">3 / 5</span></div></td>
+                <td class="val-buff"><div class="cmp-tier-cell"><span class="cmp-tier-label">Slow drain — lighter loop</span><span class="tier-dots is-red" data-tier="1" data-tier-max="5"></span><span class="cmp-tier-foot">1 / 5</span></div></td>
               </tr>
               <tr>
                 <td><span class="stat-name">Stamina recovery after sprinting</span><span class="stat-help">How fast endurance comes back when you rest.</span></td>
-                <td class="val-same">Normal (3 of 5)</td>
-                <td class="val-buff">Fast regen (5 of 5)</td>
+                <td class="val-same"><div class="cmp-tier-cell"><span class="cmp-tier-label">Normal</span><span class="tier-dots is-og" data-tier="3" data-tier-max="5"></span><span class="cmp-tier-foot">3 / 5</span></div></td>
+                <td class="val-buff"><div class="cmp-tier-cell"><span class="cmp-tier-label">Fast regen</span><span class="tier-dots is-red" data-tier="5" data-tier-max="5"></span><span class="cmp-tier-foot">5 / 5</span></div></td>
               </tr>
               <tr>
                 <td><span class="stat-name">Cooking &amp; mood</span><span class="stat-help">Meal prep, boredom, and comfort tied to food.</span></td>
@@ -1093,11 +1192,25 @@
             </tbody>
           </table>
         </div>
+        <div class="compare-rows" aria-label="Needs and stamina dot bars">
+          <div class="cmp-row">
+            <div class="cmp-label">
+              <span>Needs drain vs stamina regen</span>
+              <span class="cmp-values"><span class="og">drain 3 · regen 3</span> · <span class="red">drain 1 · regen 5</span></span>
+            </div>
+            <div class="bar-pair">
+              <div class="bar-line bar-line--tier"><span>42 drain</span><div class="bar-track bar-track--tier" data-tier="3" data-tier-max="5" data-tier-variant="og"></div><span class="cmp-tier-foot">3 / 5</span></div>
+              <div class="bar-line bar-line--tier"><span>Red drain</span><div class="bar-track bar-track--tier" data-tier="1" data-tier-max="5" data-tier-variant="red"></div><span class="cmp-tier-foot">1 / 5</span></div>
+              <div class="bar-line bar-line--tier"><span>42 regen</span><div class="bar-track bar-track--tier" data-tier="3" data-tier-max="5" data-tier-variant="og"></div><span class="cmp-tier-foot">3 / 5</span></div>
+              <div class="bar-line bar-line--tier"><span>Red regen</span><div class="bar-track bar-track--tier" data-tier="5" data-tier-max="5" data-tier-variant="red"></div><span class="cmp-tier-foot">5 / 5</span></div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="compare-group">
-        <h3>Movement &amp; vehicles</h3>
-        <p class="group-hint">Driving friction and getting cars running.</p>
+        <h3>Movement, momentum &amp; vehicles</h3>
+        <p class="group-hint">How fast you move on foot, how meals and marches stack speed, and vehicle QoL.</p>
         <div class="cmp-table-wrap">
           <table class="cmp-table">
             <thead>
@@ -1109,6 +1222,21 @@
             </thead>
             <tbody>
               <tr>
+                <td><span class="stat-name">Player walk &amp; run baseline</span><span class="stat-help">Default foot speed before buffs.</span></td>
+                <td class="val-same"><div class="cmp-tier-cell"><span class="cmp-tier-label">Apocalypse default</span><span class="tier-dots is-og" data-tier="3" data-tier-max="5"></span><span class="cmp-tier-foot">3 / 5</span></div></td>
+                <td class="val-buff"><div class="cmp-tier-cell"><span class="cmp-tier-label">Snappier out of the gate</span><span class="tier-dots is-red" data-tier="4" data-tier-max="5"></span><span class="cmp-tier-foot">4 / 5</span></div></td>
+              </tr>
+              <tr>
+                <td><span class="stat-name">Speed from meals &amp; drinks</span><span class="stat-help">Certain arcade foods grant a short move-speed edge.</span></td>
+                <td class="val-same">Mostly hunger/thirst only</td>
+                <td class="val-buff">Meals &amp; energizing foods can spike peak speed (up to ~5 / 5 while buff lasts)</td>
+              </tr>
+              <tr>
+                <td><span class="stat-name">March momentum</span><span class="stat-help">Walking long distances builds a stacking tempo bonus.</span></td>
+                <td class="val-same">No built-in march bonus</td>
+                <td class="val-buff">Extended walking ramps speed — rewards road trips between towns</td>
+              </tr>
+              <tr>
                 <td><span class="stat-name">Easy vehicle mode</span><span class="stat-help">Simpler starts, brakes, and general car hassle.</span></td>
                 <td class="val-same">Off (standard driving)</td>
                 <td class="val-buff">On — easier starts &amp; vehicle QoL</td>
@@ -1116,6 +1244,177 @@
             </tbody>
           </table>
         </div>
+        <div class="compare-rows" aria-label="Player movement dot bars">
+          <div class="cmp-row">
+            <div class="cmp-label">
+              <span>Baseline foot speed (sandbox dots)</span>
+              <span class="cmp-values"><span class="og">3 / 5</span> · <span class="red">4 / 5</span></span>
+            </div>
+            <div class="bar-pair">
+              <div class="bar-line bar-line--tier"><span>42 OG</span><div class="bar-track bar-track--tier" data-tier="3" data-tier-max="5" data-tier-variant="og"></div><span class="cmp-tier-foot">3 / 5</span></div>
+              <div class="bar-line bar-line--tier"><span>Redemption</span><div class="bar-track bar-track--tier" data-tier="4" data-tier-max="5" data-tier-variant="red"></div><span class="cmp-tier-foot">4 / 5</span></div>
+            </div>
+          </div>
+          <div class="cmp-row">
+            <div class="cmp-label">
+              <span>Peak speed (food buff ceiling)</span>
+              <span class="cmp-values"><span class="og">~3 / 5</span> · <span class="red">~5 / 5</span></span>
+            </div>
+            <div class="bar-pair">
+              <div class="bar-line bar-line--tier"><span>42 OG</span><div class="bar-track bar-track--tier" data-tier="3" data-tier-max="5" data-tier-variant="og"></div><span class="cmp-tier-foot">typical cap</span></div>
+              <div class="bar-line bar-line--tier"><span>Redemption</span><div class="bar-track bar-track--tier" data-tier="5" data-tier-max="5" data-tier-variant="red"></div><span class="cmp-tier-foot">with meal buff</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-group" id="occupations-tiers">
+        <h3>Occupations &amp; engine-start tiers</h3>
+        <p class="group-hint">Redemption replaces “everyone needs Burglar” with <strong>one-key / on-seat starts</strong>. Filled dots = how fast the engine catches (5 = near-instant).</p>
+        <div class="cmp-table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th scope="col">Getting cars running</th>
+                <th scope="col" class="col-og">42 OG</th>
+                <th scope="col" class="col-red">Redemption</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="stat-name">Driver seat → engine</span><span class="stat-help">What happens when you try to start a found car.</span></td>
+                <td class="val-same">Hotwire / skill minigame; Burglar or training often required</td>
+                <td class="val-buff">Auto-start when sandbox toggle is on — skip lockpick/hotwire checks</td>
+              </tr>
+              <tr>
+                <td><span class="stat-name">Delay before rumble</span><span class="stat-help">Beat after you sit down before the engine turns over (~1.2 s base).</span></td>
+                <td class="val-same">Same for everyone who can hotwire</td>
+                <td class="val-buff">Scaled by <strong>occupation tier</strong> (table + dot bars below)</td>
+              </tr>
+              <tr>
+                <td><span class="stat-name">Doors &amp; loot bias</span><span class="stat-help">Vehicle access separate from engine delay.</span></td>
+                <td class="val-same">Smash glass / keys / skills</td>
+                <td class="val-buff">Easy vehicle mode helps QoL; jobs still bias tools, parts, and ability XP</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cmp-table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th scope="col">Occupation start tier</th>
+                <th scope="col">Example jobs</th>
+                <th scope="col" class="col-red">Engine-ready (dots)</th>
+                <th scope="col" class="col-red">Ability growth bias</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="stat-name">Instant</span><span class="stat-help">~0.05× base delay — basically immediate.</span></td>
+                <td class="val-same"><span class="stat-examples">Burglar, Mechanic</span></td>
+                <td class="val-buff"><div class="cmp-tier-cell"><span class="tier-dots is-red" data-tier="5" data-tier-max="5" aria-label="5 of 5"></span><span class="cmp-tier-foot">5 / 5</span></div></td>
+                <td class="val-buff">Vehicles · melee tempo · scavenging</td>
+              </tr>
+              <tr>
+                <td><span class="stat-name">Fast</span><span class="stat-help">~0.15× base delay.</span></td>
+                <td class="val-same"><span class="stat-examples">Electrician, Engineer, Repairman</span></td>
+                <td class="val-buff"><div class="cmp-tier-cell"><span class="tier-dots is-red" data-tier="4" data-tier-max="5"></span><span class="cmp-tier-foot">4 / 5</span></div></td>
+                <td class="val-buff">Crafting · electrical · maintenance</td>
+              </tr>
+              <tr>
+                <td><span class="stat-name">Standard</span><span class="stat-help">1.0× base delay — most professions.</span></td>
+                <td class="val-same"><span class="stat-examples">Chef, Farmer, Nurse, Police, Fire Officer, most others</span></td>
+                <td class="val-buff"><div class="cmp-tier-cell"><span class="tier-dots is-red" data-tier="3" data-tier-max="5"></span><span class="cmp-tier-foot">3 / 5</span></div></td>
+                <td class="val-buff">Balanced ability stats — grows from what you actually do</td>
+              </tr>
+              <tr>
+                <td><span class="stat-name">Slow</span><span class="stat-help">~1.25× base delay (optional flavor tier).</span></td>
+                <td class="val-same"><span class="stat-examples">Unemployed · low-skill starter roles</span></td>
+                <td class="val-buff"><div class="cmp-tier-cell"><span class="tier-dots is-red" data-tier="2" data-tier-max="5"></span><span class="cmp-tier-foot">2 / 5</span></div></td>
+                <td class="val-buff">Generalist — catches up via the trait web as you specialize in play</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="compare-rows" aria-label="Occupation engine-start dot bars">
+          <div class="cmp-row">
+            <div class="cmp-label">
+              <span>Instant tier — Burglar &amp; Mechanic</span>
+              <span class="cmp-values"><span class="red">5 / 5</span></span>
+            </div>
+            <div class="bar-pair">
+              <div class="bar-line bar-line--tier"><span>Redemption</span><div class="bar-track bar-track--tier" data-tier="5" data-tier-max="5" data-tier-variant="red"></div><span class="cmp-tier-foot">~0.05× delay</span></div>
+            </div>
+          </div>
+          <div class="cmp-row">
+            <div class="cmp-label">
+              <span>Fast tier — trades &amp; repair jobs</span>
+              <span class="cmp-values"><span class="red">4 / 5</span></span>
+            </div>
+            <div class="bar-pair">
+              <div class="bar-line bar-line--tier"><span>Redemption</span><div class="bar-track bar-track--tier" data-tier="4" data-tier-max="5" data-tier-variant="red"></div><span class="cmp-tier-foot">~0.15× delay</span></div>
+            </div>
+          </div>
+          <div class="cmp-row">
+            <div class="cmp-label">
+              <span>Standard — most occupations</span>
+              <span class="cmp-values"><span class="red">3 / 5</span></span>
+            </div>
+            <div class="bar-pair">
+              <div class="bar-line bar-line--tier"><span>Redemption</span><div class="bar-track bar-track--tier" data-tier="3" data-tier-max="5" data-tier-variant="red"></div><span class="cmp-tier-foot">1.0× base</span></div>
+            </div>
+          </div>
+          <div class="cmp-row">
+            <div class="cmp-label">
+              <span>Slow — Unemployed &amp; starters</span>
+              <span class="cmp-values"><span class="red">2 / 5</span></span>
+            </div>
+            <div class="bar-pair">
+              <div class="bar-line bar-line--tier"><span>Redemption</span><div class="bar-track bar-track--tier" data-tier="2" data-tier-max="5" data-tier-variant="red"></div><span class="cmp-tier-foot">~1.25× delay</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="occ-tier-note">Occupation multipliers also feed the <strong>abilities overhaul</strong>: your day job picks which stats level faster, which synergy traits unlock on the web, and how hot loot rolls treat your run. You are not locked — playstyle still pushes the graph.</p>
+      </div>
+
+      <div class="compare-group">
+        <h3>Abilities &amp; traits (overhaul)</h3>
+        <p class="group-hint">How you earn stats and unlock build identity — tied to <a href="#occupations-tiers">occupation tiers</a> above, not just char-create picks.</p>
+        <div class="cmp-table-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th scope="col">System</th>
+                <th scope="col" class="col-og">42 OG</th>
+                <th scope="col" class="col-red">Redemption</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="stat-name">Trait design</span><span class="stat-help">How occupations and traits relate.</span></td>
+                <td class="val-same">Mostly flat picks at char create</td>
+                <td class="val-buff"><strong>Trait web</strong> — jobs and traits link (combat, forage, vehicles, crafting)</td>
+              </tr>
+              <tr>
+                <td><span class="stat-name">Ability stats</span><span class="stat-help">What actually levels as you play.</span></td>
+                <td class="val-same">Classic skills &amp; vanilla XP</td>
+                <td class="val-buff">Overhauled <strong>ability stats</strong> fed by actions (fights, drives, cooks, scavenges)</td>
+              </tr>
+              <tr>
+                <td><span class="stat-name">Synergy unlocks</span><span class="stat-help">Bonus traits when your build connects.</span></td>
+                <td class="val-same">None — traits are isolated</td>
+                <td class="val-buff">Neighbor traits &amp; occupations unlock synergies (chef ↔ farming, burglar-adjacent roles, etc.)</td>
+              </tr>
+              <tr>
+                <td><span class="stat-name">Occupation identity</span><span class="stat-help">What your job means mid-run.</span></td>
+                <td class="val-same">Mostly XP &amp; starter loot</td>
+                <td class="val-buff">Loot bias, crafting access, vehicle tiers — multipliers feed hotwire speed &amp; other systems</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-note" style="margin-top:0.75rem">In short: you still start with an occupation, but Redemption tracks <strong>ability stats</strong> from what you do in Knox. Hit milestones to grow the stat, unlock web traits, and stack movement or combat perks that show up in the dot bars above (speed, stamina, melee tempo).</p>
       </div>
 
       <div class="compare-group">
@@ -1446,6 +1745,44 @@ This is the arcade-survival intent of Project REDEMPTION: same Knox County, more
       host.appendChild(window.createInfoEye(title, short, more));
     }
 
+    function initTierDots() {
+      document.querySelectorAll('.tier-dots[data-tier]').forEach(function (el) {
+        var max = parseInt(el.getAttribute('data-tier-max') || '5', 10);
+        var tier = parseInt(el.getAttribute('data-tier') || '0', 10);
+        if (tier < 0) tier = 0;
+        if (tier > max) tier = max;
+        el.innerHTML = '';
+        for (var i = 1; i <= max; i++) {
+          var dot = document.createElement('span');
+          dot.className = 'tier-dot' + (i <= tier ? ' is-on' : '');
+          el.appendChild(dot);
+        }
+      });
+      document.querySelectorAll('.bar-track--tier[data-tier]').forEach(function (track) {
+        var max = parseInt(track.getAttribute('data-tier-max') || '5', 10);
+        var tier = parseInt(track.getAttribute('data-tier') || '0', 10);
+        var variant = track.getAttribute('data-tier-variant') === 'red' ? 'red' : 'og';
+        if (tier < 0) tier = 0;
+        if (tier > max) tier = max;
+        track.innerHTML = '';
+        var rail = document.createElement('div');
+        rail.className = 'bar-tier-rail';
+        var fill = document.createElement('div');
+        fill.className = 'bar-fill bar-fill-' + variant;
+        fill.style.width = (max ? (tier / max) * 100 : 0) + '%';
+        rail.appendChild(fill);
+        track.appendChild(rail);
+        var row = document.createElement('div');
+        row.className = 'tier-dot-row tier-dots is-' + variant;
+        for (var j = 1; j <= max; j++) {
+          var d = document.createElement('span');
+          d.className = 'tier-dot' + (j <= tier ? ' is-on' : '');
+          row.appendChild(d);
+        }
+        track.appendChild(row);
+      });
+    }
+
     function initPageEyes() {
       document.querySelectorAll('.compare-intro, .compare-note').forEach(function (el, i) {
         var title = el.classList.contains('compare-intro') ? 'How It Compares — intro' : 'How It Compares — note ' + (i + 1);
@@ -1541,6 +1878,7 @@ This is the arcade-survival intent of Project REDEMPTION: same Knox County, more
     }
 
     window.addEventListener('load', function () {
+      initTierDots();
       initPageEyes();
     });
   })();
