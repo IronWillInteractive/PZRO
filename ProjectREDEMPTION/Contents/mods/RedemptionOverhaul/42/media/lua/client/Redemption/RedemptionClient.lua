@@ -4,6 +4,7 @@ require "Redemption/OccupationTiers"
 require "Redemption/TraitWebClient"
 require "TimedActions/ISEatFoodAction"
 require "Redemption/VehicleEngineStart"
+require "Redemption/RedemptionSandboxClient"
 
 local Arcade = Redemption.Arcade
 local C = Redemption.Config
@@ -51,5 +52,15 @@ local function onPlayerUpdate(player)
 end
 
 Events.OnPlayerUpdate.Add(onPlayerUpdate)
+
+local starterWeaponPasses = 0
+local function ensureLocalStarterWeapon(player)
+    if starterWeaponPasses > 120 or not player or not player:isLocalPlayer() then return end
+    starterWeaponPasses = starterWeaponPasses + 1
+    if Arcade.ensureMeleeWeaponEquipped then
+        Arcade.ensureMeleeWeaponEquipped(player)
+    end
+end
+Events.OnPlayerUpdate.Add(ensureLocalStarterWeapon)
 
 return true

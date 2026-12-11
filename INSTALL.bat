@@ -28,14 +28,22 @@ if not exist "%MODSRC%" (
   exit /b 1
 )
 
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%INSTALLER%" -Install
+set "LOG=%TEMP%\RedemptionInstall.log"
+echo Log: %LOG%
+
+powershell.exe -Sta -NoProfile -ExecutionPolicy Bypass -File "%INSTALLER%" -Install *>>"%LOG%"
 set "EC=%ERRORLEVEL%"
 if not "%EC%"=="0" (
   echo.
   echo Install failed with exit code %EC%.
+  echo See log: %LOG%
   pause
   endlocal & exit /b %EC%
 )
 
+echo.
+echo Installer finished. If the window closed instantly before, use -Sta fix in this build.
+echo Log: %LOG%
+pause
 endlocal
 exit /b 0

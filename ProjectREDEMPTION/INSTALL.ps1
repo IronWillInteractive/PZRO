@@ -19,7 +19,16 @@ elseif ($Uninstall) { $script:LockedMode = 'Uninstall' }
 $script:ProcessExitCode = 0
 
 $ErrorActionPreference = 'Stop'
+$script:LogPath = Join-Path $env:TEMP 'RedemptionInstall.log'
 $script:RepoRoot = $PSScriptRoot
+
+function Write-BootLog {
+    param([string]$Message)
+    $line = "[{0}] {1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Message
+    Add-Content -LiteralPath $script:LogPath -Value $line -Encoding UTF8 -ErrorAction SilentlyContinue
+}
+
+Write-BootLog 'INSTALL.ps1 starting'
 $script:SourceMod = Join-Path $RepoRoot 'Contents\mods\RedemptionOverhaul'
 $script:SourcePlaylist = Join-Path $RepoRoot 'title_background_playlist.txt'
 $script:MarkerName = '.redemption_installed.json'
@@ -460,14 +469,24 @@ if ($Uninstall) {
 
 try {
     [System.Windows.Forms.Application]::EnableVisualStyles()
+    Write-BootLog 'Showing installer UI'
     [void]$Form.ShowDialog()
 }
 catch {
     $script:ProcessExitCode = 1
+    Write-BootLog "Installer UI failed: $($_.Exception.Message)"
+    Write-Host "Redemption installer failed to start GUI: $($_.Exception.Message)"
+    Write-Host "Log: $script:LogPath"
     try {
         [System.Windows.Forms.MessageBox]::Show($_.Exception.Message, 'Installer failed to start', 'OK', 'Error') | Out-Null
     }
-    catch { }
+    catch {
+        Write-Host 'Tip: Run INSTALL.bat again; it now uses PowerShell -Sta for WinForms.'
+    }
+    if ([Environment]::UserInteractive) {
+        Read-Host 'Press Enter to close'
+    }
 }
 
+Write-BootLog "Exit code $($script:ProcessExitCode)"
 exit $script:ProcessExitCode

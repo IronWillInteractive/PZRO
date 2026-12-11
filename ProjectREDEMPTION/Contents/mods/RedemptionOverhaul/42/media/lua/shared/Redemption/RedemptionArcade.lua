@@ -95,15 +95,42 @@ function Arcade.applyMealHeal(character, item)
     Arcade.applyMealMood(character, item)
 end
 
+function Arcade.equipHandWeapon(player, item)
+    if not player or not item or not player.setPrimaryHandItem then return false end
+    player:setPrimaryHandItem(item)
+    return true
+end
+
+function Arcade.ensureMeleeWeaponEquipped(player)
+    if not player then return end
+    local hand = player.getPrimaryHandItem and player:getPrimaryHandItem() or nil
+    if hand and instanceof(hand, "HandWeapon") and not hand:isRanged() then return end
+    local inv = player:getInventory()
+    if not inv then return end
+    local items = inv:getItems()
+    if items then
+        for i = 0, items:size() - 1 do
+            local it = items:get(i)
+            if it and instanceof(it, "HandWeapon") and not it:isRanged() then
+                if Arcade.equipHandWeapon(player, it) then return end
+            end
+        end
+    end
+    local knife = inv:AddItem("Base.KitchenKnife")
+    if knife then Arcade.equipHandWeapon(player, knife) end
+end
+
 function Arcade.grantStarterEconomy(player)
     if not C.STARTER_ECONOMY_ENABLED or not player then return end
     local inv = player:getInventory()
     if not inv then return end
     inv:AddItem("Base.Money")
     inv:AddItem("Base.Money")
-    inv:AddItem("Base.KitchenKnife")
+    local knife = inv:AddItem("Base.KitchenKnife")
     inv:AddItem("Base.Pot")
     inv:AddItem("Base.Bag_NormalHikingBag")
+    if knife then Arcade.equipHandWeapon(player, knife) end
+    Arcade.ensureMeleeWeaponEquipped(player)
 end
 
 function Arcade.register()

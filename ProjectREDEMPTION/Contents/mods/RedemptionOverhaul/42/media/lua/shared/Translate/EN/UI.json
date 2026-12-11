@@ -1724,6 +1724,8 @@
     "UI_NewGame_PlayStyle": "Playstyle",
     "UI_NewGame_Apocalypse": "Apocalypse",
     "UI_NewGame_Apocalypse_desc": "The canon Zomboid experience. Take your time, be careful, and watch your back.",
+    "UI_NewGame_Redemption": "Redemption",
+    "UI_NewGame_Redemption_desc": "Project REDEMPTION arcade defaults: trait web pool, sprint tuning, multi-hit zombies, meal economy, and starter kit.",
     "UI_NewGame_Outbreak": "Outbreak",
     "UI_NewGame_Outbreak_desc": "An accelerated experience for players with less gaming time. Less grind, more loot, same lethality.",
     "UI_NewGame_Extinction": "Extinction",
