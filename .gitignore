@@ -2,3 +2,25 @@
 Thumbs.db
 *.log
 .vscode/
+
+# Internal planning — not published on GitHub
+ProjectREDEMPTION/RECIPE_SMITH_PZ_PLAN.md
+
+# Local B42 landing-page embed / audit scripts
+_b42_og_extract.json
+_b42_traits.json
+_embed_b42.py
+_verify_redemption_left.py
+
+# Workshop clone / gallery / test harness (keep outside repo)
+**/run_clone_continuous.ps1
+**/CLONE_CONTINUOUS.log
+**/CLONE_TEST_STATUS.md
+**/test_targets.txt
+**/custom_logos_gallery.html
+**/title_background_playlist.txt
+**/Open-Logo-Gallery.bat
+**/_compare_section.html
+**/IMAGE_INVENTORY.txt
+**/IMAGE_LOGO_CANDIDATES.txt
+**/IMAGE_SHALLOW.txt

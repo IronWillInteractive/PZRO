@@ -10,7 +10,15 @@ function Arcade.enabled()
     return C.WEAPON_DAMAGE_ENABLED or C.STARTER_ECONOMY_ENABLED
 end
 
---- Phase 2B: scale melee/ranged hit damage via OnWeaponHitXp `damage` param.
+--- Keep sandbox sprinter % aligned with config (single source after load).
+function Arcade.syncSandboxFromConfig()
+    local pct = C.SPRINTER_PERCENTAGE
+    if pct == nil then return end
+    if SandboxVars and SandboxVars.ZombieLore then
+        SandboxVars.ZombieLore.SprinterPercentage = pct
+    end
+end
+
 local function onWeaponHitXp(owner, weapon, hitObject, damage)
     if not C.WEAPON_DAMAGE_ENABLED or not C.WEAPON_DAMAGE_MULTIPLIER then return end
     if not owner or not hitObject or not damage or damage <= 0 then return end
@@ -24,11 +32,34 @@ local function onWeaponHitXp(owner, weapon, hitObject, damage)
     end
 end
 
+local function isAmmoItem(item)
+    if not item or not item.getFullType then return false end
+    local ft = item:getFullType()
+    return ft and (string.find(ft, "Bullet", 1, true) or string.find(ft, "Ammo", 1, true) or string.find(ft, "Shotgun", 1, true))
+end
+
+local function onFillContainer(roomName, containerType, container)
+    local mult = C.AMMO_BOX_YIELD_MULT
+    if not mult or mult <= 1 or not container then return end
+    local items = container:getItems()
+    if not items then return end
+    for i = items:size() - 1, 0, -1 do
+        local item = items:get(i)
+        if isAmmoItem(item) and item.getCount then
+            local extra = math.floor(item:getCount() * (mult - 1.0))
+            if extra > 0 then
+                local dup = container:AddItem(item:getFullType())
+                if dup and dup.setCount then dup:setCount(extra) end
+            end
+        end
+    end
+end
+
 function Arcade.computeMealHeal(item)
     if not item then return 0 end
     if item.isBurnt and item:isBurnt() then return 0 end
     if item.isRotten and item:isRotten() then return 0 end
-    if C.MEAL_HEAL_BASE == nil then return 0 end -- TODO_IRONWILL: set constants in RedemptionConfig
+    if C.MEAL_HEAL_BASE == nil then return 0 end
     local hunger = 0
     if item.getHungerChange then hunger = math.abs(item:getHungerChange() or 0) end
     local heal = C.MEAL_HEAL_BASE + hunger * (C.MEAL_HEAL_HUNGER_SCALE or 0)
@@ -42,26 +73,43 @@ function Arcade.computeMealHeal(item)
     return heal
 end
 
-function Arcade.applyMealHeal(character, item)
-    local heal = Arcade.computeMealHeal(item)
-    if heal <= 0 or not character or not character.getBodyDamage then return end
-    local bd = character:getBodyDamage()
-    if bd and bd.AddGeneralHealth then
-        bd:AddGeneralHealth(heal)
-    end
-    -- TODO_IRONWILL (Phase 8): boredom / stress / comfort deltas on quality meals
+function Arcade.applyMealMood(character, item)
+    if not character or not item or not item.isCooked or not item:isCooked() then return end
+    local stats = character:getStats()
+    if not stats or not stats.add then return end
+    if C.MEAL_MOOD_BOREDOM then stats:add(CharacterStat.BOREDOM, C.MEAL_MOOD_BOREDOM) end
 end
 
---- Phase 9 starter spawn — TODO_IRONWILL item list
+function Arcade.applyMealHeal(character, item)
+    local heal = Arcade.computeMealHeal(item)
+    if heal > 0 and character and character.getBodyDamage then
+        local bd = character:getBodyDamage()
+        if bd and bd.AddGeneralHealth then
+            bd:AddGeneralHealth(heal)
+        end
+    end
+  if heal > 0 and C.MEAL_SPEED_BUFF_HOURS then
+        local md = character:getModData()
+        md.RedemptionPeakSpeedUntil = getGameTime():getWorldAgeHours() + C.MEAL_SPEED_BUFF_HOURS
+    end
+    Arcade.applyMealMood(character, item)
+end
+
 function Arcade.grantStarterEconomy(player)
     if not C.STARTER_ECONOMY_ENABLED or not player then return end
     local inv = player:getInventory()
     if not inv then return end
-    -- inv:AddItem("Base.Money") etc. when IronWill confirms types
+    inv:AddItem("Base.Money")
+    inv:AddItem("Base.Money")
+    inv:AddItem("Base.KitchenKnife")
+    inv:AddItem("Base.Pot")
+    inv:AddItem("Base.Bag_NormalHikingBag")
 end
 
 function Arcade.register()
     Events.OnWeaponHitXp.Add(onWeaponHitXp)
+    Events.OnFillContainer.Add(onFillContainer)
+    Events.OnGameStart.Add(Arcade.syncSandboxFromConfig)
 end
 
 return Arcade

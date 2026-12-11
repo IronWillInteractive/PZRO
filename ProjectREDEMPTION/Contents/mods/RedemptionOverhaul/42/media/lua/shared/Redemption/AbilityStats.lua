@@ -1,4 +1,5 @@
 require "Redemption/RedemptionConfig"
+require "Redemption/OccupationTiers"
 
 Redemption.AbilityStats = Redemption.AbilityStats or {}
 
@@ -28,7 +29,8 @@ end
 
 local function onWeaponHitXp(owner, weapon, hitObject, damage)
     if not owner or not instanceof(owner, "IsoPlayer") then return end
-    AbilityStats.addPillarXp(owner, "combat", (damage or 1) * 2)
+    local mult = Redemption.OccupationTiers.pillarMultiplier(owner, "combat")
+    AbilityStats.addPillarXp(owner, "combat", (damage or 1) * 2 * mult)
 end
 
 function AbilityStats.register()
